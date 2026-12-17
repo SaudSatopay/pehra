@@ -15,6 +15,10 @@ from pehra.models import IST, Hour, NightForecast
 NIGHT_STARTS = time(18, 0)
 NIGHT_ENDS = time(9, 0)
 MIN_HOURS = 8  # fewer usable hours than this and Pehra will not judge the night
+# The cold comes towards dawn. A forecast missing more than one of these hours cannot say
+# how low the night goes, however many evening hours it has.
+SMALL_HOURS = range(2, 8)  # 02:00 to 07:00, India time
+SMALL_HOURS_MISSING_ALLOWED = 1
 
 CLEAR_CLOUD = 20.0  # percent; mean cloud below this is a clear night
 # FAO's calm limit is 2 m/s measured at crop height (2 m). Forecast wind is at
@@ -57,14 +61,28 @@ def evening_for(now: datetime) -> date:
     return local.date() if local.hour >= 12 else local.date() - timedelta(days=1)
 
 
+def _known(value: float | None) -> bool:
+    """A reading that is there and is a number (a feed's NaN is a missing reading)."""
+    return value is not None and value == value
+
+
 def hours_in_window(forecast: NightForecast) -> list[Hour]:
     start, end = night_window(forecast.evening)
     return [h for h in forecast.hours if start <= h.time <= end]
 
 
+def _covers_small_hours(hours: list[Hour]) -> bool:
+    have = {h.time.astimezone(IST).hour for h in hours if _known(h.t2m)}
+    missing = sum(1 for hour in SMALL_HOURS if hour not in have)
+    return missing <= SMALL_HOURS_MISSING_ALLOWED
+
+
 def window_min(forecast: NightForecast) -> float | None:
-    values = [h.t2m for h in hours_in_window(forecast) if h.t2m is not None]
-    return min(values) if len(values) >= MIN_HOURS else None
+    hours = hours_in_window(forecast)
+    values = [h.t2m for h in hours if _known(h.t2m)]
+    if len(values) < MIN_HOURS or not _covers_small_hours(hours):
+        return None
+    return min(values)
 
 
 def _clamp(value: float) -> float:
@@ -92,17 +110,19 @@ def radiative_score(mean_cloud: float, mean_wind: float, rh_evening: float | Non
 def summarise(forecast: NightForecast) -> NightSummary | None:
     """Read one night. Returns None when there is not enough to judge it honestly."""
     hours = hours_in_window(forecast)
-    with_temperature = [h for h in hours if h.t2m is not None]
-    clouds = [h.cloud for h in hours if h.cloud is not None]
-    winds = [h.wind_kmh for h in hours if h.wind_kmh is not None]
+    with_temperature = [h for h in hours if _known(h.t2m)]
+    clouds = [h.cloud for h in hours if _known(h.cloud)]
+    winds = [h.wind_kmh for h in hours if _known(h.wind_kmh)]
     if len(with_temperature) < MIN_HOURS or not clouds or not winds:
+        return None
+    if not _covers_small_hours(hours):
         return None
     coldest = min(with_temperature, key=lambda h: h.t2m)
     mean_cloud = sum(clouds) / len(clouds)
     mean_wind = sum(winds) / len(winds)
-    rh_evening = next((h.rh for h in hours if h.rh is not None), None)
-    dew_evening = next((h.dew_point for h in hours if h.dew_point is not None), None)
-    rh_peak = max((h.rh for h in hours if h.rh is not None), default=None)
+    rh_evening = next((h.rh for h in hours if _known(h.rh)), None)
+    dew_evening = next((h.dew_point for h in hours if _known(h.dew_point)), None)
+    rh_peak = max((h.rh for h in hours if _known(h.rh)), default=None)
     return NightSummary(
         forecast_min=coldest.t2m,
         min_time=coldest.time,

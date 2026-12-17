@@ -122,3 +122,36 @@ def test_summary_reports_the_peak_humidity_of_the_night():
 def test_a_fog_night_is_not_counted_as_clear_and_calm():
     assert is_clear_calm(summarise(make_night(rh=50.0)))
     assert not is_clear_calm(summarise(make_night(rh=98.0)))
+
+
+def test_a_night_without_its_small_hours_is_not_judged():
+    # Eight evening hours are enough in number, but the cold comes towards dawn. Judging
+    # from 18:00-01:00 would read a frost night as a mild one.
+    assert summarise(make_night(hours=8)) is None
+    night = make_night()
+    gaps = tuple(Hour(time=h.time, t2m=None if 3 <= h.time.hour <= 7 else h.t2m,
+                      dew_point=h.dew_point, cloud=h.cloud, wind_kmh=h.wind_kmh, rh=h.rh)
+                 for h in night.hours)
+    assert summarise(NightForecast("test", night.evening, night.issued_at, gaps)) is None
+
+
+def test_one_missing_small_hour_is_tolerated():
+    night = make_night()
+    one_gap = tuple(Hour(time=h.time, t2m=None if h.time.hour == 4 else h.t2m,
+                         dew_point=h.dew_point, cloud=h.cloud, wind_kmh=h.wind_kmh, rh=h.rh)
+                    for h in night.hours)
+    assert summarise(NightForecast("test", night.evening, night.issued_at, one_gap)) is not None
+
+
+def test_not_a_number_counts_as_missing():
+    night = make_night()
+    nan = float("nan")
+    broken = tuple(Hour(time=h.time, t2m=nan if h.time.hour >= 3 and h.time.hour <= 7 else h.t2m,
+                        dew_point=h.dew_point, cloud=nan, wind_kmh=h.wind_kmh, rh=h.rh)
+                   for h in night.hours)
+    assert summarise(NightForecast("test", night.evening, night.issued_at, broken)) is None
+    cloud_nan = tuple(Hour(time=h.time, t2m=h.t2m, dew_point=h.dew_point,
+                           cloud=nan if i else 90.0, wind_kmh=h.wind_kmh, rh=h.rh)
+                      for i, h in enumerate(night.hours))
+    summary = summarise(NightForecast("test", night.evening, night.issued_at, cloud_nan))
+    assert summary is None or summary.mean_cloud == 90.0
