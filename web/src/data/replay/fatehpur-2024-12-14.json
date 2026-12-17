@@ -23,7 +23,7 @@
  },
  "knowledge": {
   "until": "2024-12-14",
-  "nights": 2,
+  "nights": 4,
   "learning": false
  },
  "hours": [
@@ -53,9 +53,9 @@
    "time": "2024-12-14T18:00:00+05:30",
    "forecast": 16.6,
    "analysis": 15.9,
-   "estimate": 14.19,
-   "low": 13.89,
-   "high": 14.48,
+   "estimate": 14.29,
+   "low": 14.0,
+   "high": 14.59,
    "cloud": 0,
    "wind": 3.2,
    "rh": 38
@@ -64,9 +64,9 @@
    "time": "2024-12-14T19:00:00+05:30",
    "forecast": 15.5,
    "analysis": 14.4,
-   "estimate": 12.42,
-   "low": 12.04,
-   "high": 12.8,
+   "estimate": 12.56,
+   "low": 12.18,
+   "high": 12.94,
    "cloud": 0,
    "wind": 1.8,
    "rh": 42
@@ -75,9 +75,9 @@
    "time": "2024-12-14T20:00:00+05:30",
    "forecast": 14.9,
    "analysis": 13.1,
-   "estimate": 11.46,
-   "low": 11.04,
-   "high": 11.88,
+   "estimate": 11.62,
+   "low": 11.19,
+   "high": 12.04,
    "cloud": 0,
    "wind": 1.5,
    "rh": 44
@@ -86,9 +86,9 @@
    "time": "2024-12-14T21:00:00+05:30",
    "forecast": 14.1,
    "analysis": 12.3,
-   "estimate": 10.18,
-   "low": 9.69,
-   "high": 10.66,
+   "estimate": 10.35,
+   "low": 9.87,
+   "high": 10.84,
    "cloud": 0,
    "wind": 1.1,
    "rh": 45
@@ -97,9 +97,9 @@
    "time": "2024-12-14T22:00:00+05:30",
    "forecast": 13.3,
    "analysis": 11.9,
-   "estimate": 8.89,
-   "low": 8.35,
-   "high": 9.43,
+   "estimate": 9.09,
+   "low": 8.55,
+   "high": 9.63,
    "cloud": 0,
    "wind": 1.1,
    "rh": 46
@@ -108,9 +108,9 @@
    "time": "2024-12-14T23:00:00+05:30",
    "forecast": 10.7,
    "analysis": 11.6,
-   "estimate": 4.72,
-   "low": 3.99,
-   "high": 5.46,
+   "estimate": 4.99,
+   "low": 4.26,
+   "high": 5.73,
    "cloud": 0,
    "wind": 2.3,
    "rh": 53
@@ -119,9 +119,9 @@
    "time": "2024-12-15T00:00:00+05:30",
    "forecast": 9.8,
    "analysis": 10.8,
-   "estimate": 3.28,
-   "low": 2.48,
-   "high": 4.08,
+   "estimate": 3.58,
+   "low": 2.78,
+   "high": 4.38,
    "cloud": 0,
    "wind": 2.4,
    "rh": 57
@@ -130,9 +130,9 @@
    "time": "2024-12-15T01:00:00+05:30",
    "forecast": 9.5,
    "analysis": 9.9,
-   "estimate": 2.8,
-   "low": 1.98,
-   "high": 3.62,
+   "estimate": 3.1,
+   "low": 2.28,
+   "high": 3.93,
    "cloud": 0,
    "wind": 1.8,
    "rh": 57
@@ -141,9 +141,9 @@
    "time": "2024-12-15T02:00:00+05:30",
    "forecast": 9.5,
    "analysis": 9.5,
-   "estimate": 2.8,
-   "low": 1.98,
-   "high": 3.62,
+   "estimate": 3.1,
+   "low": 2.28,
+   "high": 3.93,
    "cloud": 0,
    "wind": 1.6,
    "rh": 56
@@ -152,9 +152,9 @@
    "time": "2024-12-15T03:00:00+05:30",
    "forecast": 9.3,
    "analysis": 9.0,
-   "estimate": 2.48,
-   "low": 1.64,
-   "high": 3.32,
+   "estimate": 2.79,
+   "low": 1.95,
+   "high": 3.62,
    "cloud": 0,
    "wind": 2.3,
    "rh": 56
@@ -163,9 +163,9 @@
    "time": "2024-12-15T04:00:00+05:30",
    "forecast": 8.7,
    "analysis": 8.7,
-   "estimate": 1.52,
-   "low": 0.63,
-   "high": 2.4,
+   "estimate": 1.84,
+   "low": 0.96,
+   "high": 2.72,
    "cloud": 0,
    "wind": 1.8,
    "rh": 58
@@ -174,9 +174,9 @@
    "time": "2024-12-15T05:00:00+05:30",
    "forecast": 7.8,
    "analysis": 8.5,
-   "estimate": 0.07,
-   "low": -0.88,
-   "high": 1.02,
+   "estimate": 0.42,
+   "low": -0.52,
+   "high": 1.37,
    "cloud": 0,
    "wind": 2.3,
    "rh": 65
@@ -185,9 +185,9 @@
    "time": "2024-12-15T06:00:00+05:30",
    "forecast": 7.5,
    "analysis": 6.5,
-   "estimate": -0.41,
-   "low": -1.38,
-   "high": 0.56,
+   "estimate": -0.05,
+   "low": -1.02,
+   "high": 0.92,
    "cloud": 0,
    "wind": 2.6,
    "rh": 65
@@ -196,9 +196,9 @@
    "time": "2024-12-15T07:00:00+05:30",
    "forecast": 7.1,
    "analysis": 5.8,
-   "estimate": -1.05,
-   "low": -2.05,
-   "high": -0.05,
+   "estimate": -0.68,
+   "low": -1.68,
+   "high": 0.32,
    "cloud": 0,
    "wind": 2.4,
    "rh": 67
@@ -207,9 +207,9 @@
    "time": "2024-12-15T08:00:00+05:30",
    "forecast": 7.6,
    "analysis": 8.1,
-   "estimate": -0.25,
-   "low": -1.21,
-   "high": 0.71,
+   "estimate": 0.11,
+   "low": -0.85,
+   "high": 1.07,
    "cloud": 0,
    "wind": 2.7,
    "rh": 67
@@ -218,9 +218,9 @@
    "time": "2024-12-15T09:00:00+05:30",
    "forecast": 11.0,
    "analysis": 12.8,
-   "estimate": 5.2,
-   "low": 4.49,
-   "high": 5.92,
+   "estimate": 5.47,
+   "low": 4.76,
+   "high": 6.18,
    "cloud": 0,
    "wind": 1.3,
    "rh": 63
@@ -228,15 +228,15 @@
  ],
  "decision": {
   "state": "CALL",
-  "probability": 0.999,
+  "probability": 0.996,
   "threshold": 2.0,
   "call_time": "17:30",
   "stage": "tender_all_winter",
   "learning": false,
   "estimate": {
    "forecast_min": 7.1,
-   "gap_used": 8.15,
-   "mean": -1.05,
+   "gap_used": 7.78,
+   "mean": -0.68,
    "sd": 1.0,
    "score": 1.0
   },
@@ -259,13 +259,13 @@
    },
    {
     "rule": "gap",
-    "en": "Fatehpur, Sikar falls about 8.2°C below the forecast on a night like this (2 nights measured).",
-    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 8.2°C नीचे जाता है (2 रातें नापी गईं)।"
+    "en": "Fatehpur, Sikar falls about 7.8°C below the forecast on a night like this (4 nights measured).",
+    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 7.8°C नीचे जाता है (4 रातें नापी गईं)।"
    },
    {
     "rule": "estimate",
-    "en": "Likely low at the field: -1.1°C (between -2 and -0).",
-    "hi": "खेत पर अंदाज़न -1.1°C (-2 से -0 के बीच)।"
+    "en": "Likely low at the field: -0.7°C (between -2 and 0).",
+    "hi": "खेत पर अंदाज़न -0.7°C (-2 से 0 के बीच)।"
    },
    {
     "rule": "threshold",
@@ -296,7 +296,8 @@
   "value": -1.2,
   "morning_of": "2024-12-15",
   "series": "unstated",
-  "source_url": "https://www.devdiscourse.com/article/science-environment/3194622-rajasthan-faces-cold-wave-fatehpur-records-sub-zero-temperature"
+  "source_url": "https://www.devdiscourse.com/article/science-environment/3194622-rajasthan-faces-cold-wave-fatehpur-records-sub-zero-temperature",
+  "others": []
  },
  "outcome": "hit",
  "sources": [

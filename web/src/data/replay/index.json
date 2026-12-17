@@ -72,15 +72,15 @@
   "story_hi": "पाले का वह हफ़्ता जिसमें पंजाब के आलू किसानों का 30 से 40 प्रतिशत नुकसान हुआ। 2023 का कोई पुराना अनुमान नहीं बचा, इसलिए यह रात बाद के मौसम-विश्लेषण से दिखाई गई है।"
  },
  {
-  "id": "fatehpur-2026-12-11",
+  "id": "fatehpur-2026-12-12",
   "place_en": "Fatehpur, Sikar",
   "place_hi": "फतेहपुर, सीकर",
-  "evening": "2026-12-11",
+  "evening": "2026-12-12",
   "label": "RECORDED",
   "crop": "vegetable",
   "state": "QUIET",
-  "outcome": "unknown",
-  "story_en": "A mild, cloudy night. Pehra stays silent, as a watchman should.",
-  "story_hi": "हल्की, बादलों वाली रात। पहरा चुप रहता है, जैसा पहरेदार को रहना चाहिए।"
+  "outcome": "correct_quiet",
+  "story_en": "The night before the frost. The sky was just as clear, and Pehra stayed silent. The thermometer read 7.3°C.",
+  "story_hi": "पाले से एक रात पहले। आसमान उतना ही साफ़ था, और पहरा चुप रहा। थर्मामीटर ने 7.3°C दिखाया।"
  }
 ]

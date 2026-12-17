@@ -41,14 +41,14 @@ def test_bundle_matches_engine():
 def test_replay_of_a_2026_night_knows_nothing_from_2026():
     place = store.load_places()["fatehpur"]
     memory = replay.memory_for(place, date(2026, 12, 13))
-    assert memory.n == 4  # the four verified December 2024 nights, nothing later
+    assert memory.n == 9  # the clear, still nights of December 2024, nothing later
     assert replay.build_replay("fatehpur-2026-12-13")["knowledge"]["until"] == "2025-12-31"
 
 
 def test_replay_of_a_2024_night_knows_only_earlier_mornings():
     place = store.load_places()["fatehpur"]
     memory = replay.memory_for(place, date(2024, 12, 14))
-    assert memory.n == 2  # the mornings of 13 and 14 December 2024
+    assert memory.n == 4  # the mornings of 10, 12, 13 and 14 December 2024
 
 
 def test_estimate_curve_bottoms_out_at_the_estimate():
@@ -63,6 +63,12 @@ def test_thermometer_and_outcome_are_attached():
     bundle = replay.build_replay("fatehpur-2026-12-13")
     assert bundle["station"]["value"] == 0.1 and bundle["station"]["source_url"].startswith("https")
     assert bundle["outcome"] == "hit"
+
+
+def test_a_second_thermometer_is_shown_beside_the_reference_never_instead_of_it():
+    bundle = replay.build_replay("fatehpur-2026-12-13")
+    assert bundle["station"]["series"] == "met-centre"
+    assert [(o["series"], o["value"]) for o in bundle["station"]["others"]] == [("research-farm", -0.5)]
 
 
 def test_wrong_nights_are_among_the_chapters():
@@ -87,9 +93,10 @@ def test_called_night_carries_its_message_in_both_languages():
 
 
 def test_quiet_night_has_no_message():
-    bundle = replay.build_replay("fatehpur-2026-12-11")
+    bundle = replay.build_replay("fatehpur-2026-12-12")
     assert bundle["decision"]["state"] == "QUIET"
     assert bundle["message"] is None and bundle["advice"] == []
+    assert bundle["station"]["value"] == 7.3 and bundle["outcome"] == "correct_quiet"
 
 
 def test_index_lists_every_night_in_order():

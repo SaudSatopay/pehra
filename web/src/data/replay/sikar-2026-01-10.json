@@ -296,7 +296,8 @@
   "value": 1.7,
   "morning_of": "2026-01-11",
   "series": "unstated",
-  "source_url": "https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967"
+  "source_url": "https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967",
+  "others": []
  },
  "outcome": "heads_up_frost",
  "sources": [

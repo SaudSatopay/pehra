@@ -19,13 +19,14 @@ def load_places() -> dict[str, Place]:
     return {key: Place(id=key, **value) for key, value in raw.items()}
 
 
-def load_stations(include_unconfirmed: bool = False) -> list[StationNight]:
-    """Reported frost nights: readings taken from news and IMD releases.
+# Which thermometer to believe when one morning has several readings. The Met Centre's
+# observatory is the reference. The agricultural research farm at Fatehpur reads 0.5 to 1.5 C
+# lower on the same morning, so its readings are kept for the record and never mixed in.
+REFERENCE_ORDER = ("imd", "met-centre", "unstated")
+OTHER_THERMOMETERS = ("research-farm",)
 
-    Each row was re-read at its source on 17 Dec 2026. Rows whose date could not
-    be pinned down, or whose measurer is unofficial, are kept in the file for
-    the record but are not used unless asked for.
-    """
+
+def _station_rows(include_unconfirmed: bool = False) -> list[StationNight]:
     with (DATA_DIR / "stations.csv").open(encoding="utf-8", newline="") as handle:
         return [
             StationNight(
@@ -39,6 +40,30 @@ def load_stations(include_unconfirmed: bool = False) -> list[StationNight]:
             for row in csv.DictReader(handle)
             if include_unconfirmed or row["status"] == "confirmed"
         ]
+
+
+def load_stations(include_unconfirmed: bool = False) -> list[StationNight]:
+    """Reported readings from news and IMD releases: one per place per morning.
+
+    Rows whose date could not be pinned down, or whose measurer is unofficial, are kept in
+    the file for the record but are not used unless asked for.
+    """
+    best: dict[tuple[str, date], StationNight] = {}
+    for row in _station_rows(include_unconfirmed):
+        if row.series not in REFERENCE_ORDER:
+            continue
+        key = (row.place_id, row.morning_of)
+        held = best.get(key)
+        if held is None or REFERENCE_ORDER.index(row.series) < REFERENCE_ORDER.index(held.series):
+            best[key] = row
+    return sorted(best.values(), key=lambda r: (r.morning_of, r.place_id))
+
+
+def load_other_thermometers(place_id: str, morning_of: date) -> list[StationNight]:
+    """Readings from a second thermometer on the same morning, shown beside the reference."""
+    return [row for row in _station_rows()
+            if row.place_id == place_id and row.morning_of == morning_of
+            and row.series in OTHER_THERMOMETERS]
 
 
 def load_daily(place_id: str) -> list[StationNight]:

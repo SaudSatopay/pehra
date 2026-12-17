@@ -1,32 +1,53 @@
-place_id,morning_of,minimum_c,source_url,status,series
-churu,2023-01-15,-2.5,https://internal.imd.gov.in/press_release/20230115_pr_2108.pdf,confirmed,imd
-sikar,2024-01-11,-0.5,https://internal.imd.gov.in/press_release/20240111_pr_2744.pdf,confirmed,imd
-narnaul,2024-01-13,3.0,https://internal.imd.gov.in/press_release/20240113_pr_2750.pdf,confirmed,imd
-narnaul,2024-01-14,2.0,https://www.tribuneindia.com/news/punjab/at-0%C2%B0c-sbs-nagar-coldest-in-region-581266,confirmed,unstated
-fatehpur,2024-12-12,0.1,https://republicworld.com/india/cold-conditions-intensify-in-rajasthan-fatehpur-records-01-degrees-celsius,date-unclear,unstated
-sikar,2024-12-12,1.0,https://republicworld.com/india/cold-conditions-intensify-in-rajasthan-fatehpur-records-01-degrees-celsius,date-unclear,unstated
-fatehpur,2024-12-13,-0.1,https://www.republicworld.com/india/cold-wave-persists-in-rajasthan-fatehpur-records-season-s-lowest-temperature,confirmed,unstated
-hisar,2024-12-13,1.7,https://www.tribuneindia.com/news/haryana/frost-damages-mustard-vegetable-crops-farmers-seek-relief/amp,confirmed,unstated
-fatehpur,2024-12-14,-1.3,https://www.tribuneindia.com/news/india/severe-cold-wave-engulfs-parts-of-rajasthan-fatehpur-records-minus-1-3c/amp,confirmed,unstated
-churu,2024-12-14,2.4,https://www.tribuneindia.com/news/india/severe-cold-wave-engulfs-parts-of-rajasthan-fatehpur-records-minus-1-3c/amp,confirmed,unstated
-fatehpur,2024-12-15,-1.2,https://www.devdiscourse.com/article/science-environment/3194622-rajasthan-faces-cold-wave-fatehpur-records-sub-zero-temperature,confirmed,unstated
-churu,2024-12-15,1.6,https://www.devdiscourse.com/article/science-environment/3194622-rajasthan-faces-cold-wave-fatehpur-records-sub-zero-temperature,confirmed,unstated
-hisar,2024-12-15,1.7,https://www.tribuneindia.com/news/punjab/cold-wave-persists-in-punjab-haryana-faridkot-remains-coldest-with-1c/amp,confirmed,unstated
-narnaul,2024-12-15,3.0,https://www.tribuneindia.com/news/punjab/cold-wave-persists-in-punjab-haryana-faridkot-remains-coldest-with-1c/amp,confirmed,unstated
-fatehpur,2024-12-16,-0.4,https://www.tribuneindia.com/news/rajasthan/cold-conditions-intensify-in-rajasthan-fatehpur-shivers-at-0-4c,confirmed,unstated
-sikar,2024-12-16,2.5,https://www.tribuneindia.com/news/rajasthan/cold-conditions-intensify-in-rajasthan-fatehpur-shivers-at-0-4c,confirmed,unstated
-churu,2024-12-16,1.5,https://www.tribuneindia.com/news/rajasthan/cold-conditions-intensify-in-rajasthan-fatehpur-shivers-at-0-4c,confirmed,unstated
-pilani,2026-01-11,1.2,https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967,confirmed,unstated
-sikar,2026-01-11,1.7,https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967,confirmed,unstated
-churu,2026-01-11,2.0,https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967,confirmed,unstated
-fatehpur,2026-01-11,-3.4,https://udaipurtimes.com/weather/school-extend-holidays-in-some-districts/cid18104528.htm,unofficial,unstated
-gurugram,2026-01-12,0.6,https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html,confirmed,unstated
-bathinda,2026-01-12,0.6,https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html,confirmed,unstated
-narnaul,2026-01-12,1.2,https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html,confirmed,unstated
-fatehpur,2026-01-12,-0.4,https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/,confirmed,unstated
-churu,2026-01-12,1.3,https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/,confirmed,unstated
-fatehpur,2026-12-14,0.1,https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/,confirmed,met-centre
-sikar,2026-12-14,2.5,https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/,confirmed,met-centre
-churu,2026-12-14,4.0,https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/,confirmed,met-centre
-fatehpur,2026-12-15,-0.4,https://www.beloud.com/news/152596318,confirmed,research-farm
-fatehpur,2026-12-16,2.2,https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region,confirmed,met-centre
+place_id,morning_of,minimum_c,source_url,status,series,note
+churu,2023-01-15,-2.5,https://internal.imd.gov.in/press_release/20230115_pr_2108.pdf,confirmed,imd,
+sikar,2024-01-11,-0.5,https://internal.imd.gov.in/press_release/20240111_pr_2744.pdf,confirmed,imd,
+narnaul,2024-01-13,3.0,https://internal.imd.gov.in/press_release/20240113_pr_2750.pdf,confirmed,imd,
+narnaul,2024-01-14,2.0,https://www.tribuneindia.com/news/punjab/at-0%C2%B0c-sbs-nagar-coldest-in-region-581266,confirmed,unstated,
+fatehpur,2024-12-10,1.0,https://www.patrika.com/jaipur-news/rajasthan-fatehpur-freezes-due-to-icy-winds-mercury-drops-to-1-0-degree-19220341,confirmed,unstated,Last 24 hours; coldest in the plains
+fatehpur,2024-12-11,-1.0,https://www.etvbharat.com/hi/!state/cold-waves-begins-as-temperature-drops-in-dholpur-rajasthan-news-rjs24121100903,confirmed,research-farm,Attribution to the research centre is indirect
+fatehpur,2024-12-12,0.1,https://hindi.theprint.in/india/severe-cold-in-rajasthan-temperature-in-fatehpur-is-0-1-degree-celsius/762991/,confirmed,met-centre,Wednesday night; the English wire copy wrongly says Tuesday
+sikar,2024-12-12,1.0,https://republicworld.com/india/cold-conditions-intensify-in-rajasthan-fatehpur-records-01-degrees-celsius,date-unclear,unstated,
+fatehpur,2024-12-13,-0.1,https://www.republicworld.com/india/cold-wave-persists-in-rajasthan-fatehpur-records-season-s-lowest-temperature,confirmed,unstated,
+hisar,2024-12-13,1.7,https://www.tribuneindia.com/news/haryana/frost-damages-mustard-vegetable-crops-farmers-seek-relief/amp,confirmed,unstated,
+churu,2024-12-14,2.4,https://www.tribuneindia.com/news/india/severe-cold-wave-engulfs-parts-of-rajasthan-fatehpur-records-minus-1-3c/amp,confirmed,unstated,
+fatehpur,2024-12-14,-1.3,https://www.tribuneindia.com/news/india/severe-cold-wave-engulfs-parts-of-rajasthan-fatehpur-records-minus-1-3c/amp,confirmed,unstated,
+churu,2024-12-15,1.6,https://www.devdiscourse.com/article/science-environment/3194622-rajasthan-faces-cold-wave-fatehpur-records-sub-zero-temperature,confirmed,unstated,
+fatehpur,2024-12-15,-1.2,https://www.devdiscourse.com/article/science-environment/3194622-rajasthan-faces-cold-wave-fatehpur-records-sub-zero-temperature,confirmed,unstated,
+hisar,2024-12-15,1.7,https://www.tribuneindia.com/news/punjab/cold-wave-persists-in-punjab-haryana-faridkot-remains-coldest-with-1c/amp,confirmed,unstated,
+narnaul,2024-12-15,3.0,https://www.tribuneindia.com/news/punjab/cold-wave-persists-in-punjab-haryana-faridkot-remains-coldest-with-1c/amp,confirmed,unstated,
+churu,2024-12-16,1.5,https://www.tribuneindia.com/news/rajasthan/cold-conditions-intensify-in-rajasthan-fatehpur-shivers-at-0-4c,confirmed,unstated,
+fatehpur,2024-12-16,-0.4,https://www.tribuneindia.com/news/rajasthan/cold-conditions-intensify-in-rajasthan-fatehpur-shivers-at-0-4c,confirmed,unstated,
+sikar,2024-12-16,2.5,https://www.tribuneindia.com/news/rajasthan/cold-conditions-intensify-in-rajasthan-fatehpur-shivers-at-0-4c,confirmed,unstated,
+fatehpur,2024-12-17,2.5,https://theprint.in/india/extreme-cold-conditions-continue-in-parts-of-rajasthan/2407202/,confirmed,met-centre,Another outlet gives 1.0
+fatehpur,2024-12-18,0.1,https://hindi.theprint.in/india/many-areas-of-rajasthan-are-in-the-grip-of-cold-wave-and-fog/765049/,confirmed,met-centre,"Another outlet gives -0.5, thermometer unstated"
+fatehpur,2024-12-19,2.2,https://hindi.theprint.in/india/many-areas-of-rajasthan-shivered-due-to-cold-winds/765404/,confirmed,met-centre,State low
+fatehpur,2024-12-20,5.0,https://hindi.theprint.in/india/there-may-be-rain-in-rajasthan-next-week/765796/,confirmed,met-centre,"State low, to Friday morning"
+fatehpur,2026-01-06,6.7,https://theprint.in/india/mercury-below-10-in-most-parts-of-rajasthan-winter-vacation-extended/2819926/,confirmed,met-centre,Monday night
+fatehpur,2026-01-08,5.5,https://hindi.theprint.in/india/cold-wave-dense-fog-in-many-areas-of-rajasthan/916602/,confirmed,met-centre,
+churu,2026-01-11,2.0,https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967,confirmed,unstated,
+fatehpur,2026-01-11,-3.4,https://udaipurtimes.com/weather/school-extend-holidays-in-some-districts/cid18104528.htm,unofficial,unstated,
+pilani,2026-01-11,1.2,https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967,confirmed,unstated,
+sikar,2026-01-11,1.7,https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967,confirmed,unstated,
+bathinda,2026-01-12,0.6,https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html,confirmed,unstated,
+churu,2026-01-12,1.3,https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/,confirmed,unstated,
+fatehpur,2026-01-12,-1.9,https://www.etvbharat.com/hi/state/rajasthan-weather-update-cold-wave-alert-in-several-cities-temperature-drops-to-minus-rajasthan-news-rjs26011201034,confirmed,research-farm,The same list shows the Met Centre's -0.4
+fatehpur,2026-01-12,-0.4,https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/,confirmed,unstated,
+gurugram,2026-01-12,0.6,https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html,confirmed,unstated,
+narnaul,2026-01-12,1.2,https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html,confirmed,unstated,
+fatehpur,2026-01-13,4.3,https://hindi.theprint.in/india/severe-cold-continues-in-rajasthan-cold-wave-in-many-places/918628/,confirmed,met-centre,To Tuesday morning
+fatehpur,2026-01-14,2.2,https://theprint.in/india/rajasthan-reels-under-cold-conditions-lunkaransar-shivers-at-1-4-deg-celsius/2826688/,confirmed,met-centre,Tuesday night
+fatehpur,2026-01-15,0.4,https://hindi.theprint.in/india/cold-wave-and-fog-continue-in-many-areas-of-rajasthan/919731/,confirmed,met-centre,To Thursday morning; state low
+fatehpur,2026-01-16,3.0,https://zeenews.india.com/hindi/india/rajasthan/photo-gallery-rajasthan-weather-update-16-january-temperature-reached-3-degrees-in-alwar-fatehpur/1768563694151,date-unclear,unstated,Seen in a search snippet only
+fatehpur,2026-12-08,7.6,https://www.etvbharat.com/hi/state/rajasthan-weather-update-know-maximum-and-minimum-temperature-of-several-parts-of-state-rjs26120901155,date-unclear,met-centre,Published 9 Dec
+fatehpur,2026-12-09,9.3,https://hindi.theprint.in/india/cloudy-weather-likely-in-many-areas-of-rajasthan-from-tomorrow/1075002/,confirmed,met-centre,"State low, to Wednesday morning"
+fatehpur,2026-12-11,11.5,https://www.etvbharat.com/hi/state/dense-fog-alert-for-seven-districts-in-rajasthan-haze-and-cold-arrive-following-rainfall-rjs26121202580,date-unclear,met-centre,Published 12 Dec; may be the 12th
+fatehpur,2026-12-13,7.3,https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830,confirmed,unstated,Sunday morning
+churu,2026-12-14,4.0,https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/,confirmed,met-centre,
+fatehpur,2026-12-14,0.1,https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/,confirmed,met-centre,
+fatehpur,2026-12-14,-0.5,https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830,confirmed,research-farm,The Met Centre read 0.1 the same morning
+sikar,2026-12-14,2.5,https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/,confirmed,met-centre,
+fatehpur,2026-12-15,0.9,https://hindi.theprint.in/india/severe-cold-in-rajasthan-fatehpur-records-minimum-temperature-of-0-9-degrees-celsius/1085832/,confirmed,met-centre,Monday night
+fatehpur,2026-12-15,-0.4,https://www.beloud.com/news/152596318,confirmed,research-farm,Research farm. The Met Centre read 0.9 the same morning
+fatehpur,2026-12-16,2.2,https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region,confirmed,met-centre,
+fatehpur,2026-12-16,1.9,https://www.amarujala.com/rajasthan/jaipur/rajasthan-weather-update-rain-likely-in-bikaner-division-on-december-21-and-22-2026-12-17,confirmed,unstated,The Met Centre read 2.2 the same morning
+fatehpur,2026-12-17,3.3,https://hindi.theprint.in/india/fog-prevailed-at-many-places-in-rajasthan/1090292/,confirmed,met-centre,Thursday morning; state low

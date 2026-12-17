@@ -150,7 +150,10 @@ def build_replay(night_id: str) -> dict:
         "advice": advice,
         "message": spoken,
         "station": ({"value": reading.minimum_c, "morning_of": reading.morning_of.isoformat(),
-                     "series": reading.series, "source_url": reading.source_url}
+                     "series": reading.series, "source_url": reading.source_url,
+                     "others": [{"value": o.minimum_c, "series": o.series,
+                                 "source_url": o.source_url}
+                                for o in store.load_other_thermometers(place.id, morning)]}
                     if reading else None),
         "outcome": outcome,
         "sources": [u for u in (reading.source_url if reading else "", night.story_url,

@@ -295,7 +295,8 @@
   "value": 0.6,
   "morning_of": "2026-01-12",
   "series": "unstated",
-  "source_url": "https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html"
+  "source_url": "https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html",
+  "others": []
  },
  "outcome": "hit",
  "sources": [

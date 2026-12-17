@@ -12,35 +12,44 @@ the forecast itself says 2 °C or lower.
 ## The headline night
 
 On the night of 2026-12-13 the forecast low for Fatehpur was 7.9.
-Pehra's estimate, from 2024 readings alone, was 0.7
-± 2.0, and it would have called. The thermometer read
+Pehra's estimate, from 2024 readings alone, was 1.5
+± 1.8, and it would have called. The thermometer read
 [0.1](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/). The plain forecast rule would have stayed quiet.
 
 ## 1. Reported frost nights of 2026
 
 | Outcome | Pehra | Plain forecast rule |
 |---|---|---|
-| Called, frost came | 9 | 2 |
+| Called, frost came | 10 | 2 |
 | Heads-up only, frost came | 1 | 0 |
-| Stayed quiet, frost came | 0 | 8 |
-| Called, no frost | 1 | 0 |
-| Stayed quiet, no frost | 2 | 3 |
+| Stayed quiet, frost came | 0 | 9 |
+| Called, no frost | 5 | 0 |
+| Heads-up, no frost | 1 | 0 |
+| Stayed quiet, no frost | 4 | 10 |
 
 | Morning of | Place | Forecast low | Pehra's estimate | Thermometer | Pehra | Result | Plain forecast rule |
 |---|---|---|---|---|---|---|---|
+| 2026-01-06 | Fatehpur | 6.8 | 1.9 ± 1.8 | [6.7](https://theprint.in/india/mercury-below-10-in-most-parts-of-rajasthan-winter-vacation-extended/2819926/) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-01-08 | Fatehpur | 4.5 | -1.9 ± 1.8 | [5.5](https://hindi.theprint.in/india/cold-wave-dense-fog-in-many-areas-of-rajasthan/916602/) | CALL | called, no frost | stayed quiet, no frost |
 | 2026-01-11 | Churu | 3.3 | 0.5 ± 1.5 | [2.0](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | CALL | called, frost came | stayed quiet, frost came |
-| 2026-01-11 | Pilani | 3.0 | -0.6 ± 2.0 | [1.2](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | CALL (learning) | called, frost came | stayed quiet, frost came |
+| 2026-01-11 | Pilani | 3.0 | -0.5 ± 2.0 | [1.2](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | CALL (learning) | called, frost came | stayed quiet, frost came |
 | 2026-01-11 | Sikar | 5.7 | 2.2 ± 2.0 | [1.7](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | HEADS_UP | heads-up only, frost came | stayed quiet, frost came |
 | 2026-01-12 | Bathinda | 3.9 | 2.0 ± 1.6 | [0.6](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL (learning) | called, frost came | stayed quiet, frost came |
 | 2026-01-12 | Churu | 1.8 | -1.0 ± 1.5 | [1.3](https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/) | CALL | called, frost came | called, frost came |
-| 2026-01-12 | Fatehpur | 2.0 | -5.2 ± 2.0 | [-0.4](https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/) | CALL | called, frost came | called, frost came |
-| 2026-01-12 | Gurugram | 2.6 | -0.8 ± 1.9 | [0.6](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL (learning) | called, frost came | stayed quiet, frost came |
+| 2026-01-12 | Fatehpur | 2.0 | -4.4 ± 1.8 | [-0.4](https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/) | CALL | called, frost came | called, frost came |
+| 2026-01-12 | Gurugram | 2.6 | -0.7 ± 1.9 | [0.6](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL (learning) | called, frost came | stayed quiet, frost came |
 | 2026-01-12 | Narnaul | 3.3 | 0.6 ± 2.0 | [1.2](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL | called, frost came | stayed quiet, frost came |
+| 2026-01-13 | Fatehpur | 5.8 | 1.6 ± 1.7 | [4.3](https://hindi.theprint.in/india/severe-cold-continues-in-rajasthan-cold-wave-in-many-places/918628/) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-01-14 | Fatehpur | 5.0 | -1.4 ± 1.8 | [2.2](https://theprint.in/india/rajasthan-reels-under-cold-conditions-lunkaransar-shivers-at-1-4-deg-celsius/2826688/) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-01-15 | Fatehpur | 4.2 | -2.2 ± 1.8 | [0.4](https://hindi.theprint.in/india/cold-wave-and-fog-continue-in-many-areas-of-rajasthan/919731/) | CALL | called, frost came | stayed quiet, frost came |
+| 2026-12-09 | Fatehpur | 14.1 | 8.2 ± 1.8 | [9.3](https://hindi.theprint.in/india/cloudy-weather-likely-in-many-areas-of-rajasthan-from-tomorrow/1075002/) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
+| 2026-12-13 | Fatehpur | 10.6 | 4.2 ± 1.8 | [7.3](https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
 | 2026-12-14 | Churu | 8.0 | 5.2 ± 1.5 | [4.0](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
-| 2026-12-14 | Fatehpur | 7.9 | 0.7 ± 2.0 | [0.1](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/) | CALL | called, frost came | stayed quiet, frost came |
+| 2026-12-14 | Fatehpur | 7.9 | 1.5 ± 1.8 | [0.1](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/) | CALL | called, frost came | stayed quiet, frost came |
 | 2026-12-14 | Sikar | 9.3 | 5.7 ± 2.0 | [2.5](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
-| 2026-12-15 | Fatehpur | 6.8 | -0.4 ± 2.0 | [-0.4](https://www.beloud.com/news/152596318) | CALL | called, frost came | stayed quiet, frost came |
-| 2026-12-16 | Fatehpur | 8.2 | 1.0 ± 2.0 | [2.2](https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-12-15 | Fatehpur | 6.8 | 0.4 ± 1.8 | [0.9](https://hindi.theprint.in/india/severe-cold-in-rajasthan-fatehpur-records-minimum-temperature-of-0-9-degrees-celsius/1085832/) | CALL | called, frost came | stayed quiet, frost came |
+| 2026-12-16 | Fatehpur | 8.2 | 1.8 ± 1.8 | [2.2](https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-12-17 | Fatehpur | 8.6 | 2.2 ± 1.8 | [3.3](https://hindi.theprint.in/india/fog-prevailed-at-many-places-in-rajasthan/1090292/) | HEADS_UP | heads-up, no frost | stayed quiet, no frost |
 
 "(learning)" marks a place with no readings before 2026. Such a place is held to a heads-up
 unless the raw forecast is already within 2 °C of the danger point.
@@ -49,8 +58,12 @@ unless the raw forecast is already within 2 °C of the danger point.
 
 | Morning of | Place | Forecast low | Pehra's estimate | Thermometer | Pehra | Result | Plain forecast rule |
 |---|---|---|---|---|---|---|---|
+| 2026-01-06 | Fatehpur | 6.8 | 1.9 ± 1.8 | [6.7](https://theprint.in/india/mercury-below-10-in-most-parts-of-rajasthan-winter-vacation-extended/2819926/) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-01-08 | Fatehpur | 4.5 | -1.9 ± 1.8 | [5.5](https://hindi.theprint.in/india/cold-wave-dense-fog-in-many-areas-of-rajasthan/916602/) | CALL | called, no frost | stayed quiet, no frost |
 | 2026-01-11 | Sikar | 5.7 | 2.2 ± 2.0 | [1.7](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | HEADS_UP | heads-up only, frost came | stayed quiet, frost came |
-| 2026-12-16 | Fatehpur | 8.2 | 1.0 ± 2.0 | [2.2](https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-01-13 | Fatehpur | 5.8 | 1.6 ± 1.7 | [4.3](https://hindi.theprint.in/india/severe-cold-continues-in-rajasthan-cold-wave-in-many-places/918628/) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-01-14 | Fatehpur | 5.0 | -1.4 ± 1.8 | [2.2](https://theprint.in/india/rajasthan-reels-under-cold-conditions-lunkaransar-shivers-at-1-4-deg-celsius/2826688/) | CALL | called, no frost | stayed quiet, no frost |
+| 2026-12-16 | Fatehpur | 8.2 | 1.8 ± 1.8 | [2.2](https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region) | CALL | called, no frost | stayed quiet, no frost |
 
 ## 2. Every night of one winter
 
@@ -81,7 +94,7 @@ The gap is how far the local thermometer falls below the day-before forecast.
 | Place | Clear, calm nights: gap | Nights | Other nights: gap | Nights |
 |---|---|---|---|---|
 | Churu | 2.8 ± 1.5 | 47 | 2.3 ± 2.0 | 42 |
-| Fatehpur | 7.2 ± 2.0 | 4 | 1.9 ± 1.6 | borrowed |
+| Fatehpur | 6.4 ± 1.8 | 9 | 1.9 ± 1.6 | borrowed |
 | Hisar | 2.0 ± 1.5 | 38 | 1.5 ± 1.3 | 51 |
 | Narnaul | 2.7 ± 2.0 | 1 | 1.9 ± 1.6 | borrowed |
 | Sikar | 3.6 ± 2.0 | 1 | 1.9 ± 1.6 | borrowed |

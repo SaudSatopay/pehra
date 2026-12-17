@@ -1,0 +1,298 @@
+{
+ "id": "fatehpur-2026-12-12",
+ "label": "RECORDED",
+ "evening": "2026-12-12",
+ "morning": "2026-12-13",
+ "place": {
+  "id": "fatehpur",
+  "name_en": "Fatehpur, Sikar",
+  "name_hi": "फतेहपुर, सीकर",
+  "state": "Rajasthan",
+  "lat": 27.99,
+  "lon": 74.96
+ },
+ "crop": "vegetable",
+ "farmer": {
+  "name": "रामलाल",
+  "simulated": true
+ },
+ "story": {
+  "en": "The night before the frost. The sky was just as clear, and Pehra stayed silent. The thermometer read 7.3°C.",
+  "hi": "पाले से एक रात पहले। आसमान उतना ही साफ़ था, और पहरा चुप रहा। थर्मामीटर ने 7.3°C दिखाया।",
+  "url": "https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830"
+ },
+ "knowledge": {
+  "until": "2025-12-31",
+  "nights": 9,
+  "learning": false
+ },
+ "hours": [
+  {
+   "time": "2026-12-12T16:00:00+05:30",
+   "forecast": 21.0,
+   "analysis": 21.4,
+   "estimate": 21.0,
+   "low": 20.54,
+   "high": 21.46,
+   "cloud": 16,
+   "wind": 9.0,
+   "rh": 54
+  },
+  {
+   "time": "2026-12-12T17:00:00+05:30",
+   "forecast": 19.3,
+   "analysis": 19.6,
+   "estimate": 19.3,
+   "low": 18.84,
+   "high": 19.76,
+   "cloud": 1,
+   "wind": 8.1,
+   "rh": 57
+  },
+  {
+   "time": "2026-12-12T18:00:00+05:30",
+   "forecast": 17.8,
+   "analysis": 18.0,
+   "estimate": 15.64,
+   "low": 15.02,
+   "high": 16.26,
+   "cloud": 2,
+   "wind": 9.4,
+   "rh": 62
+  },
+  {
+   "time": "2026-12-12T19:00:00+05:30",
+   "forecast": 16.8,
+   "analysis": 17.0,
+   "estimate": 14.06,
+   "low": 13.27,
+   "high": 14.85,
+   "cloud": 2,
+   "wind": 8.2,
+   "rh": 66
+  },
+  {
+   "time": "2026-12-12T20:00:00+05:30",
+   "forecast": 15.9,
+   "analysis": 16.2,
+   "estimate": 12.63,
+   "low": 11.69,
+   "high": 13.57,
+   "cloud": 3,
+   "wind": 7.5,
+   "rh": 71
+  },
+  {
+   "time": "2026-12-12T21:00:00+05:30",
+   "forecast": 15.1,
+   "analysis": 15.6,
+   "estimate": 11.37,
+   "low": 10.29,
+   "high": 12.44,
+   "cloud": 1,
+   "wind": 6.4,
+   "rh": 75
+  },
+  {
+   "time": "2026-12-12T22:00:00+05:30",
+   "forecast": 14.3,
+   "analysis": 14.9,
+   "estimate": 10.1,
+   "low": 8.89,
+   "high": 11.31,
+   "cloud": 1,
+   "wind": 5.9,
+   "rh": 79
+  },
+  {
+   "time": "2026-12-12T23:00:00+05:30",
+   "forecast": 13.9,
+   "analysis": 14.3,
+   "estimate": 9.47,
+   "low": 8.19,
+   "high": 10.74,
+   "cloud": 0,
+   "wind": 6.6,
+   "rh": 75
+  },
+  {
+   "time": "2026-12-13T00:00:00+05:30",
+   "forecast": 12.7,
+   "analysis": 13.5,
+   "estimate": 7.57,
+   "low": 6.09,
+   "high": 9.04,
+   "cloud": 0,
+   "wind": 5.2,
+   "rh": 81
+  },
+  {
+   "time": "2026-12-13T01:00:00+05:30",
+   "forecast": 11.9,
+   "analysis": 12.7,
+   "estimate": 6.3,
+   "low": 4.69,
+   "high": 7.91,
+   "cloud": 0,
+   "wind": 5.1,
+   "rh": 86
+  },
+  {
+   "time": "2026-12-13T02:00:00+05:30",
+   "forecast": 11.5,
+   "analysis": 12.1,
+   "estimate": 5.67,
+   "low": 3.99,
+   "high": 7.34,
+   "cloud": 0,
+   "wind": 4.7,
+   "rh": 87
+  },
+  {
+   "time": "2026-12-13T03:00:00+05:30",
+   "forecast": 11.0,
+   "analysis": 11.7,
+   "estimate": 4.87,
+   "low": 3.11,
+   "high": 6.64,
+   "cloud": 0,
+   "wind": 4.9,
+   "rh": 89
+  },
+  {
+   "time": "2026-12-13T04:00:00+05:30",
+   "forecast": 10.6,
+   "analysis": 11.4,
+   "estimate": 4.24,
+   "low": 2.41,
+   "high": 6.07,
+   "cloud": 0,
+   "wind": 4.5,
+   "rh": 90
+  },
+  {
+   "time": "2026-12-13T05:00:00+05:30",
+   "forecast": 11.2,
+   "analysis": 11.1,
+   "estimate": 5.19,
+   "low": 3.46,
+   "high": 6.92,
+   "cloud": 1,
+   "wind": 1.5,
+   "rh": 90
+  },
+  {
+   "time": "2026-12-13T06:00:00+05:30",
+   "forecast": 10.8,
+   "analysis": 10.8,
+   "estimate": 4.56,
+   "low": 2.76,
+   "high": 6.35,
+   "cloud": 0,
+   "wind": 2.1,
+   "rh": 91
+  },
+  {
+   "time": "2026-12-13T07:00:00+05:30",
+   "forecast": 10.6,
+   "analysis": 10.7,
+   "estimate": 4.24,
+   "low": 2.41,
+   "high": 6.07,
+   "cloud": 0,
+   "wind": 2.3,
+   "rh": 92
+  },
+  {
+   "time": "2026-12-13T08:00:00+05:30",
+   "forecast": 12.6,
+   "analysis": 12.6,
+   "estimate": 7.41,
+   "low": 5.91,
+   "high": 8.9,
+   "cloud": 0,
+   "wind": 3.9,
+   "rh": 84
+  },
+  {
+   "time": "2026-12-13T09:00:00+05:30",
+   "forecast": 15.6,
+   "analysis": 15.4,
+   "estimate": 12.16,
+   "low": 11.17,
+   "high": 13.15,
+   "cloud": 0,
+   "wind": 1.8,
+   "rh": 68
+  }
+ ],
+ "decision": {
+  "state": "QUIET",
+  "probability": 0.11,
+  "threshold": 2.0,
+  "call_time": null,
+  "stage": "tender_all_winter",
+  "learning": false,
+  "estimate": {
+   "forecast_min": 10.6,
+   "gap_used": 6.36,
+   "mean": 4.24,
+   "sd": 1.83,
+   "score": 0.983
+  },
+  "summary": {
+   "mean_cloud": 0.6,
+   "mean_wind": 5.0,
+   "rh_evening": 62,
+   "min_time": "2026-12-13T04:00:00+05:30"
+  },
+  "trace": [
+   {
+    "rule": "night",
+    "en": "Clear sky (1% cloud) and light wind (5 km/h): a frost-type night.",
+    "hi": "आसमान साफ़ (1% बादल), हवा धीमी (5 किमी/घंटा): पाले वाली रात।"
+   },
+   {
+    "rule": "forecast",
+    "en": "The weather forecast says a low of 10.6°C.",
+    "hi": "मौसम का अनुमान: कम से कम 10.6°C।"
+   },
+   {
+    "rule": "gap",
+    "en": "Fatehpur, Sikar falls about 6.4°C below the forecast on a night like this (9 nights measured).",
+    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 6.4°C नीचे जाता है (9 रातें नापी गईं)।"
+   },
+   {
+    "rule": "estimate",
+    "en": "Likely low at the field: 4.2°C (between 2 and 6).",
+    "hi": "खेत पर अंदाज़न 4.2°C (2 से 6 के बीच)।"
+   },
+   {
+    "rule": "threshold",
+    "en": "Vegetables are hurt when the air falls to 2°C or below.",
+    "hi": "सब्ज़ी को 2°C या नीचे नुकसान होता है।"
+   },
+   {
+    "rule": "band",
+    "en": "Chance of reaching that: 11%. Decision: QUIET.",
+    "hi": "वहाँ तक गिरने की संभावना: 11%। फ़ैसला: चैन।"
+   }
+  ]
+ },
+ "plain_forecast_rule": "QUIET",
+ "advice": [],
+ "message": null,
+ "station": {
+  "value": 7.3,
+  "morning_of": "2026-12-13",
+  "series": "unstated",
+  "source_url": "https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830",
+  "others": []
+ },
+ "outcome": "correct_quiet",
+ "sources": [
+  "https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830",
+  "https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830",
+  "https://open-meteo.com/"
+ ]
+}

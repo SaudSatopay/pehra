@@ -84,3 +84,30 @@ def test_daily_station_files_load():
     assert len(rows) >= 40
     assert all(r.kind == "daily" and r.place_id == "churu" for r in rows)
     assert all(-10 < r.minimum_c < 30 for r in rows)
+
+
+def test_one_reading_per_place_and_morning():
+    rows = store.load_stations()
+    keys = [(r.place_id, r.morning_of) for r in rows]
+    assert len(keys) == len(set(keys))
+
+
+def test_the_met_centre_thermometer_is_the_reference():
+    by_key = {(r.place_id, r.morning_of): r for r in store.load_stations()}
+    assert by_key[("fatehpur", date(2026, 12, 16))].minimum_c == 2.2  # not the unstated 1.9
+    assert by_key[("fatehpur", date(2026, 12, 15))].minimum_c == 0.9  # not the research farm's -0.4
+    assert by_key[("fatehpur", date(2026, 1, 12))].minimum_c == -0.4  # not the research farm's -1.9
+    assert all(r.series != "research-farm" for r in by_key.values())
+
+
+def test_research_farm_readings_are_kept_for_the_record():
+    farm = store.load_other_thermometers("fatehpur", date(2026, 12, 14))
+    assert [(r.series, r.minimum_c) for r in farm] == [("research-farm", -0.5)]
+    assert store.load_other_thermometers("churu", date(2026, 12, 14)) == []
+
+
+def test_fatehpur_has_ordinary_nights_as_well_as_frost_nights():
+    fatehpur = [r for r in store.load_stations() if r.place_id == "fatehpur"]
+    assert len(fatehpur) >= 20
+    assert sum(r.minimum_c > 2.0 for r in fatehpur) >= 8
+    assert sum(r.minimum_c <= 2.0 for r in fatehpur) >= 8

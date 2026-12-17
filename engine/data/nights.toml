@@ -75,13 +75,13 @@ story_hi = "पाले का वह हफ़्ता जिसमें प
 story_url = "https://www.downtoearth.org.in/climate-change/frost-causes-heavy-damage-to-potato-vegetable-crops-in-north-india-87256"
 
 [[night]]
-id = "fatehpur-2026-12-11"
+id = "fatehpur-2026-12-12"
 place = "fatehpur"
-evening = 2026-12-11
+evening = 2026-12-12
 crop = "vegetable"
 sown = "unknown"
 label = "RECORDED"
 farmer = "रामलाल"
-story_en = "A mild, cloudy night. Pehra stays silent, as a watchman should."
-story_hi = "हल्की, बादलों वाली रात। पहरा चुप रहता है, जैसा पहरेदार को रहना चाहिए।"
-story_url = ""
+story_en = "The night before the frost. The sky was just as clear, and Pehra stayed silent. The thermometer read 7.3°C."
+story_hi = "पाले से एक रात पहले। आसमान उतना ही साफ़ था, और पहरा चुप रहा। थर्मामीटर ने 7.3°C दिखाया।"
+story_url = "https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830"

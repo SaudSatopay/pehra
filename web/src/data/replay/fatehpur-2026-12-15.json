@@ -23,7 +23,7 @@
  },
  "knowledge": {
   "until": "2025-12-31",
-  "nights": 4,
+  "nights": 9,
   "learning": false
  },
  "hours": [
@@ -32,8 +32,8 @@
    "forecast": 20.7,
    "analysis": 20.8,
    "estimate": 20.7,
-   "low": 20.2,
-   "high": 21.2,
+   "low": 20.24,
+   "high": 21.16,
    "cloud": 0,
    "wind": 1.7,
    "rh": 24
@@ -43,8 +43,8 @@
    "forecast": 17.4,
    "analysis": 17.4,
    "estimate": 17.4,
-   "low": 16.89,
-   "high": 17.9,
+   "low": 16.94,
+   "high": 17.86,
    "cloud": 0,
    "wind": 2.3,
    "rh": 33
@@ -53,9 +53,9 @@
    "time": "2026-12-15T18:00:00+05:30",
    "forecast": 15.1,
    "analysis": 15.6,
-   "estimate": 11.64,
-   "low": 10.66,
-   "high": 12.61,
+   "estimate": 12.0,
+   "low": 11.12,
+   "high": 12.88,
    "cloud": 0,
    "wind": 5.3,
    "rh": 37
@@ -64,9 +64,9 @@
    "time": "2026-12-15T19:00:00+05:30",
    "forecast": 13.8,
    "analysis": 14.5,
-   "estimate": 9.63,
-   "low": 8.46,
-   "high": 10.8,
+   "estimate": 10.07,
+   "low": 9.01,
+   "high": 11.13,
    "cloud": 0,
    "wind": 7.1,
    "rh": 42
@@ -75,9 +75,9 @@
    "time": "2026-12-15T20:00:00+05:30",
    "forecast": 12.8,
    "analysis": 13.4,
-   "estimate": 8.09,
-   "low": 6.77,
-   "high": 9.41,
+   "estimate": 8.59,
+   "low": 7.39,
+   "high": 9.78,
    "cloud": 0,
    "wind": 6.8,
    "rh": 46
@@ -86,9 +86,9 @@
    "time": "2026-12-15T21:00:00+05:30",
    "forecast": 11.9,
    "analysis": 12.4,
-   "estimate": 6.7,
-   "low": 5.24,
-   "high": 8.16,
+   "estimate": 7.25,
+   "low": 5.93,
+   "high": 8.57,
    "cloud": 0,
    "wind": 8.2,
    "rh": 52
@@ -97,9 +97,9 @@
    "time": "2026-12-15T22:00:00+05:30",
    "forecast": 11.2,
    "analysis": 11.5,
-   "estimate": 5.62,
-   "low": 4.06,
-   "high": 7.19,
+   "estimate": 6.21,
+   "low": 4.8,
+   "high": 7.63,
    "cloud": 0,
    "wind": 8.4,
    "rh": 53
@@ -108,9 +108,9 @@
    "time": "2026-12-15T23:00:00+05:30",
    "forecast": 10.5,
    "analysis": 11.0,
-   "estimate": 4.55,
-   "low": 2.87,
-   "high": 6.22,
+   "estimate": 5.17,
+   "low": 3.66,
+   "high": 6.69,
    "cloud": 0,
    "wind": 7.1,
    "rh": 56
@@ -119,9 +119,9 @@
    "time": "2026-12-16T00:00:00+05:30",
    "forecast": 9.9,
    "analysis": 10.7,
-   "estimate": 3.62,
-   "low": 1.86,
-   "high": 5.38,
+   "estimate": 4.28,
+   "low": 2.69,
+   "high": 5.88,
    "cloud": 0,
    "wind": 6.8,
    "rh": 59
@@ -130,9 +130,9 @@
    "time": "2026-12-16T01:00:00+05:30",
    "forecast": 9.4,
    "analysis": 10.3,
-   "estimate": 2.85,
-   "low": 1.01,
-   "high": 4.69,
+   "estimate": 3.54,
+   "low": 1.88,
+   "high": 5.21,
    "cloud": 0,
    "wind": 7.3,
    "rh": 61
@@ -141,9 +141,9 @@
    "time": "2026-12-16T02:00:00+05:30",
    "forecast": 9.3,
    "analysis": 9.7,
-   "estimate": 2.7,
-   "low": 0.84,
-   "high": 4.55,
+   "estimate": 3.39,
+   "low": 1.71,
+   "high": 5.07,
    "cloud": 0,
    "wind": 7.6,
    "rh": 63
@@ -152,9 +152,9 @@
    "time": "2026-12-16T03:00:00+05:30",
    "forecast": 9.1,
    "analysis": 9.2,
-   "estimate": 2.39,
-   "low": 0.5,
-   "high": 4.27,
+   "estimate": 3.1,
+   "low": 1.39,
+   "high": 4.8,
    "cloud": 0,
    "wind": 7.7,
    "rh": 65
@@ -163,9 +163,9 @@
    "time": "2026-12-16T04:00:00+05:30",
    "forecast": 8.7,
    "analysis": 8.8,
-   "estimate": 1.77,
-   "low": -0.17,
-   "high": 3.71,
+   "estimate": 2.5,
+   "low": 0.74,
+   "high": 4.26,
    "cloud": 0,
    "wind": 7.1,
    "rh": 68
@@ -174,9 +174,9 @@
    "time": "2026-12-16T05:00:00+05:30",
    "forecast": 8.5,
    "analysis": 8.7,
-   "estimate": 1.46,
-   "low": -0.51,
-   "high": 3.44,
+   "estimate": 2.21,
+   "low": 0.42,
+   "high": 3.99,
    "cloud": 0,
    "wind": 7.5,
    "rh": 70
@@ -185,9 +185,9 @@
    "time": "2026-12-16T06:00:00+05:30",
    "forecast": 8.2,
    "analysis": 8.2,
-   "estimate": 1.0,
-   "low": -1.02,
-   "high": 3.02,
+   "estimate": 1.76,
+   "low": -0.07,
+   "high": 3.59,
    "cloud": 3,
    "wind": 7.2,
    "rh": 72
@@ -196,9 +196,9 @@
    "time": "2026-12-16T07:00:00+05:30",
    "forecast": 8.3,
    "analysis": 8.4,
-   "estimate": 1.15,
-   "low": -0.85,
-   "high": 3.16,
+   "estimate": 1.91,
+   "low": 0.09,
+   "high": 3.72,
    "cloud": 0,
    "wind": 7.7,
    "rh": 73
@@ -207,9 +207,9 @@
    "time": "2026-12-16T08:00:00+05:30",
    "forecast": 10.9,
    "analysis": 11.1,
-   "estimate": 5.16,
-   "low": 3.55,
-   "high": 6.77,
+   "estimate": 5.77,
+   "low": 4.31,
+   "high": 7.23,
    "cloud": 0,
    "wind": 10.0,
    "rh": 63
@@ -218,9 +218,9 @@
    "time": "2026-12-16T09:00:00+05:30",
    "forecast": 14.5,
    "analysis": 14.7,
-   "estimate": 10.71,
-   "low": 9.65,
-   "high": 11.77,
+   "estimate": 11.11,
+   "low": 10.15,
+   "high": 12.07,
    "cloud": 0,
    "wind": 7.2,
    "rh": 53
@@ -228,16 +228,16 @@
  ],
  "decision": {
   "state": "CALL",
-  "probability": 0.69,
+  "probability": 0.552,
   "threshold": 2.0,
   "call_time": "17:30",
   "stage": "tender_all_winter",
   "learning": false,
   "estimate": {
    "forecast_min": 8.2,
-   "gap_used": 7.2,
-   "mean": 1.0,
-   "sd": 2.02,
+   "gap_used": 6.44,
+   "mean": 1.76,
+   "sd": 1.83,
    "score": 1.0
   },
   "summary": {
@@ -259,13 +259,13 @@
    },
    {
     "rule": "gap",
-    "en": "Fatehpur, Sikar falls about 7.2°C below the forecast on a night like this (4 nights measured).",
-    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 7.2°C नीचे जाता है (4 रातें नापी गईं)।"
+    "en": "Fatehpur, Sikar falls about 6.4°C below the forecast on a night like this (9 nights measured).",
+    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 6.4°C नीचे जाता है (9 रातें नापी गईं)।"
    },
    {
     "rule": "estimate",
-    "en": "Likely low at the field: 1.0°C (between -1 and 3).",
-    "hi": "खेत पर अंदाज़न 1.0°C (-1 से 3 के बीच)।"
+    "en": "Likely low at the field: 1.8°C (between -0 and 4).",
+    "hi": "खेत पर अंदाज़न 1.8°C (-0 से 4 के बीच)।"
    },
    {
     "rule": "threshold",
@@ -274,8 +274,8 @@
    },
    {
     "rule": "band",
-    "en": "Chance of reaching that: 69%. Decision: CALL.",
-    "hi": "वहाँ तक गिरने की संभावना: 69%। फ़ैसला: फ़ोन।"
+    "en": "Chance of reaching that: 55%. Decision: CALL.",
+    "hi": "वहाँ तक गिरने की संभावना: 55%। फ़ैसला: फ़ोन।"
    }
   ]
  },
@@ -287,16 +287,17 @@
  ],
  "message": {
   "kind": "call",
-  "hi": "नमस्कार रामलाल जी। पहरा की तरफ़ से। आज रात आपके खेत पर पाला पड़ने का डर है। पारा करीब 1°C तक गिर सकता है। शाम को ही हल्की सिंचाई कर दीजिए। नर्सरी और छोटे पौधों को टाट, पॉलीथिन या भूसे से ढक दीजिए, और सुबह धूप निकलने पर हटा दीजिए। पाले के दिनों में निराई-गुड़ाई मत कीजिए। कर लें तो नीचे का बटन दबा दीजिए।",
-  "en": "Namaste रामलाल ji. This is Pehra. Frost is likely on your field tonight. It may fall to about 1°C. Give a light irrigation this evening, before dark. Cover the nursery and young plants with sacking, polythene or straw, and uncover them once the sun is up. Do not hoe or weed while the frost lasts. When it is done, press the button below.",
-  "ssml": "<speak><prosody rate=\"90%\">नमस्कार रामलाल जी।<break time=\"350ms\"/>पहरा की तरफ़ से।<break time=\"350ms\"/>आज रात आपके खेत पर पाला पड़ने का डर है।<break time=\"350ms\"/>पारा करीब एक डिग्री तक गिर सकता है।<break time=\"350ms\"/>शाम को ही हल्की सिंचाई कर दीजिए।<break time=\"350ms\"/>नर्सरी और छोटे पौधों को टाट, पॉलीथिन या भूसे से ढक दीजिए, और सुबह धूप निकलने पर हटा दीजिए।<break time=\"350ms\"/>पाले के दिनों में निराई-गुड़ाई मत कीजिए।<break time=\"350ms\"/>कर लें तो नीचे का बटन दबा दीजिए।</prosody></speak>",
+  "hi": "नमस्कार रामलाल जी। पहरा की तरफ़ से। आज रात आपके खेत पर पाला पड़ने का डर है। पारा करीब 2°C तक गिर सकता है। शाम को ही हल्की सिंचाई कर दीजिए। नर्सरी और छोटे पौधों को टाट, पॉलीथिन या भूसे से ढक दीजिए, और सुबह धूप निकलने पर हटा दीजिए। पाले के दिनों में निराई-गुड़ाई मत कीजिए। कर लें तो नीचे का बटन दबा दीजिए।",
+  "en": "Namaste रामलाल ji. This is Pehra. Frost is likely on your field tonight. It may fall to about 2°C. Give a light irrigation this evening, before dark. Cover the nursery and young plants with sacking, polythene or straw, and uncover them once the sun is up. Do not hoe or weed while the frost lasts. When it is done, press the button below.",
+  "ssml": "<speak><prosody rate=\"90%\">नमस्कार रामलाल जी।<break time=\"350ms\"/>पहरा की तरफ़ से।<break time=\"350ms\"/>आज रात आपके खेत पर पाला पड़ने का डर है।<break time=\"350ms\"/>पारा करीब दो डिग्री तक गिर सकता है।<break time=\"350ms\"/>शाम को ही हल्की सिंचाई कर दीजिए।<break time=\"350ms\"/>नर्सरी और छोटे पौधों को टाट, पॉलीथिन या भूसे से ढक दीजिए, और सुबह धूप निकलने पर हटा दीजिए।<break time=\"350ms\"/>पाले के दिनों में निराई-गुड़ाई मत कीजिए।<break time=\"350ms\"/>कर लें तो नीचे का बटन दबा दीजिए।</prosody></speak>",
   "audio": "audio/replay/fatehpur-2026-12-15.mp3"
  },
  "station": {
   "value": 2.2,
   "morning_of": "2026-12-16",
   "series": "met-centre",
-  "source_url": "https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region"
+  "source_url": "https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region",
+  "others": []
  },
  "outcome": "false_alarm",
  "sources": [

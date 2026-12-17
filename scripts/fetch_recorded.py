@@ -63,6 +63,12 @@ FETCHES: list[tuple[str, str, str, str]] = (
         ("previous_runs", p, *DEC_2026)
         for p in ("fatehpur", "sikar", "churu", "pilani", "narnaul", "hisar", "bathinda")
     ]
+    # Fatehpur's day-by-day readings reach a little past the three main windows.
+    + [
+        ("previous_runs", "fatehpur", "2024-12-17", "2024-12-21"),
+        ("previous_runs", "fatehpur", "2026-01-04", "2026-01-09"),
+        ("previous_runs", "fatehpur", "2026-12-07", "2026-12-10"),
+    ]
     + [("archive", "jalandhar", "2023-01-12", "2023-01-20")]
 )
 
