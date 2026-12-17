@@ -1,0 +1,21 @@
+.cloth {
+  position: relative;
+  overflow: hidden;
+  background: var(--kajal);
+}
+
+.cloth__dye {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cloth > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
