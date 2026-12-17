@@ -101,6 +101,44 @@
    "n_other": 0
   }
  },
+ "places": {
+  "bathinda": {
+   "name_en": "Bathinda",
+   "name_hi": "बठिंडा"
+  },
+  "churu": {
+   "name_en": "Churu",
+   "name_hi": "चूरू"
+  },
+  "fatehpur": {
+   "name_en": "Fatehpur, Sikar",
+   "name_hi": "फतेहपुर, सीकर"
+  },
+  "gurugram": {
+   "name_en": "Gurugram",
+   "name_hi": "गुरुग्राम"
+  },
+  "hisar": {
+   "name_en": "Hisar",
+   "name_hi": "हिसार"
+  },
+  "jalandhar": {
+   "name_en": "Jalandhar",
+   "name_hi": "जालंधर"
+  },
+  "narnaul": {
+   "name_en": "Narnaul, Mahendragarh",
+   "name_hi": "नारनौल, महेंद्रगढ़"
+  },
+  "pilani": {
+   "name_en": "Pilani, Jhunjhunu",
+   "name_hi": "पिलानी, झुंझुनूं"
+  },
+  "sikar": {
+   "name_en": "Sikar",
+   "name_hi": "सीकर"
+  }
+ },
  "reported_nights": {
   "counts": {
    "correct_quiet": 6,

@@ -20,7 +20,9 @@
   display: flex;
   align-items: center;
   gap: var(--gap-3);
-  padding: 0.6rem var(--edge);
+  padding: 0.6rem var(--edge) 1.1rem;
+  /* Where a cloth runs up under the masthead, the links still need a dark ground. */
+  background: linear-gradient(rgb(10 14 36 / 0.82) 45%, rgb(10 14 36 / 0));
 }
 
 .masthead__brand {

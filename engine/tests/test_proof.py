@@ -145,3 +145,12 @@ def test_proof_counts_frost_nights_and_calls_for_the_headline():
     assert tally["pehra_called"] == sum(n["state"] == "CALL" for n in frost)
     assert tally["plain_called"] == sum(n["baseline_state"] == "CALL" for n in frost)
     assert tally["pehra_called"] > tally["plain_called"]
+
+
+def test_the_proof_names_every_place_it_mentions_in_both_languages():
+    proof = calibrate.build_proof()
+    mentioned = {n["place_id"] for part in ("reported_nights", "every_night") for n in proof[part]["nights"]}
+    mentioned |= set(proof["memories"])
+    for place_id in mentioned:
+        names = proof["places"][place_id]
+        assert names["name_en"] and names["name_hi"]

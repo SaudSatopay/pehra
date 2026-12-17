@@ -234,6 +234,8 @@ def build_proof() -> dict:
                       "estimate_mean": overshoot.estimate_mean,
                       "station_min": overshoot.station_min},
         "memories": {k: asdict(m) for k, m in sorted(reported.memories.items())},
+        "places": {k: {"name_en": place.name_en, "name_hi": place.name_hi}
+                   for k, place in sorted(store.load_places().items())},
         "reported_nights": {
             "counts": reported.counts,
             "baseline_counts": reported.baseline_counts,

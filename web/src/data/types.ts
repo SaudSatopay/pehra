@@ -117,6 +117,7 @@ export type Proof = {
     gap_clear_mean: number; gap_clear_sd: number; n: number
     gap_other_mean: number; gap_other_sd: number; n_other: number
   }>
+  places: Record<string, { name_en: string; name_hi: string }>
   reported_nights: { counts: Counts; baseline_counts: Counts; nights: ProofNight[] }
   first_run: {
     run_on: string

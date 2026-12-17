@@ -1,0 +1,165 @@
+/* The proof: a plain document. Numbers in tables, every reading a link, nothing decorated. */
+
+.proof {
+  display: grid;
+  gap: var(--gap-5);
+  padding: 5.5rem var(--edge) var(--gap-5);
+  max-width: 68rem;
+}
+
+.proof h1 {
+  font-size: var(--step-5);
+  font-stretch: 124%;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+:lang(hi) .proof h1 {
+  line-height: 1.3;
+}
+
+.proof h2 {
+  font-size: var(--step-2);
+  font-stretch: 114%;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.proof__head,
+.proof section {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+
+.proof p,
+.proof li {
+  max-width: 68ch;
+}
+
+.proof__lede {
+  font-size: var(--step-1);
+  line-height: 1.4;
+  color: var(--chalk-soft);
+}
+
+.proof__result {
+  font-size: var(--step-1);
+  line-height: 1.4;
+  font-weight: 600;
+  padding-left: 0.9rem;
+  border-left: 5px solid var(--kesar);
+}
+
+.proof__note {
+  color: var(--chalk-soft);
+  font-size: var(--step--1);
+}
+
+.proof__fog {
+  padding: 1.25rem;
+  margin-inline: -0.5rem;
+  border: 1.5px dashed var(--chalk-soft);
+  border-radius: 4px;
+}
+
+.scroll {
+  justify-self: stretch;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.proof table {
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.proof th,
+.proof td {
+  padding: 0.55rem 1.1rem 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--chalk-faint);
+  white-space: nowrap;
+}
+
+.proof thead th {
+  color: var(--chalk-soft);
+  font-weight: 600;
+  white-space: normal;
+  min-width: 5.5rem;
+  vertical-align: bottom;
+  border-bottom: 2px solid var(--chalk-soft);
+}
+
+.proof tbody th {
+  font-weight: 600;
+}
+
+/* The small count tables must fit a phone without scrolling. */
+.proof .counts {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.proof .counts tbody th {
+  white-space: normal;
+}
+
+.proof .counts thead th {
+  min-width: 0;
+}
+
+.proof .counts td,
+.proof .counts thead th:not(:first-child) {
+  text-align: right;
+  padding-right: 0.4rem;
+}
+
+.proof td small {
+  display: block;
+  color: var(--chalk-soft);
+}
+
+/* A mark in the selvedge: green for right, madder for wrong. Always beside the words. */
+.proof .mark {
+  padding-left: 0.6rem;
+  box-shadow: inset 4px 0 0 var(--chalk-faint);
+}
+
+.proof .mark--good {
+  box-shadow: inset 4px 0 0 var(--tota);
+}
+
+.proof .mark--bad {
+  box-shadow: inset 4px 0 0 var(--majith);
+}
+
+.wrong,
+.proof__limits {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wrong li {
+  display: grid;
+  gap: 0.15rem;
+  padding-left: 0.9rem;
+  border-left: 5px solid var(--majith);
+}
+
+.wrong strong {
+  font-size: var(--step-1);
+  font-stretch: 110%;
+}
+
+.proof__limits li {
+  padding-left: 0.9rem;
+  border-left: 2px dashed var(--chalk-faint);
+}
