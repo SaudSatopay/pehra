@@ -6,7 +6,8 @@ from __future__ import annotations
 import hashlib
 import io
 import json
-from datetime import date
+from datetime import date, datetime
+from urllib.parse import parse_qsl
 
 import boto3
 from botocore.exceptions import ClientError
@@ -143,3 +144,23 @@ def tap_from(chat_id: int, data: str) -> dict:
     return {"update_id": 2, "callback_query": {
         "id": f"tap-{chat_id}", "from": {"id": chat_id}, "data": data,
         "message": {"message_id": 7, "chat": {"id": chat_id, "type": "private"}}}}
+
+
+def http(world, method: str, path: str, body=None, key: str | None = None,
+         now: str | None = None, query: str = "") -> tuple[int, dict | None]:
+    """A request as API Gateway's HTTP API hands it to the api function."""
+    from handlers import api
+
+    headers = {"content-type": "application/json"}
+    if key is not None:
+        headers["x-pehra-helper"] = key
+    event = {"version": "2.0", "routeKey": "$default", "rawPath": path, "rawQueryString": query,
+             "headers": headers,
+             "requestContext": {"http": {"method": method, "path": path,
+                                         "sourceIp": "203.0.113.9"}, "stage": "$default"},
+             "body": None if body is None else (body if isinstance(body, str) else json.dumps(body)),
+             "isBase64Encoded": False}
+    if query:
+        event["queryStringParameters"] = dict(parse_qsl(query))
+    reply = api.run(world, event, now=datetime.fromisoformat(now) if now else None)
+    return reply["statusCode"], json.loads(reply["body"]) if reply.get("body") else None

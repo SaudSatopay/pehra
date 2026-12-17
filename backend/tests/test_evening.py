@@ -116,6 +116,7 @@ def test_a_call_carries_the_words_for_what_may_follow(world):
     assert "श्यामलाल" in follow["neighbour"]["hi"] and "रामलाल" in follow["neighbour"]["hi"]
     assert follow["neighbour"]["ssml"].startswith("<speak>")
     assert "Ramlal" not in follow["thanks"]["hi"] and "धन्यवाद" in follow["thanks"]["hi"]
+    assert "सुबह खेत में पाला था?" in night_of(world, field)["morning"]["hi"]
 
 
 def test_a_quiet_night_is_recorded_and_starts_nothing(world):
@@ -127,6 +128,7 @@ def test_a_quiet_night_is_recorded_and_starts_nothing(world):
     record = night_of(world, field, "2026-01-05")
     assert result["states"] == {"QUIET": 1} and record["state"] == "QUIET"
     assert record["message"] is None and record["delivery"] == "none"
+    assert record["morning"] is None  # nobody is asked about a night Pehra kept quiet about
     assert executions(world) == []
 
 

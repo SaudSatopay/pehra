@@ -14,11 +14,12 @@ from datetime import timedelta
 
 from pehra.words import bot
 
-from handlers import decide, runs, send, store
+from handlers import answers, decide, send, store
 from handlers.clock import stamp, wall_clock
 from handlers.world import World, from_environment
 
 ACTIONS = ("done", "cannot")
+MORNING = ("frost", "clear")
 PRACTICE_GAP = timedelta(minutes=10)
 OK = {"statusCode": 200, "body": "ok"}
 
@@ -96,22 +97,27 @@ def _tap(world: World, query: dict, now) -> None:
     callback_id = query["id"]
     chat_id = query.get("from", {}).get("id")
     action, _, ref = (query.get("data") or "").partition("|")
-    if action not in ACTIONS:
+    if action not in ACTIONS + MORNING:
         _answer(world, callback_id, "")
         return
     night = _night_for(world, ref, chat_id)
     record = store.get_night(world, *night) if night else None
+    if action in MORNING:
+        if record is None or record.get("practice") or record.get("state") not in answers.GRADED:
+            _answer(world, callback_id, bot("not_yours", "hi"))
+        elif answers.morning(world, *night, frost=action == "frost", via="telegram", now=now):
+            _answer(world, callback_id, bot("answer_saved", "hi"))
+            _tell(world, chat_id, bot("morning_thanks", "hi"))
+        else:
+            _answer(world, callback_id, bot("already", "hi"))
+        return
     if record is None or not record.get("follow"):
         _answer(world, callback_id, bot("not_yours", "hi"))
         return
-    if not store.update_night(world, *night, unless_set="answer", answer=action,
-                              confirmed_via="telegram", answered_at=stamp(now)):
+    if not answers.confirm(world, *night, action, via="telegram", now=now):
         _answer(world, callback_id, bot("already", "hi"))
         return
     _answer(world, callback_id, bot("answer_saved", "hi"))
-    token = (store.get_night(world, *night) or {}).get("task_token")
-    if token:
-        runs.resume(world, token, action)  # a late tap finds nothing waiting; that is fine
     words = record["follow"]["thanks" if action == "done" else "cannot"]
     _tell(world, chat_id, send._caption(record, words["hi"], words["en"]))
 

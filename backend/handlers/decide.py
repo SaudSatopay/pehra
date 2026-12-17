@@ -16,7 +16,7 @@ from datetime import date, datetime, time, timedelta
 from botocore.exceptions import ClientError
 from pehra import live
 from pehra.advice import advice_for_decision
-from pehra.decide import CALL, Decision, decide
+from pehra.decide import CALL, HEADS_UP, Decision, decide
 from pehra.gap import nearest_memory
 from pehra.models import IST, Field, NightForecast, Place
 from pehra.night import evening_for
@@ -72,6 +72,8 @@ def _written(decision: Decision, field: Field, evening: date, now: datetime, *,
         "estimate": asdict(decision.estimate) if decision.estimate else None,
         "trace": [asdict(line) for line in decision.trace], "advice": advice,
         "message": words, "follow": follow, "delivery": "pending" if words else "none",
+        "morning": (_words("morning", field, decision, advice)
+                    if decision.state in (CALL, HEADS_UP) else None),
         "name": field.name, "crop": field.crop,
     }
 
@@ -105,6 +107,7 @@ def watch(world: World, event: dict) -> dict:
             "pk": pk, "sk": sk, "gsi1pk": sk, "gsi1sk": pk, "field_id": field.id,
             "label": item.get("label", "LIVE"), "name_en": item.get("name_en", field.name),
             "practice": False,
+            "place_id": memory.place_id if memory.n or memory.n_other else None,
             **_written(decision, field, evening, now,
                        neighbour=item.get("neighbour_name", ""),
                        called_yesterday=last_night.get("state") == CALL,
