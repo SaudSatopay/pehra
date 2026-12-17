@@ -167,3 +167,17 @@ def test_buttons_are_short_enough_to_read_at_a_glance():
 
     for key in ("done", "cannot", "frost", "clear", "page"):
         assert len(BOT["hi"][key]) <= 20, key
+
+
+def test_a_heads_up_gives_this_fields_own_advice():
+    night = night_with_min(9.5)
+    heads_up = decide(night, MUSTARD, FATEHPUR_LIKE, watch_time(night))
+    assert heads_up.state == "HEADS_UP"
+    advice = advice_for_decision(heads_up, MUSTARD, DAY)
+    assert "cover_nursery" not in advice
+    for lang in ("hi", "en"):
+        text = message("heads_up", lang, field=MUSTARD, decision=heads_up, advice=advice).text
+        assert "नर्सरी" not in text and "nursery" not in text.lower(), lang
+    veg = message("heads_up", "en", field=VEG, decision=heads_up,
+                  advice=advice_for(VEG, DAY, False)).text
+    assert "nursery" in veg.lower()

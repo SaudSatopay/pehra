@@ -169,3 +169,14 @@ def test_the_site_holds_exactly_the_nights_the_index_lists():
     listed = {entry["id"] for entry in json.loads((folder / "index.json").read_text(encoding="utf-8"))}
     held = {path.stem for path in folder.glob("*.json")} - {"index"}
     assert held == listed
+
+
+def test_the_replays_on_the_site_are_what_the_engine_gives_today():
+    # Like the proof page, the replays are generated: a change to the engine or its words
+    # must be followed by `uv run python -m pehra.replay`, or the site shows old numbers.
+    folder = replay.REPO / "web" / "src" / "data" / "replay"
+    for night in replay.store.load_nights():
+        held = (folder / f"{night.id}.json").read_text(encoding="utf-8")
+        assert held == json.dumps(replay.build_replay(night.id), ensure_ascii=False, indent=1), night.id
+    index = (folder / "index.json").read_text(encoding="utf-8")
+    assert index == json.dumps(replay.build_index(), ensure_ascii=False, indent=1)

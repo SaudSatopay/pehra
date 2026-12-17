@@ -290,9 +290,9 @@
  ],
  "message": {
   "kind": "heads_up",
-  "hi": "भंवरलाल जी, पहरा की तरफ़ से। आज रात ठंड तेज़ रहेगी, पाले का थोड़ा डर है। पारा करीब 2°C तक जा सकता है। नर्सरी और छोटे पौधे ढककर रखिए।",
-  "en": "भंवरलाल ji, this is Pehra. Tonight will be sharply cold, with a small chance of frost. It may fall to about 2°C. Keep the nursery and young plants covered.",
-  "ssml": "<speak><prosody rate=\"90%\">भंवरलाल जी, पहरा की तरफ़ से।<break time=\"350ms\"/>आज रात ठंड तेज़ रहेगी, पाले का थोड़ा डर है।<break time=\"350ms\"/>पारा करीब दो डिग्री तक जा सकता है।<break time=\"350ms\"/>नर्सरी और छोटे पौधे ढककर रखिए।</prosody></speak>",
+  "hi": "भंवरलाल जी, पहरा की तरफ़ से। आज रात ठंड तेज़ रहेगी, पाले का थोड़ा डर है। पारा करीब 2°C तक जा सकता है। शाम को ही हल्की सिंचाई कर दीजिए। नर्सरी और छोटे पौधों को टाट, पॉलीथिन या भूसे से ढक दीजिए, और सुबह धूप निकलने पर हटा दीजिए। पाले के दिनों में निराई-गुड़ाई मत कीजिए।",
+  "en": "भंवरलाल ji, this is Pehra. Tonight will be sharply cold, with a small chance of frost. It may fall to about 2°C. Give a light irrigation this evening, before dark. Cover the nursery and young plants with sacking, polythene or straw, and uncover them once the sun is up. Do not hoe or weed while the frost lasts.",
+  "ssml": "<speak><prosody rate=\"90%\">भंवरलाल जी, पहरा की तरफ़ से।<break time=\"350ms\"/>आज रात ठंड तेज़ रहेगी, पाले का थोड़ा डर है।<break time=\"350ms\"/>पारा करीब दो डिग्री तक जा सकता है।<break time=\"350ms\"/>शाम को ही हल्की सिंचाई कर दीजिए।<break time=\"350ms\"/>नर्सरी और छोटे पौधों को टाट, पॉलीथिन या भूसे से ढक दीजिए, और सुबह धूप निकलने पर हटा दीजिए।<break time=\"350ms\"/>पाले के दिनों में निराई-गुड़ाई मत कीजिए।</prosody></speak>",
   "audio": "audio/replay/sikar-2026-01-10.mp3"
  },
  "station": {
