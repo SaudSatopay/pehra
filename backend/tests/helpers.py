@@ -9,6 +9,7 @@ import json
 from datetime import date
 
 import boto3
+from botocore.exceptions import ClientError
 from botocore.validate import validate_parameters
 from pehra import live
 from pehra import store as engine_store
@@ -103,3 +104,42 @@ def executions(world) -> list[dict]:
     listed = world.sfn.list_executions(stateMachineArn=world.machine_arn)["executions"]
     return [json.loads(world.sfn.describe_execution(executionArn=e["executionArn"])["input"])
             for e in listed]
+
+
+class Runs:
+    """Stands where Step Functions stands for the calls that resume a waiting run."""
+
+    def __init__(self, sfn) -> None:
+        self._sfn, self.resumed, self.gone = sfn, [], False
+
+    def send_task_success(self, *, taskToken: str, output: str) -> dict:  # noqa: N803
+        if self.gone:
+            raise ClientError({"Error": {"Code": "TaskTimedOut", "Message": "too late"}},
+                              "SendTaskSuccess")
+        self.resumed.append((taskToken, json.loads(output)))
+        return {}
+
+    def __getattr__(self, name):
+        return getattr(self._sfn, name)
+
+
+def telegram_update(world, payload: dict, secret: str | None = None) -> dict:
+    """An update as API Gateway hands it to the webhook."""
+    return {"version": "2.0", "routeKey": "POST /telegram", "rawPath": "/telegram",
+            "headers": {"content-type": "application/json",
+                        "x-telegram-bot-api-secret-token":
+                            world.webhook_secret if secret is None else secret},
+            "requestContext": {"http": {"method": "POST", "path": "/telegram"}},
+            "body": json.dumps(payload), "isBase64Encoded": False}
+
+
+def text_from(chat_id: int, text: str) -> dict:
+    return {"update_id": 1, "message": {"message_id": 1, "text": text,
+                                        "chat": {"id": chat_id, "type": "private"},
+                                        "from": {"id": chat_id, "first_name": "Visitor"}}}
+
+
+def tap_from(chat_id: int, data: str) -> dict:
+    return {"update_id": 2, "callback_query": {
+        "id": f"tap-{chat_id}", "from": {"id": chat_id}, "data": data,
+        "message": {"message_id": 7, "chat": {"id": chat_id, "type": "private"}}}}

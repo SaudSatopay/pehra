@@ -124,3 +124,46 @@ def test_neighbour_message_names_both_people():
     msg = message("neighbour", "hi", field=VEG, decision=call_decision(), advice=[],
                   neighbour="श्याम")
     assert "श्याम" in msg.text and "रामलाल" in msg.text
+
+
+# What the bot says outside the voice note: buttons, replies, the practice label.
+
+def test_bot_words_exist_in_both_languages():
+    from pehra.words import BOT
+
+    assert set(BOT["hi"]) == set(BOT["en"])
+    assert all(text.strip() for lang in BOT.values() for text in lang.values())
+
+
+def test_bot_words_are_guarded_like_every_other_word():
+    from pehra.words import BOT
+
+    assert BOT["hi"]["done"] in all_template_text()
+    assert BOT["en"]["demo_wait"] in all_template_text()
+
+
+def test_practice_label_names_the_night_and_says_practice():
+    from pehra.words import practice_label
+
+    label = practice_label(date(2026, 12, 13))
+    assert label == "RECORDED · 13 Dec 2026 · अभ्यास"
+
+
+def test_bot_reply_fills_in_names_and_refuses_unknown_keys():
+    from pehra.words import bot
+
+    assert "रामलाल" in bot("welcome_farmer", "hi", name="रामलाल")
+    assert "Shyamlal" in bot("welcome_neighbour", "en", name="Ramlal", neighbour="Shyamlal")
+    try:
+        bot("no_such_reply", "hi")
+    except KeyError:
+        pass
+    else:
+        raise AssertionError("an unknown reply was accepted")
+
+
+def test_buttons_are_short_enough_to_read_at_a_glance():
+    from pehra.words import BOT
+
+    for key in ("done", "cannot", "frost", "clear", "page"):
+        assert len(BOT["hi"][key]) <= 20, key

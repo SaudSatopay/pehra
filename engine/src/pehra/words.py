@@ -8,6 +8,7 @@ sacking, polythene, straw).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from xml.sax.saxutils import escape
 
 from pehra.advice import COVER, NO_HOE, WATER
@@ -77,6 +78,78 @@ TEMPLATES = {
         "cannot": ["All right {name} ji.", "We are telling your neighbour now."],
     },
 }
+
+
+# What the bot says outside the voice note: buttons, replies, the practice label.
+BOT = {
+    "hi": {
+        "done": "✓ कर दिया",
+        "cannot": "नहीं कर पाऊँगा",
+        "page": "आज की रात देखें",
+        "page_replay": "वह रात देखें",
+        "reminder": "याद दिला रहे हैं।",
+        "frost": "हाँ, पाला था",
+        "clear": "नहीं, पाला नहीं था",
+        "already": "आपका जवाब पहले ही दर्ज है।",
+        "answer_saved": "जवाब दर्ज हो गया।",
+        "morning_thanks": "धन्यवाद। आपका जवाब दर्ज हो गया।",
+        "welcome_farmer": "नमस्कार {name} जी। पाले वाली रात से पहले पहरा आपको यहीं ख़बर देगा।",
+        "welcome_neighbour": ("नमस्कार {neighbour} जी। {name} जी से बात न हो पाए, "
+                              "तो पहरा पाले की ख़बर आपको देगा।"),
+        "hello": ("यह पहरा है: पाले वाली रात से पहले किसान को ख़बर देने वाला पहरेदार। "
+                  "एक असली रात का अभ्यास देखने के लिए /demo भेजिए।"),
+        "unknown_link": "यह कड़ी पहचानी नहीं गई। अपने सहायक से नया कार्ड माँगिए।",
+        "not_yours": "यह बटन किसी और खेत का है।",
+        "demo_started": "अभ्यास शुरू। यह एक असली रात है, आज की नहीं। ख़बर अभी आ रही है।",
+        "demo_wait": "थोड़ी देर बाद फिर भेजिए। एक अभ्यास दस मिनट में एक बार हो सकता है।",
+        "demo_full": "आज के अभ्यास पूरे हो गए। कल फिर भेजिए।",
+        "practice_reminder": "याद दिला रहे हैं। (असल में यह एक घंटे बाद आता है।)",
+        "practice_neighbour": "जवाब नहीं आया, इसलिए अब पड़ोसी को ख़बर जाती है। यह वही संदेश है।",
+        "practice_frost": "उस सुबह {place} में थर्मामीटर {reading}°C पर था। पाला पड़ा।",
+        "practice_clear": "उस सुबह {place} में थर्मामीटर {reading}°C पर था। पाला नहीं पड़ा।",
+        "practice_unknown": "उस सुबह का थर्मामीटर का आँकड़ा दर्ज नहीं है।",
+    },
+    "en": {
+        "done": "✓ Done",
+        "cannot": "I cannot do it",
+        "page": "See tonight",
+        "page_replay": "See that night",
+        "reminder": "A reminder.",
+        "frost": "Yes, there was frost",
+        "clear": "No, there was no frost",
+        "already": "Your answer is already recorded.",
+        "answer_saved": "Answer recorded.",
+        "morning_thanks": "Thank you. Your answer is recorded.",
+        "welcome_farmer": "Namaste {name} ji. Pehra will warn you here before a frost night.",
+        "welcome_neighbour": ("Namaste {neighbour} ji. If {name} ji cannot be reached, "
+                              "Pehra will bring the frost warning to you."),
+        "hello": ("This is Pehra, a night watch that warns farmers before a frost night. "
+                  "Send /demo to practise with a real recorded night."),
+        "unknown_link": "This link was not recognised. Ask your helper for a new card.",
+        "not_yours": "This button belongs to another field.",
+        "demo_started": "Practice started. This is a real recorded night, not tonight. "
+                        "The warning is on its way.",
+        "demo_wait": "Try again in a few minutes. One practice run every ten minutes.",
+        "demo_full": "Today's practice runs are used up. Try again tomorrow.",
+        "practice_reminder": "A reminder. (In the live watch this comes an hour later.)",
+        "practice_neighbour": "No answer came, so the neighbour is told now. "
+                              "This is the message they get.",
+        "practice_frost": "That morning the thermometer at {place} read {reading}°C. Frost came.",
+        "practice_clear": "That morning the thermometer at {place} read {reading}°C. "
+                          "No frost came.",
+        "practice_unknown": "No thermometer reading is on record for that morning.",
+    },
+}
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def bot(key: str, lang: str, **names: str) -> str:
+    return BOT[lang][key].format(**names)
+
+
+def practice_label(evening: date) -> str:
+    """Stamped on every message of a recorded night run for practice."""
+    return f"RECORDED · {evening.day} {MONTHS[evening.month - 1]} {evening.year} · अभ्यास"
 
 
 @dataclass(frozen=True)
@@ -152,4 +225,5 @@ def all_template_text() -> str:
         for sentences in TEMPLATES[lang].values():
             parts += sentences
         parts += ADVICE_LINES[lang].values()
+        parts += BOT[lang].values()
     return "\n".join(parts)

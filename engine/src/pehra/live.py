@@ -14,7 +14,6 @@ from pehra.calibrate import DAILY_PLACES, _pairs
 from pehra.gap import PlaceMemory, fit_memory
 from pehra.replay import memory_for
 
-
 # A practice run's neighbour is invented too. The visitor's own chat stands in for both.
 PRACTICE_NEIGHBOUR = "श्यामलाल"
 

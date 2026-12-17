@@ -28,6 +28,7 @@ class World:
     webhook_secret: str = ""
     site_url: str = ""
     bot_name: str = ""
+    daily_practice_cap: int = 200  # practice runs per day, all visitors together
     decide_later: Callable[[dict], None] | None = None
 
 

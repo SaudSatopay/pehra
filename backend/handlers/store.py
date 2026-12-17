@@ -195,6 +195,35 @@ def nights_of(world, evening: str) -> list[dict]:
     return _listed(world, f"NIGHT#{evening}")
 
 
+def _conditional(world, request: dict) -> bool:
+    try:
+        world.table.update_item(**request)
+    except ClientError as error:
+        if error.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            return False
+        raise
+    return True
+
+
+def claim_practice(world, chat_id: int, now: str, cutoff: str) -> bool:
+    """One practice run per chat at a time: true if this chat's last one began at `cutoff`
+    or earlier. Both are India-time stamps, which sort as text."""
+    return _conditional(world, {
+        "Key": {"pk": f"PRACTICE#{chat_id}", "sk": "LAST"},
+        "UpdateExpression": "SET started = :now",
+        "ConditionExpression": "attribute_not_exists(started) OR started <= :cutoff",
+        "ExpressionAttributeValues": {":now": now, ":cutoff": cutoff}})
+
+
+def take_practice_slot(world, day: str, cap: int) -> bool:
+    """Counts a practice run against the day's cap, all visitors together."""
+    return _conditional(world, {
+        "Key": {"pk": "PRACTICE_DAY", "sk": day},
+        "UpdateExpression": "ADD runs :one",
+        "ConditionExpression": "attribute_not_exists(runs) OR runs < :cap",
+        "ExpressionAttributeValues": {":one": 1, ":cap": cap}})
+
+
 def practice_runs(world) -> list[dict]:
     return _listed(world, "PRACTICE")
 
