@@ -118,14 +118,22 @@ def field_for_token(world, token: str) -> tuple[dict, str] | None:
     return (field, link["role"]) if field else None
 
 
-def link_chat(world, chat_id: int, field_id: str, role: str) -> None:
-    world.table.put_item(Item={"pk": f"CHAT#{chat_id}", "sk": f"FIELD#{field_id}",
-                               "field_id": field_id, "role": role})
+def link_chat(world, chat_id: int, field_id: str, role: str) -> bool:
+    """Ties a chat to a field. The first chat to use a link keeps it: the link is also the
+    page's address, which may be forwarded, and that must not move the warnings elsewhere.
+    False when another chat already holds the field; the helper enrols the field again."""
     attribute = "chat_id" if role == "farmer" else "neighbour_chat_id"
-    world.table.update_item(Key={"pk": f"FIELD#{field_id}", "sk": "META"},
-                            UpdateExpression="SET #a = :chat",
-                            ExpressionAttributeNames={"#a": attribute},
-                            ExpressionAttributeValues={":chat": chat_id})
+    taken = _conditional(world, {
+        "Key": {"pk": f"FIELD#{field_id}", "sk": "META"},
+        "UpdateExpression": "SET #a = :chat",
+        "ConditionExpression": "attribute_not_exists(#a) OR #a = :chat",
+        "ExpressionAttributeNames": {"#a": attribute},
+        "ExpressionAttributeValues": {":chat": chat_id},
+    })
+    if taken:
+        world.table.put_item(Item={"pk": f"CHAT#{chat_id}", "sk": f"FIELD#{field_id}",
+                                   "field_id": field_id, "role": role})
+    return taken
 
 
 # Places

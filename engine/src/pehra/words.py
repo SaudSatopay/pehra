@@ -99,6 +99,7 @@ BOT = {
         "hello": ("यह पहरा है: पाले वाली रात से पहले किसान को ख़बर देने वाला पहरेदार। "
                   "एक असली रात का अभ्यास देखने के लिए /demo भेजिए।"),
         "unknown_link": "यह कड़ी पहचानी नहीं गई। अपने सहायक से नया कार्ड माँगिए।",
+        "taken": "यह खेत पहले से किसी और फ़ोन से जुड़ा है। बदलना हो तो अपने सहायक से कहिए।",
         "not_yours": "यह बटन किसी और खेत का है।",
         "demo_started": "अभ्यास शुरू। यह एक असली रात है, आज की नहीं। ख़बर अभी आ रही है।",
         "demo_wait": "थोड़ी देर बाद फिर भेजिए। एक अभ्यास दस मिनट में एक बार हो सकता है।",
@@ -126,6 +127,7 @@ BOT = {
         "hello": ("This is Pehra, a night watch that warns farmers before a frost night. "
                   "Send /demo to practise with a real recorded night."),
         "unknown_link": "This link was not recognised. Ask your helper for a new card.",
+        "taken": "This field is already linked to another phone. Ask your helper to change it.",
         "not_yours": "This button belongs to another field.",
         "demo_started": "Practice started. This is a real recorded night, not tonight. "
                         "The warning is on its way.",

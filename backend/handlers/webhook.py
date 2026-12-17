@@ -51,7 +51,9 @@ def _start(world: World, chat_id, words: list[str]) -> None:
         _tell(world, chat_id, _both("unknown_link"))
         return
     field, role = found
-    store.link_chat(world, chat_id, field["id"], role)
+    if not store.link_chat(world, chat_id, field["id"], role):
+        _tell(world, chat_id, _both("taken"))
+        return
     key = "welcome_farmer" if role == "farmer" else "welcome_neighbour"
     _tell(world, chat_id, bot(key, "hi", name=field["name"],
                               neighbour=field.get("neighbour_name", "")))

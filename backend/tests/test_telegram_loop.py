@@ -173,6 +173,20 @@ def test_start_link_ties_chat_to_field(world):
     assert "श्यामलाल" in world.telegram.texts(NEIGHBOUR)[0]
 
 
+def test_a_linked_field_is_not_taken_by_another_chat(world):
+    # The link is in the page's address, which a farmer may forward. Whoever holds it can
+    # read the page, but must not move the field's warnings to their own phone.
+    seed_memories(world)
+    field = add_field(world)
+    say(world, FARMER, f"/start {field['token']}")
+    say(world, STRANGER, f"/start {field['token']}")
+    assert store.get_field(world, field["id"])["chat_id"] == FARMER
+    assert "पहले से" in world.telegram.texts(STRANGER)[0]
+    say(world, FARMER, f"/start {field['token']}")  # the same phone again is welcome
+    assert store.get_field(world, field["id"])["chat_id"] == FARMER
+    assert "रामलाल" in world.telegram.texts(FARMER)[-1]
+
+
 def test_an_unknown_link_and_a_bare_start_are_answered_politely(world):
     say(world, STRANGER, "/start not-a-real-link")
     say(world, STRANGER, "/start")
