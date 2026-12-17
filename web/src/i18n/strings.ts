@@ -251,6 +251,7 @@ const en = {
   'farmer.practice.note': 'The recorded night of {date}. Nothing tapped here is sent.',
   'farmer.loading': 'Opening…',
   'farmer.sending': 'Sending…',
+  'page.broken': 'This page did not open properly. Try again.',
   'farmer.tap_failed': 'The tap did not reach Pehra. Tap again.',
   'farmer.cloth': 'Tonight’s sky over the field, drawn as dyed cloth.',
   'farmer.open_practice': 'Open the practice page',
@@ -590,6 +591,7 @@ const hi: Record<keyof typeof en, string> = {
   'farmer.practice.note': '{date} की दर्ज रात। यहाँ दबाया गया कोई बटन कहीं नहीं भेजा जाता।',
   'farmer.loading': 'खुल रहा है…',
   'farmer.sending': 'भेज रहे हैं…',
+  'page.broken': 'यह पन्ना ठीक से नहीं खुला। फिर कोशिश कीजिए।',
   'farmer.tap_failed': 'बटन की ख़बर पहरा तक नहीं पहुँची। फिर दबाइए।',
   'farmer.cloth': 'खेत के ऊपर आज रात का आसमान, रंगे हुए कपड़े पर।',
   'farmer.open_practice': 'अभ्यास वाला पन्ना खोलिए',
@@ -685,7 +687,8 @@ export const STRINGS = { en, hi }
 export type Key = keyof typeof en
 
 export function t(key: Key, lang: Lang, slots: Record<string, string | number> = {}): string {
-  return STRINGS[lang][key].replace(/\{(\w+)\}/g, (whole, name: string) =>
+  // A key with no words (a newer server's state, say) shows itself rather than break the page.
+  return (STRINGS[lang][key] ?? key).replace(/\{(\w+)\}/g, (whole, name: string) =>
     name in slots ? String(slots[name]) : whole,
   )
 }

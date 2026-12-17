@@ -37,7 +37,7 @@ export function Tonight({ token }: { token: string }) {
   const [practiceNight, setPracticeNight] = useState<TonightReply | null | 'failed'>(null)
   const practice = token === PRACTICE_TOKEN
   const key = `${token}#${attempt}`
-  const loadedAt = useRef(Date.now())
+  const loadedAt = useRef<number | null>(null) // when the page last had an answer
   const again = () => setAttempt((n) => n + 1)
 
   // A phone keeps a tab for days. Coming back to it, the page asks for tonight again rather
@@ -45,7 +45,8 @@ export function Tonight({ token }: { token: string }) {
   useEffect(() => {
     if (practice) return
     const back = () => {
-      if (document.visibilityState === 'visible' && Date.now() - loadedAt.current > STALE_AFTER_MS) again()
+      const at = loadedAt.current
+      if (document.visibilityState === 'visible' && at !== null && Date.now() - at > STALE_AFTER_MS) again()
     }
     document.addEventListener('visibilitychange', back)
     window.addEventListener('pageshow', back)

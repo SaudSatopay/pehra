@@ -46,3 +46,20 @@ test('a farmer’s page has no site menu, speaks Hindi first, and the register s
   expect(await screen.findByRole('heading', { level: 1, name: 'रात का रजिस्टर' })).toBeTruthy()
   expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0)
 })
+
+test('a farmer’s page opens in Hindi even if this phone last chose English, and remembers no choice', async () => {
+  localStorage.setItem('pehra.lang', 'en')
+  go('#/tonight/practice')
+  const first = render(<App />)
+  expect(await screen.findByRole('button', { name: 'कर दिया' })).toBeTruthy()
+  // One tap on English is for this visit only: the next time the link opens, it is Hindi again.
+  localStorage.removeItem('pehra.lang')
+  act(() => {
+    screen.getByRole('button', { name: 'English' }).click()
+  })
+  expect(await screen.findByRole('button', { name: 'Done' })).toBeTruthy()
+  expect(localStorage.getItem('pehra.lang')).toBeNull()
+  first.unmount()
+  render(<App />)
+  expect(await screen.findByRole('button', { name: 'कर दिया' })).toBeTruthy()
+})

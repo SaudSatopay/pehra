@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { LangProvider } from './i18n/lang'
 import { farmerPage, useRoute } from './router'
+import { Boundary } from './shell/Boundary'
 import { Shell } from './shell/Shell'
 
 /* Each screen is its own download: a farmer opening a link on a weak signal fetches only the
@@ -27,25 +28,29 @@ export default function App() {
   }, [page])
 
   return (
-    <LangProvider initial={farmer ? 'hi' : 'en'}>
+    <LangProvider initial="en" force={farmer ? 'hi' : undefined}>
       {/* A farmer's page is the whole screen: no site menu, nothing to find one's way through. */}
       {farmer && (
         <main id="page">
-          <Suspense fallback={<Waiting />}>
-            {route.name === 'tonight' && <Tonight key={route.token} token={route.token} />}
-            {route.name === 'enrol' && <Enrol key={route.key ?? ''} helperKey={route.key} />}
-          </Suspense>
+          <Boundary key={page}>
+            <Suspense fallback={<Waiting />}>
+              {route.name === 'tonight' && <Tonight key={route.token} token={route.token} />}
+              {route.name === 'enrol' && <Enrol key={route.key ?? ''} helperKey={route.key} />}
+            </Suspense>
+          </Boundary>
         </main>
       )}
       {!farmer && (
         <Shell>
-          <Suspense fallback={<Waiting />}>
-            {route.name === 'landing' && <Landing />}
-            {route.name === 'night' && <OneNight id={route.id} />}
-            {route.name === 'proof' && <Proof />}
-            {route.name === 'register' && <Register key={route.key ?? ''} helperKey={route.key} />}
-            {route.name === 'missing' && <NotFound />}
-          </Suspense>
+          <Boundary key={page}>
+            <Suspense fallback={<Waiting />}>
+              {route.name === 'landing' && <Landing />}
+              {route.name === 'night' && <OneNight id={route.id} />}
+              {route.name === 'proof' && <Proof />}
+              {route.name === 'register' && <Register key={route.key ?? ''} helperKey={route.key} />}
+              {route.name === 'missing' && <NotFound />}
+            </Suspense>
+          </Boundary>
         </Shell>
       )}
     </LangProvider>
