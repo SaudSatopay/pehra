@@ -203,7 +203,12 @@ def places_for_web() -> list[dict]:
 def write_replays() -> None:
     target = REPO / "web" / "src" / "data" / "replay"
     target.mkdir(parents=True, exist_ok=True)
-    for night in store.load_nights():
+    nights = store.load_nights()
+    keep = {f"{night.id}.json" for night in nights} | {"index.json"}
+    for old in target.glob("*.json"):  # the site bundles every file here
+        if old.name not in keep:
+            old.unlink()
+    for night in nights:
         (target / f"{night.id}.json").write_text(
             json.dumps(build_replay(night.id), ensure_ascii=False, indent=1),
             encoding="utf-8", newline="\n")

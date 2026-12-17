@@ -154,3 +154,18 @@ def test_the_proof_names_every_place_it_mentions_in_both_languages():
     for place_id in mentioned:
         names = proof["places"][place_id]
         assert names["name_en"] and names["name_hi"]
+
+
+def test_the_proof_page_is_what_the_data_gives_today():
+    written = (calibrate.REPO / "docs" / "proof.md").read_text(encoding="utf-8")
+    assert written == calibrate.render_markdown(calibrate.build_proof())
+
+
+def test_the_readme_scoreboard_is_copied_from_the_proof_page():
+    proof_page = (calibrate.REPO / "docs" / "proof.md").read_text(encoding="utf-8")
+    board = calibrate.scoreboard(proof_page)
+    assert "| Outcome | Pehra |" in board and "**The result.**" in board
+    assert "below" not in board  # the README has no "below" for it
+    readme = (calibrate.REPO / "README.md").read_text(encoding="utf-8")
+    assert calibrate.with_scoreboard(readme, board) == readme
+    assert board in readme

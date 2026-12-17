@@ -4,6 +4,23 @@ Design document for the Winter Hacks entry (WeMakeDevs x AWS, 17–20 December 2
 
 > Written shortly after midnight IST on 17 December 2026, before the hackathon clock opened at 08:00 IST. It is planning only. No product code, repository, scaffold or asset existed when this was written. Numbers marked *(night-before check)* come from throwaway queries against public weather archives and must be re-derived by the project's own code after the start.
 
+## What the build changed
+
+The text below is kept as it was written. Where the build departed from it, the change is listed here; the numbers that count are in [proof.md](proof.md), which the code writes.
+
+- **Calm wind (6.2)** is below 10 km/h on the forecast's 10 m wind, not 7. FAO's 2 m/s is measured at 2 m, which is about 10 km/h at 10 m. Decided before any test was run.
+- **The gap (6.2, 6.3).** Each place learns two gaps, one for clear calm nights and one for other nights, instead of a fixed 0.5 °C on other nights: records at Churu and Hisar show the forecast running warm on cloudy nights too. The gap is scaled by the night's score instead of switched on and off. There is no separate forecast-error term (6.2, step 4), because the gap is itself measured against day-before forecasts.
+- **A fog rule (6.2)** was added after the first full test raised five false alarms: a very humid evening forecast shrinks the clear-night gap. It was written after seeing those nights, so the proof keeps the first run beside the second and says the lower count is not an independent test.
+- **Heads-ups are scored on their own**, never counted as hits.
+- **Ensembles (6.1)** are not fetched. The spread comes from each place's memory.
+- **The live watch's memory** uses every reading in hand, 2026 included; the proof's uses only readings from before 2026. The README says so.
+- **Replay nights (5.2).** The Jalandhar 12–13 January 2026 "miss" has no dated thermometer reading, so it cannot be scored. The replay shows eight nights instead, including two verified wrong ones (a false alarm at Fatehpur on 15–16 December 2026, and a heads-up at Sikar on 10–11 January 2026 when frost came) and the foggy night the first run got wrong. The mild night is 12 December 2026. So the honesty line "a wrong cloud forecast produces a miss; one is in the replay" (10) became: the replay shows the wrong nights the test found.
+- **No map (5.4).** Enrolment takes the phone's location, or a spoken list of the places Pehra knows.
+- **Not used (8):** Amazon Location Service and Bedrock. Messages are fixed text in both languages.
+- **The farmer's verdict (5.3)** is always drawn on the night sky; only the morning question gets the dawn, because the saffron word lost contrast against the dusk colours.
+- **Added during the build (5.8):** every control on a farmer's screen speaks, including the language switch and the village names; the last verdict and its voice note are kept on the phone for when there is no network; and everything a farmer must read is held to 7:1 contrast against the cloth at every hour.
+- **Not done yet:** section 11 (calls to growers, the Hindi read-through, real fields) and deployment.
+
 ## 1. What it is, and why
 
 A vegetable grower near Fatehpur in Sikar district, Rajasthan, at 5:30 on a clear December evening. The weather forecast for tonight says a low of about 8°C. By dawn the thermometer at Fatehpur reads 0°C and there is ice on the crop.

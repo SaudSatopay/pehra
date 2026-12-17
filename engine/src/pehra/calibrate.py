@@ -12,6 +12,7 @@ Run:  uv run python -m pehra.calibrate
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from dataclasses import asdict, dataclass, replace
 from datetime import date, datetime, time, timedelta
@@ -413,16 +414,41 @@ The gap is how far the local thermometer falls below the day-before forecast.
 """
 
 
+SCOREBOARD_START = ("<!-- scoreboard: copied from docs/proof.md by "
+                    "`uv run python -m pehra.calibrate`. Do not edit by hand. -->")
+SCOREBOARD_END = "<!-- /scoreboard -->"
+
+
+def scoreboard(proof_page: str) -> str:
+    """The proof page's result and its count of outcomes, word for word, for the README."""
+    result = re.search(r"\*\*The result\.\*\*.*?(?=\n\n)", proof_page, re.S)
+    table = re.search(r"## 1\. The 2026 nights\n\n(\|.*?)(?=\n\n)", proof_page, re.S)
+    if not result or not table:
+        raise ValueError("docs/proof.md has no result paragraph or no count of outcomes")
+    words = result.group(0).removesuffix(" That story is told below.")
+    return f"{words}\n\n{table.group(1)}"
+
+
+def with_scoreboard(readme: str, board: str) -> str:
+    start, end = readme.find(SCOREBOARD_START), readme.find(SCOREBOARD_END)
+    if start < 0 or end < start:
+        raise ValueError("README.md has no scoreboard markers")
+    return f"{readme[:start]}{SCOREBOARD_START}\n{board}\n{readme[end:]}"
+
+
 def write_proof() -> None:
     proof = build_proof()
     target = REPO / "web" / "src" / "data" / "proof.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(proof, ensure_ascii=False, indent=1), encoding="utf-8",
                       newline="\n")
-    (REPO / "docs" / "proof.md").write_text(render_markdown(proof), encoding="utf-8",
-                                            newline="\n")
+    page = render_markdown(proof)
+    (REPO / "docs" / "proof.md").write_text(page, encoding="utf-8", newline="\n")
+    readme = REPO / "README.md"
+    readme.write_text(with_scoreboard(readme.read_text(encoding="utf-8"), scoreboard(page)),
+                      encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
     write_proof()
-    print("wrote web/src/data/proof.json and docs/proof.md")
+    print("wrote web/src/data/proof.json, docs/proof.md and the README's scoreboard")

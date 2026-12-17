@@ -1,5 +1,5 @@
-import { render, screen, within } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { cleanup, render, screen, within } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
 import { FIRST_NIGHT, PROOF } from '../data/replays'
 import { degrees } from '../i18n/format'
 import { LangProvider } from '../i18n/lang'
@@ -69,4 +69,42 @@ test('the page reads in Hindi when Hindi is chosen', () => {
   show('hi')
   expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('थर्मामीटर')
   expect(screen.getByRole('link', { name: 'एक असली रात देखिए' })).toBeTruthy()
+})
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
+
+const AWS = [
+  'Amazon EventBridge Scheduler',
+  'AWS Lambda',
+  'Amazon S3',
+  'Amazon DynamoDB',
+  'AWS Step Functions',
+  'Amazon Polly',
+  'Amazon API Gateway',
+  'AWS Amplify Hosting',
+  'AWS Secrets Manager',
+  'AWS CDK',
+]
+
+test('the AWS section appears only on a site that talks to a deployed stack', () => {
+  vi.stubEnv('VITE_PEHRA_API', 'http://localhost:8787')
+  show()
+  expect(screen.queryByRole('region', { name: 'The night watch, on AWS' })).toBeNull()
+  cleanup()
+
+  vi.stubEnv('VITE_PEHRA_API', 'https://abc123.execute-api.ap-south-1.amazonaws.com')
+  show()
+  const section = screen.getByRole('region', { name: 'The night watch, on AWS' })
+  for (const service of AWS) expect(within(section).getAllByText(service).length, service).toBeGreaterThan(0)
+  expect(within(section).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4)
+})
+
+test('the AWS section reads in Hindi, with the services under their own names', () => {
+  vi.stubEnv('VITE_PEHRA_API', 'https://abc123.execute-api.ap-south-1.amazonaws.com')
+  show('hi')
+  const section = screen.getByRole('region', { name: 'AWS पर रात का पहरा' })
+  expect(within(section).getAllByText('AWS Step Functions').length).toBeGreaterThan(0)
+  expect(within(section).getByText('सुबह 8:30')).toBeTruthy()
 })

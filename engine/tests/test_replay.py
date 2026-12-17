@@ -160,3 +160,12 @@ def test_places_for_web_lists_every_place_with_its_coordinates():
     fatehpur = next(p for p in places if p["id"] == "fatehpur")
     assert fatehpur == {"id": "fatehpur", "name_en": "Fatehpur, Sikar", "name_hi": "फतेहपुर, सीकर",
                         "lat": 27.99, "lon": 74.96}
+
+
+def test_the_site_holds_exactly_the_nights_the_index_lists():
+    # The site bundles every file in web/src/data/replay; a night dropped from the list must
+    # not linger there with numbers from an older engine.
+    folder = replay.REPO / "web" / "src" / "data" / "replay"
+    listed = {entry["id"] for entry in json.loads((folder / "index.json").read_text(encoding="utf-8"))}
+    held = {path.stem for path in folder.glob("*.json")} - {"index"}
+    assert held == listed

@@ -18,6 +18,55 @@ const FROST = ['hit', 'miss', 'heads_up_frost']
 const STEPS: PictureName[] = ['sky', 'tally', 'speaker']
 const LIMITS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
+/* The night's hours and the AWS services at work in each (infra/lib/pehra-stack.ts).
+   Product names, the same in both languages. */
+const ON_AWS: { hour: 1 | 2 | 3 | 4; services: string[] }[] = [
+  { hour: 1, services: ['Amazon EventBridge Scheduler', 'AWS Lambda', 'Amazon S3', 'Amazon DynamoDB'] },
+  { hour: 2, services: ['AWS Step Functions', 'Amazon Polly'] },
+  { hour: 3, services: ['AWS Step Functions', 'Amazon API Gateway'] },
+  { hour: 4, services: ['Amazon EventBridge Scheduler', 'AWS Lambda', 'Amazon DynamoDB'] },
+]
+const BUILT_WITH = ['AWS CDK', 'AWS Amplify Hosting', 'AWS Secrets Manager', 'Amazon CloudWatch', 'AWS X-Ray']
+
+/** Only a site built against the deployed stack's API says the watch runs on AWS. */
+function onAws(): boolean {
+  return (import.meta.env.VITE_PEHRA_API ?? '').startsWith('https://')
+}
+
+function Services({ names, label }: { names: string[]; label: string }) {
+  return (
+    <ul className="watch__aws" role="list" aria-label={label}>
+      {names.map((name) => (
+        <li key={name}>{name}</li>
+      ))}
+    </ul>
+  )
+}
+
+function OnAws() {
+  const { t } = useLang()
+  return (
+    <section className="aws" aria-labelledby="aws-title">
+      <h2 id="aws-title">{t('aws.title')}</h2>
+      <p className="aws__lead">{t('aws.lead')}</p>
+      <ol className="watch" role="list">
+        {ON_AWS.map(({ hour, services }) => {
+          const when = t(`aws.${hour}.when` as Key)
+          return (
+            <li key={hour}>
+              <p className="watch__when">{when}</p>
+              <p className="watch__what">{t(`aws.${hour}.what` as Key)}</p>
+              <Services names={services} label={t('aws.services', { when })} />
+            </li>
+          )
+        })}
+      </ol>
+      <p className="aws__code">{t('aws.code')}</p>
+      <Services names={BUILT_WITH} label={t('aws.code')} />
+    </section>
+  )
+}
+
 type Mark = 'called' | 'heads-up' | 'missed'
 
 /** One knot per frost night: tied solid when the night was called. */
@@ -167,6 +216,8 @@ export function Landing() {
           {t('score.link')}
         </a>
       </section>
+
+      {onAws() && <OnAws />}
 
       <section className="limits">
         <h2>{t('limits.title')}</h2>

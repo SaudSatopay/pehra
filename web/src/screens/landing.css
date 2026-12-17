@@ -284,6 +284,97 @@
 }
 
 /* What Pehra is not. */
+/* Where AWS fits: the night's hours, knotted on one running stitch. */
+.aws {
+  display: grid;
+  gap: var(--gap-3);
+  justify-items: start;
+  padding: var(--gap-5) var(--edge);
+  border-top: 1.5px dashed var(--chalk-faint);
+}
+
+.aws__lead,
+.aws__code {
+  max-width: 60ch;
+}
+
+.aws__code {
+  margin-top: var(--gap-2);
+  color: var(--chalk-soft);
+}
+
+.watch {
+  display: grid;
+  gap: var(--gap-4);
+  margin: var(--gap-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.watch > li {
+  position: relative;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding-left: 2.25rem;
+}
+
+/* A knot for each hour. */
+.watch > li::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 0.6rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 3.5px;
+  background: var(--kesar);
+  transform: rotate(10deg);
+  box-shadow: 0 0 0 5px var(--kajal);
+}
+
+/* The stitch to the next hour. */
+.watch > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(0.15rem + 6px);
+  top: 1.6rem;
+  bottom: calc(-1 * var(--gap-4) + 0.4rem);
+  border-left: 2.5px dashed var(--sarson);
+  opacity: 0.75;
+}
+
+.watch__when {
+  color: var(--kesar);
+  font-size: var(--step-2);
+  font-stretch: 118%;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.watch__what {
+  max-width: 46ch;
+}
+
+.watch__aws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sarson);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+/* Under an hour the names stack, one to a line. */
+.watch .watch__aws {
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
 .limits {
   display: grid;
   gap: var(--gap-3);
@@ -364,4 +455,28 @@
   .limits ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .watch {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .watch > li {
+    padding: 2.4rem 0 0;
+  }
+
+  .watch > li::before {
+    left: 0;
+    top: 0.3rem;
+  }
+
+  .watch > li:not(:last-child)::after {
+    left: 1.5rem;
+    right: -2.25rem;
+    top: calc(0.3rem + 6px);
+    bottom: auto;
+    border-left: 0;
+    border-top: 2.5px dashed var(--sarson);
+  }
+
 }
