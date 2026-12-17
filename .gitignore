@@ -30,3 +30,6 @@ test-results/
 playwright-report/
 .DS_Store
 Thumbs.db
+
+# Lambda bundle, rebuilt on every synth
+infra/.build/
