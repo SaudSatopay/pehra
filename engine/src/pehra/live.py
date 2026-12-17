@@ -15,6 +15,10 @@ from pehra.gap import PlaceMemory, fit_memory
 from pehra.replay import memory_for
 
 
+# A practice run's neighbour is invented too. The visitor's own chat stands in for both.
+PRACTICE_NEIGHBOUR = "श्यामलाल"
+
+
 def memory_records(until: date | None = None) -> list[dict]:
     """Every measured place's memory, with the place's names.
 
@@ -60,7 +64,7 @@ def practice_bundle(night_id: str) -> dict:
     return {
         "night": {"id": night.id, "evening": night.evening.isoformat(), "crop": night.crop,
                   "sown": night.sown, "label": night.label, "farmer": night.farmer,
-                  "farmer_en": night.farmer_en},
+                  "farmer_en": night.farmer_en, "neighbour": PRACTICE_NEIGHBOUR},
         "place": asdict(place),
         "memory": asdict(memory_for(place, night.evening)),
         "payload": _trim(store.load_recorded(night.place_id, night.evening), night.evening),

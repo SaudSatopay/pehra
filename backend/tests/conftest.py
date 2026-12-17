@@ -5,7 +5,7 @@ import pytest
 from moto import mock_aws
 
 from handlers.world import World
-from tests.helpers import FakeTelegram, live_payload
+from tests.helpers import FakePolly, FakeTelegram, live_payload
 
 REGION = "ap-south-1"
 
@@ -40,7 +40,7 @@ def world(monkeypatch):
         yield World(
             table=table, s3=s3, bucket="pehra-test", sfn=sfn,
             machine_arn=machine["stateMachineArn"],
-            polly=boto3.client("polly", region_name=REGION),
+            polly=FakePolly(),
             fetch=lambda url: live_payload(), telegram=FakeTelegram(),
             helper_key="helper-key-for-tests", webhook_secret="hook-secret-for-tests",
             site_url="https://pehra.example", bot_name="PehraTestBot")

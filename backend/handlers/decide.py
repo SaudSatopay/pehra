@@ -44,23 +44,34 @@ def _forecast(world: World, cell_name: str, evening: date) -> NightForecast | No
     return parse_forecast(json.loads(found["Body"].read()), cell_name, evening, fetched_at)
 
 
+def _words(kind: str, field: Field, decision: Decision, advice: list[str],
+           neighbour: str = "") -> dict:
+    hindi = message(kind, "hi", field=field, decision=decision, advice=advice,
+                    neighbour=neighbour)
+    english = message(kind, "en", field=field, decision=decision, advice=advice,
+                      neighbour=neighbour)
+    return {"kind": kind, "hi": hindi.text, "en": english.text, "ssml": hindi.ssml}
+
+
 def _written(decision: Decision, field: Field, evening: date, now: datetime, *,
-             called_yesterday: bool = False, watered_yesterday: bool = False) -> dict:
+             neighbour: str = "", called_yesterday: bool = False,
+             watered_yesterday: bool = False) -> dict:
     """The engine's decision and its words, as a record."""
     advice = advice_for_decision(decision, field, evening, watered_yesterday)
     kind = evening_kind(decision.state, called_yesterday)
-    words = None
-    if kind:
-        hindi = message(kind, "hi", field=field, decision=decision, advice=advice)
-        english = message(kind, "en", field=field, decision=decision, advice=advice)
-        words = {"kind": kind, "hi": hindi.text, "en": english.text, "ssml": hindi.ssml}
+    words = _words(kind, field, decision, advice) if kind else None
+    follow = None
+    if decision.state == CALL:
+        follow = {"neighbour": _words("neighbour", field, decision, advice, neighbour),
+                  "thanks": _words("thanks", field, decision, advice),
+                  "cannot": _words("cannot", field, decision, advice)}
     return {
         "evening": evening.isoformat(), "decided_at": stamp(now), "state": decision.state,
         "probability": decision.probability, "threshold": decision.threshold,
         "learning": decision.learning, "stage": decision.stage,
         "estimate": asdict(decision.estimate) if decision.estimate else None,
         "trace": [asdict(line) for line in decision.trace], "advice": advice,
-        "message": words, "delivery": "pending" if words else "none",
+        "message": words, "follow": follow, "delivery": "pending" if words else "none",
         "name": field.name, "crop": field.crop,
     }
 
@@ -95,6 +106,7 @@ def watch(world: World, event: dict) -> dict:
             "label": item.get("label", "LIVE"), "name_en": item.get("name_en", field.name),
             "practice": False,
             **_written(decision, field, evening, now,
+                       neighbour=item.get("neighbour_name", ""),
                        called_yesterday=last_night.get("state") == CALL,
                        watered_yesterday=last_night.get("answer") == "done"),
         }
@@ -128,7 +140,7 @@ def practice(world: World, chat_id: int, night_id: str, started: datetime) -> di
         "practice": True, "chat_id": chat_id, "night_id": night_id,
         "started_at": stamp(started), "reading": bundle["reading"],
         "place": {"name_en": place.name_en, "name_hi": place.name_hi},
-        **_written(decision, field, evening, now),
+        **_written(decision, field, evening, now, neighbour=night.get("neighbour", "")),
     }
     store.put_night(world, record, once=False)
     if record["message"]:

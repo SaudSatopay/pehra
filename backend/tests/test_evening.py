@@ -106,6 +106,18 @@ def test_the_record_holds_the_engines_decision_and_words(world):
     assert record["execution_arn"].startswith("arn:aws:states:")
 
 
+def test_a_call_carries_the_words_for_what_may_follow(world):
+    """The neighbour's message, the thanks and the "cannot" reply are the engine's words too."""
+    seed_memories(world)
+    field = add_field(world)
+    evening_watch(world)
+    follow = night_of(world, field)["follow"]
+    assert set(follow) == {"neighbour", "thanks", "cannot"}
+    assert "श्यामलाल" in follow["neighbour"]["hi"] and "रामलाल" in follow["neighbour"]["hi"]
+    assert follow["neighbour"]["ssml"].startswith("<speak>")
+    assert "Ramlal" not in follow["thanks"]["hi"] and "धन्यवाद" in follow["thanks"]["hi"]
+
+
 def test_a_quiet_night_is_recorded_and_starts_nothing(world):
     """The evening of 5 January 2026 at Fatehpur: a fog night the engine keeps quiet about."""
     seed_memories(world)

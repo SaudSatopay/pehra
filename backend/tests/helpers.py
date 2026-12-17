@@ -3,9 +3,13 @@ a Telegram that only remembers what it was asked to send, and field builders."""
 
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 from datetime import date
 
+import boto3
+from botocore.validate import validate_parameters
 from pehra import live
 from pehra import store as engine_store
 
@@ -53,6 +57,28 @@ class FakeTelegram:
         return [m.get("caption") or m.get("text", "") for m in self.sent
                 if m["method"] != "answerCallbackQuery"
                 and (chat_id is None or m["chat_id"] == chat_id)]
+
+
+class FakePolly:
+    """Checks each request against the real Polly API model that ships with boto3, then
+    answers with bytes that stand for sound. (moto's Polly predates the Opus format.)"""
+
+    CHECKED = ("OutputFormat", "Engine", "VoiceId", "LanguageCode", "TextType")
+
+    def __init__(self) -> None:
+        self.model = boto3.client("polly", region_name="ap-south-1").meta.service_model
+        self.shape = self.model.operation_model("SynthesizeSpeech").input_shape
+
+    def synthesize_speech(self, **request) -> dict:
+        validate_parameters(request, self.shape)
+        for name in self.CHECKED:
+            allowed = self.shape.members[name].enum
+            if name in request and request[name] not in allowed:
+                raise ValueError(f"Polly has no {name} {request[name]!r}")
+        if not request["Text"].startswith("<speak>"):
+            raise ValueError("SSML must be wrapped in <speak>")
+        sound = request["OutputFormat"].encode() + hashlib.sha256(request["Text"].encode()).digest()
+        return {"AudioStream": io.BytesIO(sound), "ContentType": "audio/" + request["OutputFormat"]}
 
 
 def seed_memories(world, until: date | None = date(2025, 12, 31)) -> None:
