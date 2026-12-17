@@ -24,6 +24,18 @@
   "story_hi": "पहरा ने ख़बर दी। पारा 2.2°C पर रुक गया, ख़तरे से ज़रा ऊपर। ख़बर ग़लत निकली।"
  },
  {
+  "id": "fatehpur-2026-01-07",
+  "place_en": "Fatehpur, Sikar",
+  "place_hi": "फतेहपुर, सीकर",
+  "evening": "2026-01-07",
+  "label": "RECORDED",
+  "crop": "vegetable",
+  "state": "HEADS_UP",
+  "outcome": "heads_up_clear",
+  "story_en": "A fog night. Pehra's first run called frost here and was wrong: the thermometer read 5.5°C. The fog rule was written because of this night.",
+  "story_hi": "कोहरे की रात। पहली परख में पहरा ने यहाँ पाले की ख़बर दी और ग़लत निकला: थर्मामीटर ने 5.5°C दिखाया। कोहरे वाला नियम इसी रात की वजह से बना।"
+ },
+ {
   "id": "fatehpur-2024-12-14",
   "place_en": "Fatehpur, Sikar",
   "place_hi": "फतेहपुर, सीकर",

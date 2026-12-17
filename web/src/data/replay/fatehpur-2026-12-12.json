@@ -1,4 +1,5 @@
 {
+ "first_run": null,
  "id": "fatehpur-2026-12-12",
  "label": "RECORDED",
  "evening": "2026-12-12",
@@ -32,8 +33,8 @@
    "forecast": 21.0,
    "analysis": 21.4,
    "estimate": 21.0,
-   "low": 20.54,
-   "high": 21.46,
+   "low": 20.56,
+   "high": 21.44,
    "cloud": 16,
    "wind": 9.0,
    "rh": 54
@@ -43,8 +44,8 @@
    "forecast": 19.3,
    "analysis": 19.6,
    "estimate": 19.3,
-   "low": 18.84,
-   "high": 19.76,
+   "low": 18.86,
+   "high": 19.74,
    "cloud": 1,
    "wind": 8.1,
    "rh": 57
@@ -53,9 +54,9 @@
    "time": "2026-12-12T18:00:00+05:30",
    "forecast": 17.8,
    "analysis": 18.0,
-   "estimate": 15.64,
-   "low": 15.02,
-   "high": 16.26,
+   "estimate": 16.07,
+   "low": 15.47,
+   "high": 16.67,
    "cloud": 2,
    "wind": 9.4,
    "rh": 62
@@ -64,9 +65,9 @@
    "time": "2026-12-12T19:00:00+05:30",
    "forecast": 16.8,
    "analysis": 17.0,
-   "estimate": 14.06,
-   "low": 13.27,
-   "high": 14.85,
+   "estimate": 14.6,
+   "low": 13.84,
+   "high": 15.36,
    "cloud": 2,
    "wind": 8.2,
    "rh": 66
@@ -75,9 +76,9 @@
    "time": "2026-12-12T20:00:00+05:30",
    "forecast": 15.9,
    "analysis": 16.2,
-   "estimate": 12.63,
-   "low": 11.69,
-   "high": 13.57,
+   "estimate": 13.28,
+   "low": 12.38,
+   "high": 14.18,
    "cloud": 3,
    "wind": 7.5,
    "rh": 71
@@ -86,9 +87,9 @@
    "time": "2026-12-12T21:00:00+05:30",
    "forecast": 15.1,
    "analysis": 15.6,
-   "estimate": 11.37,
-   "low": 10.29,
-   "high": 12.44,
+   "estimate": 12.11,
+   "low": 11.07,
+   "high": 13.14,
    "cloud": 1,
    "wind": 6.4,
    "rh": 75
@@ -97,9 +98,9 @@
    "time": "2026-12-12T22:00:00+05:30",
    "forecast": 14.3,
    "analysis": 14.9,
-   "estimate": 10.1,
-   "low": 8.89,
-   "high": 11.31,
+   "estimate": 10.93,
+   "low": 9.77,
+   "high": 12.09,
    "cloud": 1,
    "wind": 5.9,
    "rh": 79
@@ -108,9 +109,9 @@
    "time": "2026-12-12T23:00:00+05:30",
    "forecast": 13.9,
    "analysis": 14.3,
-   "estimate": 9.47,
-   "low": 8.19,
-   "high": 10.74,
+   "estimate": 10.34,
+   "low": 9.12,
+   "high": 11.57,
    "cloud": 0,
    "wind": 6.6,
    "rh": 75
@@ -119,9 +120,9 @@
    "time": "2026-12-13T00:00:00+05:30",
    "forecast": 12.7,
    "analysis": 13.5,
-   "estimate": 7.57,
-   "low": 6.09,
-   "high": 9.04,
+   "estimate": 8.58,
+   "low": 7.16,
+   "high": 10.0,
    "cloud": 0,
    "wind": 5.2,
    "rh": 81
@@ -130,9 +131,9 @@
    "time": "2026-12-13T01:00:00+05:30",
    "forecast": 11.9,
    "analysis": 12.7,
-   "estimate": 6.3,
-   "low": 4.69,
-   "high": 7.91,
+   "estimate": 7.41,
+   "low": 5.86,
+   "high": 8.96,
    "cloud": 0,
    "wind": 5.1,
    "rh": 86
@@ -141,9 +142,9 @@
    "time": "2026-12-13T02:00:00+05:30",
    "forecast": 11.5,
    "analysis": 12.1,
-   "estimate": 5.67,
-   "low": 3.99,
-   "high": 7.34,
+   "estimate": 6.82,
+   "low": 5.21,
+   "high": 8.44,
    "cloud": 0,
    "wind": 4.7,
    "rh": 87
@@ -152,9 +153,9 @@
    "time": "2026-12-13T03:00:00+05:30",
    "forecast": 11.0,
    "analysis": 11.7,
-   "estimate": 4.87,
-   "low": 3.11,
-   "high": 6.64,
+   "estimate": 6.09,
+   "low": 4.39,
+   "high": 7.78,
    "cloud": 0,
    "wind": 4.9,
    "rh": 89
@@ -163,9 +164,9 @@
    "time": "2026-12-13T04:00:00+05:30",
    "forecast": 10.6,
    "analysis": 11.4,
-   "estimate": 4.24,
-   "low": 2.41,
-   "high": 6.07,
+   "estimate": 5.5,
+   "low": 3.74,
+   "high": 7.26,
    "cloud": 0,
    "wind": 4.5,
    "rh": 90
@@ -174,9 +175,9 @@
    "time": "2026-12-13T05:00:00+05:30",
    "forecast": 11.2,
    "analysis": 11.1,
-   "estimate": 5.19,
-   "low": 3.46,
-   "high": 6.92,
+   "estimate": 6.38,
+   "low": 4.72,
+   "high": 8.04,
    "cloud": 1,
    "wind": 1.5,
    "rh": 90
@@ -185,9 +186,9 @@
    "time": "2026-12-13T06:00:00+05:30",
    "forecast": 10.8,
    "analysis": 10.8,
-   "estimate": 4.56,
-   "low": 2.76,
-   "high": 6.35,
+   "estimate": 5.79,
+   "low": 4.07,
+   "high": 7.52,
    "cloud": 0,
    "wind": 2.1,
    "rh": 91
@@ -196,9 +197,9 @@
    "time": "2026-12-13T07:00:00+05:30",
    "forecast": 10.6,
    "analysis": 10.7,
-   "estimate": 4.24,
-   "low": 2.41,
-   "high": 6.07,
+   "estimate": 5.5,
+   "low": 3.74,
+   "high": 7.26,
    "cloud": 0,
    "wind": 2.3,
    "rh": 92
@@ -207,9 +208,9 @@
    "time": "2026-12-13T08:00:00+05:30",
    "forecast": 12.6,
    "analysis": 12.6,
-   "estimate": 7.41,
-   "low": 5.91,
-   "high": 8.9,
+   "estimate": 8.44,
+   "low": 7.0,
+   "high": 9.87,
    "cloud": 0,
    "wind": 3.9,
    "rh": 84
@@ -218,9 +219,9 @@
    "time": "2026-12-13T09:00:00+05:30",
    "forecast": 15.6,
    "analysis": 15.4,
-   "estimate": 12.16,
-   "low": 11.17,
-   "high": 13.15,
+   "estimate": 12.84,
+   "low": 11.89,
+   "high": 13.79,
    "cloud": 0,
    "wind": 1.8,
    "rh": 68
@@ -228,22 +229,23 @@
  ],
  "decision": {
   "state": "QUIET",
-  "probability": 0.11,
+  "probability": 0.024,
   "threshold": 2.0,
   "call_time": null,
   "stage": "tender_all_winter",
   "learning": false,
   "estimate": {
    "forecast_min": 10.6,
-   "gap_used": 6.36,
-   "mean": 4.24,
-   "sd": 1.83,
-   "score": 0.983
+   "gap_used": 5.1,
+   "mean": 5.5,
+   "sd": 1.76,
+   "score": 0.702
   },
   "summary": {
    "mean_cloud": 0.6,
    "mean_wind": 5.0,
    "rh_evening": 62,
+   "rh_peak": 92,
    "min_time": "2026-12-13T04:00:00+05:30"
   },
   "trace": [
@@ -259,13 +261,13 @@
    },
    {
     "rule": "gap",
-    "en": "Fatehpur, Sikar falls about 6.4°C below the forecast on a night like this (9 nights measured).",
-    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 6.4°C नीचे जाता है (9 रातें नापी गईं)।"
+    "en": "Fatehpur, Sikar falls about 5.1°C below the forecast on a night like this (9 nights measured).",
+    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 5.1°C नीचे जाता है (9 रातें नापी गईं)।"
    },
    {
     "rule": "estimate",
-    "en": "Likely low at the field: 4.2°C (between 2 and 6).",
-    "hi": "खेत पर अंदाज़न 4.2°C (2 से 6 के बीच)।"
+    "en": "Likely low at the field: 5.5°C (between 4 and 7).",
+    "hi": "खेत पर अंदाज़न 5.5°C (4 से 7 के बीच)।"
    },
    {
     "rule": "threshold",
@@ -274,8 +276,8 @@
    },
    {
     "rule": "band",
-    "en": "Chance of reaching that: 11%. Decision: QUIET.",
-    "hi": "वहाँ तक गिरने की संभावना: 11%। फ़ैसला: चैन।"
+    "en": "Chance of reaching that: 2%. Decision: QUIET.",
+    "hi": "वहाँ तक गिरने की संभावना: 2%। फ़ैसला: चैन।"
    }
   ]
  },

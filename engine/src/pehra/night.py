@@ -20,6 +20,13 @@ CLEAR_CLOUD = 20.0  # percent; mean cloud below this is a clear night
 # FAO's calm limit is 2 m/s measured at crop height (2 m). Forecast wind is at
 # 10 m, where the same air moves at about 2.7 m/s, which is 10 km/h.
 CALM_WIND_KMH = 10.0
+# Fog and frost do not share a night: once the air saturates, the fog blankets the ground
+# and the fall stops near the dew point. When the forecast's own humidity peaks above 90%
+# the clear-night gap is scaled back, and at 97% it is dropped. Both numbers are set by
+# hand. The rule was written on 17 Dec 2026, after the first full test called frost on four
+# foggy January nights at Fatehpur. See docs/proof.md, "What the first run got wrong".
+FOG_STARTS_RH = 90.0
+FOG_FULL_RH = 97.0
 
 
 @dataclass(frozen=True)
@@ -32,6 +39,7 @@ class NightSummary:
     dew_evening: float | None
     score: float  # 0 (not a radiative night) to 1 (clear, calm and dry)
     usable_hours: int
+    rh_peak: float | None = None  # the most humid hour the forecast expects tonight
 
 
 def night_window(evening: date) -> tuple[datetime, datetime]:
@@ -63,14 +71,22 @@ def _clamp(value: float) -> float:
     return max(0.0, min(1.0, value))
 
 
-def radiative_score(mean_cloud: float, mean_wind: float, rh_evening: float | None) -> float:
+def fog_share(rh_peak: float | None) -> float:
+    """0 when the forecast expects no fog, 1 when it expects saturated air. Unknown is 0."""
+    if rh_peak is None:
+        return 0.0
+    return _clamp((rh_peak - FOG_STARTS_RH) / (FOG_FULL_RH - FOG_STARTS_RH))
+
+
+def radiative_score(mean_cloud: float, mean_wind: float, rh_evening: float | None,
+                    rh_peak: float | None = None) -> float:
     cloud = _clamp((70.0 - mean_cloud) / 60.0)  # full marks to 10% cloud, none at 70%
     wind = _clamp((20.0 - mean_wind) / (20.0 - CALM_WIND_KMH))  # full marks to the calm limit
     if rh_evening is None:
         dry = 0.9
     else:
         dry = 1.0 - 0.3 * _clamp((rh_evening - 60.0) / 35.0)  # moist air costs up to 30%
-    return round(cloud * wind * dry, 3)
+    return round(cloud * wind * dry * (1.0 - fog_share(rh_peak)), 3)
 
 
 def summarise(forecast: NightForecast) -> NightSummary | None:
@@ -86,6 +102,7 @@ def summarise(forecast: NightForecast) -> NightSummary | None:
     mean_wind = sum(winds) / len(winds)
     rh_evening = next((h.rh for h in hours if h.rh is not None), None)
     dew_evening = next((h.dew_point for h in hours if h.dew_point is not None), None)
+    rh_peak = max((h.rh for h in hours if h.rh is not None), default=None)
     return NightSummary(
         forecast_min=coldest.t2m,
         min_time=coldest.time,
@@ -93,10 +110,13 @@ def summarise(forecast: NightForecast) -> NightSummary | None:
         mean_wind=round(mean_wind, 1),
         rh_evening=rh_evening,
         dew_evening=dew_evening,
-        score=radiative_score(mean_cloud, mean_wind, rh_evening),
+        score=radiative_score(mean_cloud, mean_wind, rh_evening, rh_peak),
         usable_hours=len(with_temperature),
+        rh_peak=rh_peak,
     )
 
 
 def is_clear_calm(summary: NightSummary) -> bool:
-    return summary.mean_cloud < CLEAR_CLOUD and summary.mean_wind < CALM_WIND_KMH
+    """A frost-type night: clear, still, and not forecast to turn to fog."""
+    return (summary.mean_cloud < CLEAR_CLOUD and summary.mean_wind < CALM_WIND_KMH
+            and fog_share(summary.rh_peak) < 0.5)

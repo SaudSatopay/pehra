@@ -193,3 +193,14 @@ def test_trace_explains_itself():
 def test_stale_trace_says_why():
     decision = decide(None, VEG, FATEHPUR_LIKE, datetime(2026, 12, 13, 16, 30, tzinfo=IST))
     assert decision.trace and decision.trace[0].rule == "stale"
+
+
+def test_a_forecast_of_fog_drops_the_clear_night_gap_and_says_why():
+    clear = night_with_min(6.0, rh=50.0)
+    foggy = night_with_min(6.0, rh=99.0)
+    on_clear = decide(clear, VEG, FATEHPUR_LIKE, watch_time(clear))
+    in_fog = decide(foggy, VEG, FATEHPUR_LIKE, watch_time(foggy))
+    assert on_clear.estimate.gap_used == 8.0 and on_clear.state == "CALL"
+    assert in_fog.estimate.gap_used == 2.0 and in_fog.state != "CALL"
+    night_line = next(line for line in in_fog.trace if line.rule == "night")
+    assert "fog" in night_line.en.lower() and "कोहरा" in night_line.hi

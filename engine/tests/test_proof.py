@@ -95,3 +95,53 @@ def test_proof_markdown_states_its_limits():
     text = calibrate.render_markdown(calibrate.build_proof())
     for phrase in ("one mild winter", "two stations", "not hidden", "research farm"):
         assert phrase in text, phrase
+
+
+def test_the_first_run_is_kept_beside_the_current_one():
+    proof = calibrate.build_proof()
+    first = proof["first_run"]
+    assert first["run_on"] == "2026-12-17"
+    assert first["counts"]["false_alarm"] == 5
+    assert len(first["nights"]) == len(proof["reported_nights"]["nights"])
+    changed = {(n["place_id"], n["morning_of"]) for n in first["changed"]}
+    assert changed == {("fatehpur", "2026-01-06"), ("fatehpur", "2026-01-08"),
+                       ("fatehpur", "2026-01-13"), ("fatehpur", "2026-01-14")}
+
+
+def test_the_fog_rule_changed_no_call_on_a_night_frost_came():
+    proof = calibrate.build_proof()
+    before = {(n["place_id"], n["morning_of"]): n["state"] for n in proof["first_run"]["nights"]}
+    for night in proof["reported_nights"]["nights"]:
+        if night["station_min"] <= 2.0:
+            assert before[(night["place_id"], night["morning_of"])] == night["state"], night
+    assert proof["first_run"]["frost_calls_unchanged"] is True
+
+
+def test_proof_says_plainly_that_the_fog_rule_came_after_the_first_run():
+    text = calibrate.render_markdown(calibrate.build_proof())
+    for phrase in ("What the first run got wrong", "after seeing", "not an independent test",
+                   "set by hand"):
+        assert phrase in text, phrase
+
+
+def test_no_estimate_in_the_proof_is_typed_by_hand():
+    proof = calibrate.build_proof()
+    night = next(n for n in proof["reported_nights"]["nights"]
+                 if n["place_id"] == "fatehpur" and n["morning_of"] == "2026-01-12")
+    text = calibrate.render_markdown(proof)
+    assert f"estimated {night['estimate_mean']:.1f}" in text
+    assert proof["overshoot"] == {"place_id": "fatehpur", "morning_of": "2026-01-12",
+                                  "estimate_mean": night["estimate_mean"],
+                                  "station_min": night["station_min"]}
+
+
+def test_proof_counts_frost_nights_and_calls_for_the_headline():
+    proof = calibrate.build_proof()
+    tally = proof["tally"]
+    nights = proof["reported_nights"]["nights"]
+    frost = [n for n in nights if n["station_min"] <= 2.0]
+    assert tally["nights"] == len(nights)
+    assert tally["frost_nights"] == len(frost)
+    assert tally["pehra_called"] == sum(n["state"] == "CALL" for n in frost)
+    assert tally["plain_called"] == sum(n["baseline_state"] == "CALL" for n in frost)
+    assert tally["pehra_called"] > tally["plain_called"]

@@ -19,10 +19,10 @@ from functools import cache
 from pathlib import Path
 
 from pehra import store
-from pehra.decide import CALL, QUIET, decide
+from pehra.decide import CALL, CALL_AT, HEADS_UP_AT, QUIET, decide
 from pehra.gap import PlaceMemory, fit_memory, nearest_memory
 from pehra.models import IST, Field, NightForecast, StationNight
-from pehra.night import summarise
+from pehra.night import FOG_FULL_RH, FOG_STARTS_RH, summarise
 from pehra.openmeteo import parse_previous_runs
 from pehra.thresholds import threshold_for
 from pehra.verdict import classify, frost_observed
@@ -161,27 +161,86 @@ def _night_dict(night: NightResult) -> dict:
     return data
 
 
+FROST_OUTCOMES = ("hit", "miss", "heads_up_frost")
+
+
+def _first_run(current: list[dict]) -> dict:
+    """The first full test, run on 17 Dec 2026 before the fog rule existed. Never regenerated."""
+    record = json.loads((store.DATA_DIR / "first_run.json").read_text(encoding="utf-8"))
+    now = {(n["place_id"], n["morning_of"]): n for n in current}
+    changed = []
+    for night in record["nights"]:
+        after = now.get((night["place_id"], night["morning_of"]))
+        if after and after["state"] != night["state"]:
+            changed.append({**night, "state_now": after["state"], "outcome_now": after["outcome"],
+                            "estimate_now": after["estimate_mean"]})
+    frost_same = all(
+        now[(n["place_id"], n["morning_of"])]["state"] == n["state"]
+        for n in record["nights"]
+        if n["outcome"] in FROST_OUTCOMES and (n["place_id"], n["morning_of"]) in now
+    )
+    misses = [n["station_min"] - n["estimate_mean"] for n in changed]
+    spread = [round(min(misses), 1), round(max(misses), 1)] if misses else None
+    return {**record, "changed": changed, "frost_calls_unchanged": frost_same,
+            "changed_error_range": spread}
+
+
+def _farm_offsets() -> list[float]:
+    """How far below the Met Centre the research farm read, on mornings that have both."""
+    reference = {(r.place_id, r.morning_of): r.minimum_c for r in store.load_stations()}
+    offsets = []
+    for (place_id, morning), value in reference.items():
+        for other in store.load_other_thermometers(place_id, morning):
+            offsets.append(round(value - other.minimum_c, 1))
+    return sorted(offsets)
+
+
 def build_proof() -> dict:
     reported = evaluate_reported()
     every = evaluate_every_night()
+    nights = [_night_dict(n) for n in reported.nights]
     headline = next(n for n in reported.nights
                     if n.place_id == "fatehpur" and n.morning_of == date(2026, 12, 14))
+    frost = [n for n in reported.nights if n.outcome in FROST_OUTCOMES]
+    clear = [n for n in reported.nights if n.outcome not in FROST_OUTCOMES]
+    # The night the estimate ran furthest below the thermometer while the call was still right.
+    overshoot = min((n for n in reported.nights if n.outcome == "hit"),
+                    key=lambda n: n.estimate_mean - n.station_min)
     return {
         "method": {
             "reference_crop": REFERENCE_CROP,
             "danger_temperature_c": 2.0,
-            "call_at_probability": 0.5,
-            "heads_up_at_probability": 0.2,
+            "call_at_probability": CALL_AT,
+            "heads_up_at_probability": HEADS_UP_AT,
+            "fog_starts_rh": FOG_STARTS_RH,
+            "fog_full_rh": FOG_FULL_RH,
             "trained_before": SPLIT.isoformat(),
             "forecast": "Open-Meteo default model, the run made a day earlier",
         },
         "headline": _night_dict(headline),
+        "tally": {
+            "nights": len(reported.nights),
+            "frost_nights": len(frost),
+            "pehra_called": sum(n.state == CALL for n in frost),
+            "pehra_heads_up": sum(n.outcome == "heads_up_frost" for n in frost),
+            "pehra_missed": sum(n.outcome == "miss" for n in frost),
+            "plain_called": sum(n.baseline_state == CALL for n in frost),
+            "clear_nights": len(clear),
+            "false_alarms": sum(n.outcome == "false_alarm" for n in clear),
+            "plain_false_alarms": sum(n.baseline_outcome == "false_alarm" for n in clear),
+        },
+        "overshoot": {"place_id": overshoot.place_id,
+                      "morning_of": overshoot.morning_of.isoformat(),
+                      "estimate_mean": overshoot.estimate_mean,
+                      "station_min": overshoot.station_min},
         "memories": {k: asdict(m) for k, m in sorted(reported.memories.items())},
         "reported_nights": {
             "counts": reported.counts,
             "baseline_counts": reported.baseline_counts,
-            "nights": [_night_dict(n) for n in reported.nights],
+            "nights": nights,
         },
+        "first_run": _first_run(nights),
+        "second_thermometer_reads_lower_by": _farm_offsets(),
         "every_night": {
             "places": list(DAILY_PLACES),
             "period": "2024-12-02 to 2025-02-28",
@@ -202,12 +261,15 @@ OUTCOME_WORDS = {
 ORDER = ("hit", "heads_up_frost", "miss", "false_alarm", "heads_up_clear", "correct_quiet")
 
 
-def _count_rows(counts: dict, baseline: dict) -> str:
-    lines = ["| Outcome | Pehra | Plain forecast rule |", "|---|---|---|"]
+def _count_rows(counts: dict, baseline: dict, first: dict | None = None) -> str:
+    extra = " First run |" if first is not None else ""
+    lines = [f"| Outcome | Pehra |{extra} Plain forecast rule |",
+             "|---|---|---|---|" if first is not None else "|---|---|---|"]
     for key in ORDER:
-        if counts.get(key) or baseline.get(key):
-            lines.append(f"| {OUTCOME_WORDS[key].capitalize()} | {counts.get(key, 0)} "
-                         f"| {baseline.get(key, 0)} |")
+        if counts.get(key) or baseline.get(key) or (first or {}).get(key):
+            middle = f" {first.get(key, 0)} |" if first is not None else ""
+            lines.append(f"| {OUTCOME_WORDS[key].capitalize()} | {counts.get(key, 0)} |{middle} "
+                         f"{baseline.get(key, 0)} |")
     return "\n".join(lines)
 
 
@@ -223,10 +285,25 @@ def _night_rows(nights: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def _changed_rows(changed: list[dict]) -> str:
+    lines = ["| Morning of | Place | Forecast low | Thermometer | First run | With the fog rule |",
+             "|---|---|---|---|---|---|"]
+    for n in changed:
+        lines.append(
+            f"| {n['morning_of']} | {n['place_id'].capitalize()} | {n['forecast_min']:.1f} "
+            f"| [{n['station_min']:.1f}]({n['source_url']}) "
+            f"| {n['state']}, estimate {n['estimate_mean']:.1f} "
+            f"| {n['state_now']}, estimate {n['estimate_now']:.1f} |")
+    return "\n".join(lines)
+
+
 def render_markdown(proof: dict) -> str:
-    head = proof["headline"]
-    reported, every = proof["reported_nights"], proof["every_night"]
+    head, tally, first = proof["headline"], proof["tally"], proof["first_run"]
+    reported, every, method = proof["reported_nights"], proof["every_night"], proof["method"]
+    over = proof["overshoot"]
     wrong = [n for n in reported["nights"] if n["outcome"] in WRONG]
+    fatehpur = proof["memories"]["fatehpur"]
+    lower = proof["second_thermometer_reads_lower_by"]
     memory_lines = ["| Place | Clear, calm nights: gap | Nights | Other nights: gap | Nights |",
                     "|---|---|---|---|---|"]
     for place, m in proof["memories"].items():
@@ -234,27 +311,37 @@ def render_markdown(proof: dict) -> str:
         memory_lines.append(
             f"| {place.capitalize()} | {m['gap_clear_mean']:.1f} ± {m['gap_clear_sd']:.1f} "
             f"| {m['n']} | {m['gap_other_mean']:.1f} ± {m['gap_other_sd']:.1f} | {other_n} |")
+    same = ("The same frost nights were called before and after the rule."
+            if first["frost_calls_unchanged"] else
+            "The rule also changed the call on at least one frost night; see the table above.")
     return f"""# Proof
 
 Generated by `uv run python -m pehra.calibrate` from the recorded data in `engine/data`.
-Nothing on this page is typed by hand. All temperatures are in °C at screen height.
+No number on this page is typed by hand. All temperatures are in °C at screen height.
 
 **The test.** Pehra learned each place's gap only from readings taken before 1 January 2026.
-It was then run on the frost nights reported in 2026, using the forecast as it stood a day
-before each night. "Frost came" means the thermometer fell to 2 °C or lower, the danger
-point for vegetables. The plain forecast rule is the obvious alternative: alert only when
-the forecast itself says 2 °C or lower.
+It was then run on the {tally['nights']} nights of 2026 for which a dated thermometer reading
+was found, using the forecast as it stood a day before each night. "Frost came" means the
+thermometer fell to 2 °C or lower, the danger point for vegetables. The plain forecast rule is
+the obvious alternative: alert only when the forecast itself says 2 °C or lower.
+
+**The result.** Frost came on {tally['frost_nights']} of those nights. Pehra called
+{tally['pehra_called']} of them, gave a heads-up on {tally['pehra_heads_up']}, and missed
+{tally['pehra_missed']}. The plain forecast rule called {tally['plain_called']}. On the
+{tally['clear_nights']} nights without frost Pehra raised {tally['false_alarms']} false
+alarm; in its first run it raised {first['counts'].get('false_alarm', 0)}. That story is told below.
 
 ## The headline night
 
 On the night of {head['evening']} the forecast low for Fatehpur was {head['forecast_min']:.1f}.
-Pehra's estimate, from 2024 readings alone, was {head['estimate_mean']:.1f}
-± {head['estimate_sd']:.1f}, and it would have called. The thermometer read
-[{head['station_min']:.1f}]({head['source_url']}). The plain forecast rule would have stayed quiet.
+Pehra's estimate, from {fatehpur['n']} nights of December 2024 alone, was
+{head['estimate_mean']:.1f} ± {head['estimate_sd']:.1f}, and it would have called. The thermometer
+read [{head['station_min']:.1f}]({head['source_url']}). The plain forecast rule would have stayed
+quiet.
 
-## 1. Reported frost nights of 2026
+## 1. The 2026 nights
 
-{_count_rows(reported['counts'], reported['baseline_counts'])}
+{_count_rows(reported['counts'], reported['baseline_counts'], first['counts'])}
 
 {_night_rows(reported['nights'])}
 
@@ -264,6 +351,23 @@ unless the raw forecast is already within 2 °C of the danger point.
 ### Nights Pehra got wrong (not hidden)
 
 {_night_rows(wrong) if wrong else 'None on this list.'}
+
+### What the first run got wrong
+
+The first full test was run on {first['run_on']}, when Fatehpur's daily readings were added.
+It called frost on {first['counts'].get('false_alarm', 0)} nights when none came. On
+{len(first['changed'])} of them, all at Fatehpur in January, the forecast itself expected
+saturated air: fog. The thermometer stayed {first['changed_error_range'][0]:.1f} to
+{first['changed_error_range'][1]:.1f} °C above Pehra's estimate. Fog blankets the ground and
+stops the fall. December 2024, the only Fatehpur weather Pehra had seen, held no such night.
+
+The fog rule was written after seeing these nights. When the forecast's humidity peaks above
+{method['fog_starts_rh']:.0f}% the clear-night gap is scaled back, and at
+{method['fog_full_rh']:.0f}% it is dropped. Both numbers were set by hand. Because the rule
+came after the result, the lower false-alarm count is not an independent test of it. {same}
+The first run is kept unchanged in `engine/data/first_run.json`.
+
+{_changed_rows(first['changed'])}
 
 ## 2. Every night of one winter
 
@@ -288,19 +392,22 @@ The gap is how far the local thermometer falls below the day-before forecast.
 
 ## Limits of this proof
 
-- The reported nights are nights cold enough to make the news. A place calibrated only on
-  such nights, as Fatehpur is, may have its gap overstated for ordinary clear nights.
+- Fatehpur's memory is {fatehpur['n']} nights from one cold spell in one December. A different
+  kind of winter weather can break it, as the fog nights of January 2026 did.
+- The readings are those that newspapers and the Met Centre reported, which leans toward cold
+  nights. Days with no reported reading are absent.
 - Fatehpur has two thermometers, the Met Centre's and one at the agricultural research farm,
-  which reads lower. Reports do not always say which. The reading for 15 December 2026 is
-  from the research farm.
-- Each place rests on a handful of nights. The ± shows that.
-- When the forecast is itself already near freezing, a large gap overshoots. On 12 January
-  2026 Pehra estimated -5.2 at Fatehpur where the thermometer read -0.4. The call was right;
-  the number was not.
+  which read {lower[0]:.1f} to {lower[-1]:.1f} °C lower on the {len(lower)} mornings that have
+  both. Pehra is calibrated and scored on the Met Centre's. Where a
+  report did not name the thermometer, the reading is used as the Met Centre's.
+- When the forecast is itself already near freezing, a large gap overshoots. On the morning of
+  {over['morning_of']} Pehra estimated {over['estimate_mean']:.1f} at
+  {over['place_id'].capitalize()} where the thermometer read {over['station_min']:.1f}. The call
+  was right; the number was not.
 - The danger point of 2 °C and the calling bands were set by hand before the test.
 - The calm-wind limit was changed from 7 to 10 km/h before any evaluation was run, because
   the forecast wind is at 10 m and FAO's 2 m/s limit is at crop height.
-- A wrong cloud forecast produces a wrong call. Such nights are listed above when they occur.
+- A wrong cloud forecast produces a wrong call.
 """
 
 

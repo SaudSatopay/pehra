@@ -5,7 +5,13 @@ from datetime import UTC, date, datetime, timedelta
 import pytest
 
 from pehra.models import IST, Hour, NightForecast
-from pehra.night import evening_for, is_clear_calm, night_window, summarise
+from pehra.night import (
+    evening_for,
+    is_clear_calm,
+    night_window,
+    radiative_score,
+    summarise,
+)
 
 
 def make_night(evening=date(2026, 12, 13), temps=None, cloud=0.0, wind=4.0, rh=40.0, hours=16):
@@ -88,3 +94,31 @@ def test_missing_sky_data_is_not_guessed():
     night = make_night()
     blind = tuple(Hour(time=h.time, t2m=h.t2m) for h in night.hours)
     assert summarise(NightForecast("test", night.evening, night.issued_at, blind)) is None
+
+
+def test_forecast_fog_cancels_the_radiative_score():
+    # Peak humidity over the night: below 90% it costs nothing, at 97% the forecast is saying fog.
+    assert radiative_score(0.0, 4.0, 40.0, rh_peak=60.0) == 1.0
+    assert radiative_score(0.0, 4.0, 40.0, rh_peak=89.0) == 1.0
+    assert radiative_score(0.0, 4.0, 40.0, rh_peak=93.5) == 0.5
+    assert radiative_score(0.0, 4.0, 40.0, rh_peak=97.0) == 0.0
+    assert radiative_score(0.0, 4.0, 40.0, rh_peak=100.0) == 0.0
+
+
+def test_missing_humidity_is_not_treated_as_fog():
+    assert radiative_score(0.0, 4.0, 40.0, rh_peak=None) == 1.0
+
+
+def test_summary_reports_the_peak_humidity_of_the_night():
+    night = make_night(rh=55.0)
+    wet_hour = night.hours[9]
+    hours = (*night.hours[:9], Hour(wet_hour.time, wet_hour.t2m, wet_hour.dew_point,
+                                    wet_hour.cloud, wet_hour.wind_kmh, 98.0), *night.hours[10:])
+    summary = summarise(NightForecast(night.place_id, night.evening, night.issued_at, hours))
+    assert summary.rh_peak == 98.0
+    assert summary.score == 0.0
+
+
+def test_a_fog_night_is_not_counted_as_clear_and_calm():
+    assert is_clear_calm(summarise(make_night(rh=50.0)))
+    assert not is_clear_calm(summarise(make_night(rh=98.0)))

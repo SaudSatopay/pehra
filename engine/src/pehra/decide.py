@@ -13,7 +13,7 @@ from statistics import pstdev
 
 from pehra.gap import PlaceMemory
 from pehra.models import Field, NightForecast, Place
-from pehra.night import NightSummary, summarise
+from pehra.night import NightSummary, fog_share, summarise
 from pehra.thresholds import stage_for, threshold_for
 
 CALL, HEADS_UP, QUIET, STALE, NOT_AT_RISK = "CALL", "HEADS_UP", "QUIET", "STALE", "NOT_AT_RISK"
@@ -126,7 +126,12 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
     where_hi = place.name_hi if place else "यह जगह"
     low, high = mean - sd, mean + sd
     percent = round(probability * 100)
-    if score >= 0.6:
+    if fog_share(summary.rh_peak) >= 0.5:
+        night_en = (f"The forecast expects fog (humidity up to {summary.rh_peak:.0f}%). "
+                    "Fog blankets the ground, so the clear-night gap is not used.")
+        night_hi = (f"अनुमान में कोहरा है (नमी {summary.rh_peak:.0f}% तक)। कोहरा ज़मीन को ढक लेता है, "
+                    "इसलिए साफ़ रात वाला फ़र्क़ नहीं घटाया गया।")
+    elif score >= 0.6:
         night_en = (f"Clear sky ({summary.mean_cloud:.0f}% cloud) and light wind "
                     f"({summary.mean_wind:.0f} km/h): a frost-type night.")
         night_hi = (f"आसमान साफ़ ({summary.mean_cloud:.0f}% बादल), हवा धीमी "

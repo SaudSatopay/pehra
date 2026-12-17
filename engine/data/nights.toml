@@ -27,6 +27,18 @@ story_hi = "पहरा ने ख़बर दी। पारा 2.2°C प�
 story_url = "https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region"
 
 [[night]]
+id = "fatehpur-2026-01-07"
+place = "fatehpur"
+evening = 2026-01-07
+crop = "vegetable"
+sown = "unknown"
+label = "RECORDED"
+farmer = "रामलाल"
+story_en = "A fog night. Pehra's first run called frost here and was wrong: the thermometer read 5.5°C. The fog rule was written because of this night."
+story_hi = "कोहरे की रात। पहली परख में पहरा ने यहाँ पाले की ख़बर दी और ग़लत निकला: थर्मामीटर ने 5.5°C दिखाया। कोहरे वाला नियम इसी रात की वजह से बना।"
+story_url = "https://hindi.theprint.in/india/cold-wave-dense-fog-in-many-areas-of-rajasthan/916602/"
+
+[[night]]
 id = "fatehpur-2024-12-14"
 place = "fatehpur"
 evening = 2024-12-14

@@ -72,6 +72,17 @@ def _curve(basis: NightForecast, decision: Decision) -> dict[datetime, tuple[flo
     return curve
 
 
+def _first_run_for(place_id: str, morning: date, state_now: str) -> dict | None:
+    """What the first full test decided for this night, if it decided differently."""
+    record = json.loads((store.DATA_DIR / "first_run.json").read_text(encoding="utf-8"))
+    for night in record["nights"]:
+        if (night["place_id"], night["morning_of"]) == (place_id, morning.isoformat()):
+            if night["state"] != state_now:
+                return {"run_on": record["run_on"], "state": night["state"],
+                        "estimate_mean": night["estimate_mean"], "outcome": night["outcome"]}
+    return None
+
+
 def build_replay(night_id: str) -> dict:
     night = next(n for n in store.load_nights() if n.id == night_id)
     place = store.load_places()[night.place_id]
@@ -119,6 +130,7 @@ def build_replay(night_id: str) -> dict:
 
     raw_min = decision.estimate.forecast_min if decision.estimate else None
     return {
+        "first_run": _first_run_for(place.id, morning, decision.state),
         "id": night.id,
         "label": night.label,
         "evening": night.evening.isoformat(),
@@ -141,6 +153,7 @@ def build_replay(night_id: str) -> dict:
             "summary": ({"mean_cloud": decision.summary.mean_cloud,
                          "mean_wind": decision.summary.mean_wind,
                          "rh_evening": decision.summary.rh_evening,
+                         "rh_peak": decision.summary.rh_peak,
                          "min_time": decision.summary.min_time.isoformat()}
                         if decision.summary else None),
             "trace": [asdict(line) for line in decision.trace],

@@ -12,7 +12,7 @@ IDS = [n.id for n in store.load_nights()]
 
 
 def test_all_nights_build_and_serialise():
-    assert len(IDS) == 7
+    assert len(IDS) == 8
     for night_id in IDS:
         bundle = replay.build_replay(night_id)
         json.dumps(bundle, ensure_ascii=False)
@@ -104,3 +104,15 @@ def test_index_lists_every_night_in_order():
     assert [entry["id"] for entry in index] == IDS
     assert all({"id", "place_en", "place_hi", "evening", "label", "state", "outcome"} <= set(e)
                for e in index)
+
+
+def test_the_fog_night_shows_what_the_first_run_decided():
+    bundle = replay.build_replay("fatehpur-2026-01-07")
+    assert bundle["first_run"]["state"] == "CALL" and bundle["first_run"]["outcome"] == "false_alarm"
+    assert bundle["decision"]["state"] == "HEADS_UP" and bundle["outcome"] == "heads_up_clear"
+    assert bundle["decision"]["summary"]["rh_peak"] >= 97
+    assert "fog" in bundle["decision"]["trace"][0]["en"].lower()
+
+
+def test_a_night_the_fog_rule_left_alone_carries_no_first_run_note():
+    assert replay.build_replay("fatehpur-2026-12-13")["first_run"] is None
