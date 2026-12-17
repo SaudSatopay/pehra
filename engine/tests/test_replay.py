@@ -1,0 +1,99 @@
+"""Task 7: the bundles the web app replays. They must say exactly what the engine says."""
+
+import json
+from datetime import date, datetime, time
+
+from pehra import replay, store
+from pehra.decide import decide
+from pehra.models import IST, Field
+from pehra.openmeteo import parse_previous_runs
+
+IDS = [n.id for n in store.load_nights()]
+
+
+def test_all_nights_build_and_serialise():
+    assert len(IDS) == 7
+    for night_id in IDS:
+        bundle = replay.build_replay(night_id)
+        json.dumps(bundle, ensure_ascii=False)
+        assert bundle["id"] == night_id
+        assert bundle["label"] in ("RECORDED", "HINDSIGHT")
+        assert bundle["farmer"]["simulated"] is True
+        assert len(bundle["hours"]) >= 16
+
+
+def test_bundle_matches_engine():
+    bundle = replay.build_replay("fatehpur-2026-12-13")
+    evening = date(2026, 12, 13)
+    forecast = parse_previous_runs(store.load_recorded("fatehpur", evening), "fatehpur", evening)
+    place = store.load_places()["fatehpur"]
+    field = Field(id="fatehpur-2026-12-13", name="रामलाल", lat=place.lat, lon=place.lon,
+                  crop="vegetable")
+    memory = replay.memory_for(place, evening)
+    decision = decide(forecast, field, memory, datetime.combine(evening, time(16, 30), IST),
+                      place=place)
+    assert bundle["decision"]["state"] == decision.state == "CALL"
+    assert bundle["decision"]["probability"] == decision.probability
+    assert bundle["decision"]["estimate"]["mean"] == decision.estimate.mean
+    assert [t["rule"] for t in bundle["decision"]["trace"]] == [t.rule for t in decision.trace]
+
+
+def test_replay_of_a_2026_night_knows_nothing_from_2026():
+    place = store.load_places()["fatehpur"]
+    memory = replay.memory_for(place, date(2026, 12, 13))
+    assert memory.n == 4  # the four verified December 2024 nights, nothing later
+    assert replay.build_replay("fatehpur-2026-12-13")["knowledge"]["until"] == "2025-12-31"
+
+
+def test_replay_of_a_2024_night_knows_only_earlier_mornings():
+    place = store.load_places()["fatehpur"]
+    memory = replay.memory_for(place, date(2024, 12, 14))
+    assert memory.n == 2  # the mornings of 13 and 14 December 2024
+
+
+def test_estimate_curve_bottoms_out_at_the_estimate():
+    bundle = replay.build_replay("fatehpur-2026-12-13")
+    lows = [h["estimate"] for h in bundle["hours"] if h["estimate"] is not None]
+    assert abs(min(lows) - bundle["decision"]["estimate"]["mean"]) <= 0.05
+    assert all(h["low"] <= h["estimate"] <= h["high"] for h in bundle["hours"]
+               if h["estimate"] is not None)
+
+
+def test_thermometer_and_outcome_are_attached():
+    bundle = replay.build_replay("fatehpur-2026-12-13")
+    assert bundle["station"]["value"] == 0.1 and bundle["station"]["source_url"].startswith("https")
+    assert bundle["outcome"] == "hit"
+
+
+def test_wrong_nights_are_among_the_chapters():
+    outcomes = {night_id: replay.build_replay(night_id)["outcome"] for night_id in IDS}
+    assert outcomes["fatehpur-2026-12-15"] == "false_alarm"
+    assert outcomes["sikar-2026-01-10"] == "heads_up_frost"
+
+
+def test_hindsight_night_is_labelled():
+    bundle = replay.build_replay("jalandhar-2023-01-16")
+    assert bundle["label"] == "HINDSIGHT"
+    assert all(h["forecast"] is None for h in bundle["hours"])
+    assert any(h["analysis"] is not None for h in bundle["hours"])
+    assert bundle["station"] is None and bundle["outcome"] == "unknown"
+
+
+def test_called_night_carries_its_message_in_both_languages():
+    bundle = replay.build_replay("fatehpur-2026-12-13")
+    assert "पाला" in bundle["message"]["hi"] and "Frost" in bundle["message"]["en"]
+    assert bundle["message"]["ssml"].startswith("<speak>")
+    assert bundle["advice"] == ["water_evening", "cover_nursery", "no_hoeing"]
+
+
+def test_quiet_night_has_no_message():
+    bundle = replay.build_replay("fatehpur-2026-12-11")
+    assert bundle["decision"]["state"] == "QUIET"
+    assert bundle["message"] is None and bundle["advice"] == []
+
+
+def test_index_lists_every_night_in_order():
+    index = replay.build_index()
+    assert [entry["id"] for entry in index] == IDS
+    assert all({"id", "place_en", "place_hi", "evening", "label", "state", "outcome"} <= set(e)
+               for e in index)

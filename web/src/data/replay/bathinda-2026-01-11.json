@@ -1,0 +1,306 @@
+{
+ "id": "bathinda-2026-01-11",
+ "label": "RECORDED",
+ "evening": "2026-01-11",
+ "morning": "2026-01-12",
+ "place": {
+  "id": "bathinda",
+  "name_en": "Bathinda",
+  "name_hi": "बठिंडा",
+  "state": "Punjab",
+  "lat": 30.21,
+  "lon": 74.95
+ },
+ "crop": "potato",
+ "farmer": {
+  "name": "गुरमीत",
+  "simulated": true
+ },
+ "story": {
+  "en": "Potato country, and a place Pehra had never measured. The forecast said cloud. The official frost wording came a day later.",
+  "hi": "आलू का इलाक़ा, और ऐसी जगह जो पहरा ने कभी नापी नहीं थी। अनुमान में बादल थे। सरकारी चेतावनी में पाले का ज़िक्र एक दिन बाद आया।",
+  "url": "https://internal.imd.gov.in/press_release/20260112_pr_4642.pdf"
+ },
+ "knowledge": {
+  "until": "2025-12-31",
+  "nights": 0,
+  "learning": true
+ },
+ "hours": [
+  {
+   "time": "2026-01-11T16:00:00+05:30",
+   "forecast": 14.6,
+   "analysis": 12.9,
+   "estimate": 14.6,
+   "low": 14.19,
+   "high": 15.01,
+   "cloud": 0,
+   "wind": 7.8,
+   "rh": 63
+  },
+  {
+   "time": "2026-01-11T17:00:00+05:30",
+   "forecast": 12.2,
+   "analysis": 10.9,
+   "estimate": 12.2,
+   "low": 11.79,
+   "high": 12.61,
+   "cloud": 2,
+   "wind": 8.2,
+   "rh": 76
+  },
+  {
+   "time": "2026-01-11T18:00:00+05:30",
+   "forecast": 10.3,
+   "analysis": 9.0,
+   "estimate": 9.47,
+   "low": 8.76,
+   "high": 10.18,
+   "cloud": 100,
+   "wind": 8.0,
+   "rh": 84
+  },
+  {
+   "time": "2026-01-11T19:00:00+05:30",
+   "forecast": 9.7,
+   "analysis": 8.3,
+   "estimate": 8.77,
+   "low": 7.97,
+   "high": 9.57,
+   "cloud": 89,
+   "wind": 9.2,
+   "rh": 83
+  },
+  {
+   "time": "2026-01-11T20:00:00+05:30",
+   "forecast": 8.9,
+   "analysis": 7.5,
+   "estimate": 7.84,
+   "low": 6.92,
+   "high": 8.75,
+   "cloud": 32,
+   "wind": 9.0,
+   "rh": 83
+  },
+  {
+   "time": "2026-01-11T21:00:00+05:30",
+   "forecast": 8.0,
+   "analysis": 6.8,
+   "estimate": 6.78,
+   "low": 5.74,
+   "high": 7.83,
+   "cloud": 6,
+   "wind": 7.3,
+   "rh": 87
+  },
+  {
+   "time": "2026-01-11T22:00:00+05:30",
+   "forecast": 7.2,
+   "analysis": 6.2,
+   "estimate": 5.85,
+   "low": 4.69,
+   "high": 7.01,
+   "cloud": 9,
+   "wind": 6.6,
+   "rh": 88
+  },
+  {
+   "time": "2026-01-11T23:00:00+05:30",
+   "forecast": 6.9,
+   "analysis": 5.5,
+   "estimate": 5.5,
+   "low": 4.29,
+   "high": 6.7,
+   "cloud": 67,
+   "wind": 7.6,
+   "rh": 88
+  },
+  {
+   "time": "2026-01-12T00:00:00+05:30",
+   "forecast": 6.4,
+   "analysis": 4.6,
+   "estimate": 4.91,
+   "low": 3.64,
+   "high": 6.19,
+   "cloud": 59,
+   "wind": 6.3,
+   "rh": 90
+  },
+  {
+   "time": "2026-01-12T01:00:00+05:30",
+   "forecast": 5.7,
+   "analysis": 4.0,
+   "estimate": 4.09,
+   "low": 2.72,
+   "high": 5.47,
+   "cloud": 98,
+   "wind": 5.5,
+   "rh": 91
+  },
+  {
+   "time": "2026-01-12T02:00:00+05:30",
+   "forecast": 5.3,
+   "analysis": 3.9,
+   "estimate": 3.63,
+   "low": 2.19,
+   "high": 5.06,
+   "cloud": 100,
+   "wind": 5.9,
+   "rh": 93
+  },
+  {
+   "time": "2026-01-12T03:00:00+05:30",
+   "forecast": 5.2,
+   "analysis": 4.3,
+   "estimate": 3.51,
+   "low": 2.06,
+   "high": 4.96,
+   "cloud": 100,
+   "wind": 6.3,
+   "rh": 93
+  },
+  {
+   "time": "2026-01-12T04:00:00+05:30",
+   "forecast": 5.0,
+   "analysis": 4.3,
+   "estimate": 3.28,
+   "low": 1.8,
+   "high": 4.76,
+   "cloud": 100,
+   "wind": 6.6,
+   "rh": 93
+  },
+  {
+   "time": "2026-01-12T05:00:00+05:30",
+   "forecast": 4.8,
+   "analysis": 3.9,
+   "estimate": 3.04,
+   "low": 1.53,
+   "high": 4.55,
+   "cloud": 99,
+   "wind": 6.0,
+   "rh": 93
+  },
+  {
+   "time": "2026-01-12T06:00:00+05:30",
+   "forecast": 4.4,
+   "analysis": 3.5,
+   "estimate": 2.57,
+   "low": 1.01,
+   "high": 4.14,
+   "cloud": 93,
+   "wind": 5.6,
+   "rh": 93
+  },
+  {
+   "time": "2026-01-12T07:00:00+05:30",
+   "forecast": 3.9,
+   "analysis": 3.6,
+   "estimate": 1.99,
+   "low": 0.35,
+   "high": 3.63,
+   "cloud": 73,
+   "wind": 4.2,
+   "rh": 93
+  },
+  {
+   "time": "2026-01-12T08:00:00+05:30",
+   "forecast": 5.6,
+   "analysis": 5.1,
+   "estimate": 3.98,
+   "low": 2.58,
+   "high": 5.37,
+   "cloud": 87,
+   "wind": 6.1,
+   "rh": 91
+  },
+  {
+   "time": "2026-01-12T09:00:00+05:30",
+   "forecast": 8.5,
+   "analysis": 7.9,
+   "estimate": 7.37,
+   "low": 6.4,
+   "high": 8.34,
+   "cloud": 84,
+   "wind": 4.0,
+   "rh": 83
+  }
+ ],
+ "decision": {
+  "state": "CALL",
+  "probability": 0.502,
+  "threshold": 2.0,
+  "call_time": "17:30",
+  "stage": "green_foliage",
+  "learning": true,
+  "estimate": {
+   "forecast_min": 3.9,
+   "gap_used": 1.91,
+   "mean": 1.99,
+   "sd": 1.64,
+   "score": 0.0
+  },
+  "summary": {
+   "mean_cloud": 74.8,
+   "mean_wind": 6.5,
+   "rh_evening": 84,
+   "min_time": "2026-01-12T07:00:00+05:30"
+  },
+  "trace": [
+   {
+    "rule": "night",
+    "en": "Cloud 75%, wind 6 km/h: the ground will not lose much heat.",
+    "hi": "बादल 75%, हवा 6 किमी/घंटा: ज़मीन ज़्यादा ठंडी नहीं होगी।"
+   },
+   {
+    "rule": "forecast",
+    "en": "The weather forecast says a low of 3.9°C.",
+    "hi": "मौसम का अनुमान: कम से कम 3.9°C।"
+   },
+   {
+    "rule": "gap",
+    "en": "No record for this place yet. Using the average of measured places: 1.9°C below the forecast, held loosely.",
+    "hi": "इस जगह का रिकॉर्ड अभी नहीं है। नापी हुई जगहों का औसत लिया: अनुमान से 1.9°C नीचे।"
+   },
+   {
+    "rule": "estimate",
+    "en": "Likely low at the field: 2.0°C (between 0 and 4).",
+    "hi": "खेत पर अंदाज़न 2.0°C (0 से 4 के बीच)।"
+   },
+   {
+    "rule": "threshold",
+    "en": "Potato are hurt when the air falls to 2°C or below.",
+    "hi": "आलू को 2°C या नीचे नुकसान होता है।"
+   },
+   {
+    "rule": "band",
+    "en": "Chance of reaching that: 50%. Decision: CALL.",
+    "hi": "वहाँ तक गिरने की संभावना: 50%। फ़ैसला: फ़ोन।"
+   }
+  ]
+ },
+ "plain_forecast_rule": "QUIET",
+ "advice": [
+  "water_evening",
+  "no_hoeing"
+ ],
+ "message": {
+  "kind": "call",
+  "hi": "नमस्कार गुरमीत जी। पहरा की तरफ़ से। आज रात आपके खेत पर पाला पड़ने का डर है। पारा करीब 2°C तक गिर सकता है। आलू के पत्ते हरे हैं तो शाम को ही हल्की सिंचाई कर दीजिए। पाले के दिनों में निराई-गुड़ाई मत कीजिए। कर लें तो नीचे का बटन दबा दीजिए।",
+  "en": "Namaste गुरमीत ji. This is Pehra. Frost is likely on your field tonight. It may fall to about 2°C. If the potato leaves are still green, give a light irrigation this evening. Do not hoe or weed while the frost lasts. When it is done, press the button below.",
+  "ssml": "<speak><prosody rate=\"90%\">नमस्कार गुरमीत जी।<break time=\"350ms\"/>पहरा की तरफ़ से।<break time=\"350ms\"/>आज रात आपके खेत पर पाला पड़ने का डर है।<break time=\"350ms\"/>पारा करीब दो डिग्री तक गिर सकता है।<break time=\"350ms\"/>आलू के पत्ते हरे हैं तो शाम को ही हल्की सिंचाई कर दीजिए।<break time=\"350ms\"/>पाले के दिनों में निराई-गुड़ाई मत कीजिए।<break time=\"350ms\"/>कर लें तो नीचे का बटन दबा दीजिए।</prosody></speak>",
+  "audio": "audio/replay/bathinda-2026-01-11.mp3"
+ },
+ "station": {
+  "value": 0.6,
+  "morning_of": "2026-01-12",
+  "series": "unstated",
+  "source_url": "https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html"
+ },
+ "outcome": "hit",
+ "sources": [
+  "https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html",
+  "https://internal.imd.gov.in/press_release/20260112_pr_4642.pdf",
+  "https://open-meteo.com/"
+ ]
+}

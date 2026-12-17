@@ -1,0 +1,307 @@
+{
+ "id": "fatehpur-2026-12-15",
+ "label": "RECORDED",
+ "evening": "2026-12-15",
+ "morning": "2026-12-16",
+ "place": {
+  "id": "fatehpur",
+  "name_en": "Fatehpur, Sikar",
+  "name_hi": "फतेहपुर, सीकर",
+  "state": "Rajasthan",
+  "lat": 27.99,
+  "lon": 74.96
+ },
+ "crop": "vegetable",
+ "farmer": {
+  "name": "रामलाल",
+  "simulated": true
+ },
+ "story": {
+  "en": "Pehra called. The thermometer stopped at 2.2°C, just above the danger point. A false alarm.",
+  "hi": "पहरा ने ख़बर दी। पारा 2.2°C पर रुक गया, ख़तरे से ज़रा ऊपर। ख़बर ग़लत निकली।",
+  "url": "https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region"
+ },
+ "knowledge": {
+  "until": "2025-12-31",
+  "nights": 4,
+  "learning": false
+ },
+ "hours": [
+  {
+   "time": "2026-12-15T16:00:00+05:30",
+   "forecast": 20.7,
+   "analysis": 20.8,
+   "estimate": 20.7,
+   "low": 20.2,
+   "high": 21.2,
+   "cloud": 0,
+   "wind": 1.7,
+   "rh": 24
+  },
+  {
+   "time": "2026-12-15T17:00:00+05:30",
+   "forecast": 17.4,
+   "analysis": 17.4,
+   "estimate": 17.4,
+   "low": 16.89,
+   "high": 17.9,
+   "cloud": 0,
+   "wind": 2.3,
+   "rh": 33
+  },
+  {
+   "time": "2026-12-15T18:00:00+05:30",
+   "forecast": 15.1,
+   "analysis": 15.6,
+   "estimate": 11.64,
+   "low": 10.66,
+   "high": 12.61,
+   "cloud": 0,
+   "wind": 5.3,
+   "rh": 37
+  },
+  {
+   "time": "2026-12-15T19:00:00+05:30",
+   "forecast": 13.8,
+   "analysis": 14.5,
+   "estimate": 9.63,
+   "low": 8.46,
+   "high": 10.8,
+   "cloud": 0,
+   "wind": 7.1,
+   "rh": 42
+  },
+  {
+   "time": "2026-12-15T20:00:00+05:30",
+   "forecast": 12.8,
+   "analysis": 13.4,
+   "estimate": 8.09,
+   "low": 6.77,
+   "high": 9.41,
+   "cloud": 0,
+   "wind": 6.8,
+   "rh": 46
+  },
+  {
+   "time": "2026-12-15T21:00:00+05:30",
+   "forecast": 11.9,
+   "analysis": 12.4,
+   "estimate": 6.7,
+   "low": 5.24,
+   "high": 8.16,
+   "cloud": 0,
+   "wind": 8.2,
+   "rh": 52
+  },
+  {
+   "time": "2026-12-15T22:00:00+05:30",
+   "forecast": 11.2,
+   "analysis": 11.5,
+   "estimate": 5.62,
+   "low": 4.06,
+   "high": 7.19,
+   "cloud": 0,
+   "wind": 8.4,
+   "rh": 53
+  },
+  {
+   "time": "2026-12-15T23:00:00+05:30",
+   "forecast": 10.5,
+   "analysis": 11.0,
+   "estimate": 4.55,
+   "low": 2.87,
+   "high": 6.22,
+   "cloud": 0,
+   "wind": 7.1,
+   "rh": 56
+  },
+  {
+   "time": "2026-12-16T00:00:00+05:30",
+   "forecast": 9.9,
+   "analysis": 10.7,
+   "estimate": 3.62,
+   "low": 1.86,
+   "high": 5.38,
+   "cloud": 0,
+   "wind": 6.8,
+   "rh": 59
+  },
+  {
+   "time": "2026-12-16T01:00:00+05:30",
+   "forecast": 9.4,
+   "analysis": 10.3,
+   "estimate": 2.85,
+   "low": 1.01,
+   "high": 4.69,
+   "cloud": 0,
+   "wind": 7.3,
+   "rh": 61
+  },
+  {
+   "time": "2026-12-16T02:00:00+05:30",
+   "forecast": 9.3,
+   "analysis": 9.7,
+   "estimate": 2.7,
+   "low": 0.84,
+   "high": 4.55,
+   "cloud": 0,
+   "wind": 7.6,
+   "rh": 63
+  },
+  {
+   "time": "2026-12-16T03:00:00+05:30",
+   "forecast": 9.1,
+   "analysis": 9.2,
+   "estimate": 2.39,
+   "low": 0.5,
+   "high": 4.27,
+   "cloud": 0,
+   "wind": 7.7,
+   "rh": 65
+  },
+  {
+   "time": "2026-12-16T04:00:00+05:30",
+   "forecast": 8.7,
+   "analysis": 8.8,
+   "estimate": 1.77,
+   "low": -0.17,
+   "high": 3.71,
+   "cloud": 0,
+   "wind": 7.1,
+   "rh": 68
+  },
+  {
+   "time": "2026-12-16T05:00:00+05:30",
+   "forecast": 8.5,
+   "analysis": 8.7,
+   "estimate": 1.46,
+   "low": -0.51,
+   "high": 3.44,
+   "cloud": 0,
+   "wind": 7.5,
+   "rh": 70
+  },
+  {
+   "time": "2026-12-16T06:00:00+05:30",
+   "forecast": 8.2,
+   "analysis": 8.2,
+   "estimate": 1.0,
+   "low": -1.02,
+   "high": 3.02,
+   "cloud": 3,
+   "wind": 7.2,
+   "rh": 72
+  },
+  {
+   "time": "2026-12-16T07:00:00+05:30",
+   "forecast": 8.3,
+   "analysis": 8.4,
+   "estimate": 1.15,
+   "low": -0.85,
+   "high": 3.16,
+   "cloud": 0,
+   "wind": 7.7,
+   "rh": 73
+  },
+  {
+   "time": "2026-12-16T08:00:00+05:30",
+   "forecast": 10.9,
+   "analysis": 11.1,
+   "estimate": 5.16,
+   "low": 3.55,
+   "high": 6.77,
+   "cloud": 0,
+   "wind": 10.0,
+   "rh": 63
+  },
+  {
+   "time": "2026-12-16T09:00:00+05:30",
+   "forecast": 14.5,
+   "analysis": 14.7,
+   "estimate": 10.71,
+   "low": 9.65,
+   "high": 11.77,
+   "cloud": 0,
+   "wind": 7.2,
+   "rh": 53
+  }
+ ],
+ "decision": {
+  "state": "CALL",
+  "probability": 0.69,
+  "threshold": 2.0,
+  "call_time": "17:30",
+  "stage": "tender_all_winter",
+  "learning": false,
+  "estimate": {
+   "forecast_min": 8.2,
+   "gap_used": 7.2,
+   "mean": 1.0,
+   "sd": 2.02,
+   "score": 1.0
+  },
+  "summary": {
+   "mean_cloud": 0.2,
+   "mean_wind": 7.4,
+   "rh_evening": 37,
+   "min_time": "2026-12-16T06:00:00+05:30"
+  },
+  "trace": [
+   {
+    "rule": "night",
+    "en": "Clear sky (0% cloud) and light wind (7 km/h): a frost-type night.",
+    "hi": "आसमान साफ़ (0% बादल), हवा धीमी (7 किमी/घंटा): पाले वाली रात।"
+   },
+   {
+    "rule": "forecast",
+    "en": "The weather forecast says a low of 8.2°C.",
+    "hi": "मौसम का अनुमान: कम से कम 8.2°C।"
+   },
+   {
+    "rule": "gap",
+    "en": "Fatehpur, Sikar falls about 7.2°C below the forecast on a night like this (4 nights measured).",
+    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 7.2°C नीचे जाता है (4 रातें नापी गईं)।"
+   },
+   {
+    "rule": "estimate",
+    "en": "Likely low at the field: 1.0°C (between -1 and 3).",
+    "hi": "खेत पर अंदाज़न 1.0°C (-1 से 3 के बीच)।"
+   },
+   {
+    "rule": "threshold",
+    "en": "Vegetables are hurt when the air falls to 2°C or below.",
+    "hi": "सब्ज़ी को 2°C या नीचे नुकसान होता है।"
+   },
+   {
+    "rule": "band",
+    "en": "Chance of reaching that: 69%. Decision: CALL.",
+    "hi": "वहाँ तक गिरने की संभावना: 69%। फ़ैसला: फ़ोन।"
+   }
+  ]
+ },
+ "plain_forecast_rule": "QUIET",
+ "advice": [
+  "water_evening",
+  "cover_nursery",
+  "no_hoeing"
+ ],
+ "message": {
+  "kind": "call",
+  "hi": "नमस्कार रामलाल जी। पहरा की तरफ़ से। आज रात आपके खेत पर पाला पड़ने का डर है। पारा करीब 1°C तक गिर सकता है। शाम को ही हल्की सिंचाई कर दीजिए। नर्सरी और छोटे पौधों को टाट, पॉलीथिन या भूसे से ढक दीजिए, और सुबह धूप निकलने पर हटा दीजिए। पाले के दिनों में निराई-गुड़ाई मत कीजिए। कर लें तो नीचे का बटन दबा दीजिए।",
+  "en": "Namaste रामलाल ji. This is Pehra. Frost is likely on your field tonight. It may fall to about 1°C. Give a light irrigation this evening, before dark. Cover the nursery and young plants with sacking, polythene or straw, and uncover them once the sun is up. Do not hoe or weed while the frost lasts. When it is done, press the button below.",
+  "ssml": "<speak><prosody rate=\"90%\">नमस्कार रामलाल जी।<break time=\"350ms\"/>पहरा की तरफ़ से।<break time=\"350ms\"/>आज रात आपके खेत पर पाला पड़ने का डर है।<break time=\"350ms\"/>पारा करीब एक डिग्री तक गिर सकता है।<break time=\"350ms\"/>शाम को ही हल्की सिंचाई कर दीजिए।<break time=\"350ms\"/>नर्सरी और छोटे पौधों को टाट, पॉलीथिन या भूसे से ढक दीजिए, और सुबह धूप निकलने पर हटा दीजिए।<break time=\"350ms\"/>पाले के दिनों में निराई-गुड़ाई मत कीजिए।<break time=\"350ms\"/>कर लें तो नीचे का बटन दबा दीजिए।</prosody></speak>",
+  "audio": "audio/replay/fatehpur-2026-12-15.mp3"
+ },
+ "station": {
+  "value": 2.2,
+  "morning_of": "2026-12-16",
+  "series": "met-centre",
+  "source_url": "https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region"
+ },
+ "outcome": "false_alarm",
+ "sources": [
+  "https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region",
+  "https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region",
+  "https://open-meteo.com/"
+ ]
+}

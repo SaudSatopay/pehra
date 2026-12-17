@@ -1,0 +1,300 @@
+{
+ "id": "jalandhar-2023-01-16",
+ "label": "HINDSIGHT",
+ "evening": "2023-01-16",
+ "morning": "2023-01-17",
+ "place": {
+  "id": "jalandhar",
+  "name_en": "Jalandhar",
+  "name_hi": "जालंधर",
+  "state": "Punjab",
+  "lat": 31.27,
+  "lon": 75.63
+ },
+ "crop": "potato",
+ "farmer": {
+  "name": "हरप्रीत",
+  "simulated": true
+ },
+ "story": {
+  "en": "The frost week that cost Punjab's potato growers 30 to 40 percent, more in late plantings. No day-before forecast survives from 2023, so this replay uses the weather as later analysed.",
+  "hi": "पाले का वह हफ़्ता जिसमें पंजाब के आलू किसानों का 30 से 40 प्रतिशत नुकसान हुआ। 2023 का कोई पुराना अनुमान नहीं बचा, इसलिए यह रात बाद के मौसम-विश्लेषण से दिखाई गई है।",
+  "url": "https://www.downtoearth.org.in/climate-change/frost-causes-heavy-damage-to-potato-vegetable-crops-in-north-india-87256"
+ },
+ "knowledge": {
+  "until": "2023-01-16",
+  "nights": 0,
+  "learning": true
+ },
+ "hours": [
+  {
+   "time": "2023-01-16T16:00:00+05:30",
+   "forecast": null,
+   "analysis": 14.1,
+   "estimate": 14.1,
+   "low": 13.48,
+   "high": 14.71,
+   "cloud": 0,
+   "wind": 6.9,
+   "rh": 54
+  },
+  {
+   "time": "2023-01-16T17:00:00+05:30",
+   "forecast": null,
+   "analysis": 10.6,
+   "estimate": 10.6,
+   "low": 9.98,
+   "high": 11.21,
+   "cloud": 0,
+   "wind": 8.1,
+   "rh": 63
+  },
+  {
+   "time": "2023-01-16T18:00:00+05:30",
+   "forecast": null,
+   "analysis": 9.1,
+   "estimate": 7.84,
+   "low": 6.77,
+   "high": 8.91,
+   "cloud": 0,
+   "wind": 7.8,
+   "rh": 65
+  },
+  {
+   "time": "2023-01-16T19:00:00+05:30",
+   "forecast": null,
+   "analysis": 7.2,
+   "estimate": 5.55,
+   "low": 4.14,
+   "high": 6.95,
+   "cloud": 0,
+   "wind": 9.7,
+   "rh": 73
+  },
+  {
+   "time": "2023-01-16T20:00:00+05:30",
+   "forecast": null,
+   "analysis": 6.3,
+   "estimate": 4.46,
+   "low": 2.9,
+   "high": 6.03,
+   "cloud": 0,
+   "wind": 9.8,
+   "rh": 78
+  },
+  {
+   "time": "2023-01-16T21:00:00+05:30",
+   "forecast": null,
+   "analysis": 5.8,
+   "estimate": 3.86,
+   "low": 2.21,
+   "high": 5.51,
+   "cloud": 0,
+   "wind": 10.8,
+   "rh": 82
+  },
+  {
+   "time": "2023-01-16T22:00:00+05:30",
+   "forecast": null,
+   "analysis": 5.6,
+   "estimate": 3.62,
+   "low": 1.93,
+   "high": 5.31,
+   "cloud": 0,
+   "wind": 9.7,
+   "rh": 83
+  },
+  {
+   "time": "2023-01-16T23:00:00+05:30",
+   "forecast": null,
+   "analysis": 4.8,
+   "estimate": 2.65,
+   "low": 0.83,
+   "high": 4.48,
+   "cloud": 0,
+   "wind": 11.7,
+   "rh": 86
+  },
+  {
+   "time": "2023-01-17T00:00:00+05:30",
+   "forecast": null,
+   "analysis": 4.1,
+   "estimate": 1.81,
+   "low": -0.14,
+   "high": 3.76,
+   "cloud": 0,
+   "wind": 11.8,
+   "rh": 87
+  },
+  {
+   "time": "2023-01-17T01:00:00+05:30",
+   "forecast": null,
+   "analysis": 3.8,
+   "estimate": 1.45,
+   "low": -0.56,
+   "high": 3.45,
+   "cloud": 0,
+   "wind": 10.4,
+   "rh": 87
+  },
+  {
+   "time": "2023-01-17T02:00:00+05:30",
+   "forecast": null,
+   "analysis": 3.3,
+   "estimate": 0.84,
+   "low": -1.25,
+   "high": 2.93,
+   "cloud": 0,
+   "wind": 10.8,
+   "rh": 87
+  },
+  {
+   "time": "2023-01-17T03:00:00+05:30",
+   "forecast": null,
+   "analysis": 2.7,
+   "estimate": 0.12,
+   "low": -2.08,
+   "high": 2.32,
+   "cloud": 0,
+   "wind": 10.7,
+   "rh": 87
+  },
+  {
+   "time": "2023-01-17T04:00:00+05:30",
+   "forecast": null,
+   "analysis": 2.1,
+   "estimate": -0.6,
+   "low": -2.91,
+   "high": 1.7,
+   "cloud": 0,
+   "wind": 12.7,
+   "rh": 86
+  },
+  {
+   "time": "2023-01-17T05:00:00+05:30",
+   "forecast": null,
+   "analysis": 2.0,
+   "estimate": -0.72,
+   "low": -3.04,
+   "high": 1.59,
+   "cloud": 0,
+   "wind": 10.0,
+   "rh": 88
+  },
+  {
+   "time": "2023-01-17T06:00:00+05:30",
+   "forecast": null,
+   "analysis": 1.5,
+   "estimate": -1.33,
+   "low": -3.74,
+   "high": 1.08,
+   "cloud": 0,
+   "wind": 9.7,
+   "rh": 87
+  },
+  {
+   "time": "2023-01-17T07:00:00+05:30",
+   "forecast": null,
+   "analysis": 1.2,
+   "estimate": -1.69,
+   "low": -4.15,
+   "high": 0.77,
+   "cloud": 0,
+   "wind": 9.8,
+   "rh": 86
+  },
+  {
+   "time": "2023-01-17T08:00:00+05:30",
+   "forecast": null,
+   "analysis": 3.9,
+   "estimate": 1.57,
+   "low": -0.42,
+   "high": 3.55,
+   "cloud": 0,
+   "wind": 4.5,
+   "rh": 79
+  },
+  {
+   "time": "2023-01-17T09:00:00+05:30",
+   "forecast": null,
+   "analysis": 6.9,
+   "estimate": 5.19,
+   "low": 3.73,
+   "high": 6.65,
+   "cloud": 0,
+   "wind": 4.3,
+   "rh": 71
+  }
+ ],
+ "decision": {
+  "state": "CALL",
+  "probability": 0.934,
+  "threshold": 2.0,
+  "call_time": "17:30",
+  "stage": "green_foliage",
+  "learning": true,
+  "estimate": {
+   "forecast_min": 1.2,
+   "gap_used": 2.89,
+   "mean": -1.69,
+   "sd": 2.46,
+   "score": 0.957
+  },
+  "summary": {
+   "mean_cloud": 0.0,
+   "mean_wind": 9.6,
+   "rh_evening": 65,
+   "min_time": "2023-01-17T07:00:00+05:30"
+  },
+  "trace": [
+   {
+    "rule": "night",
+    "en": "Clear sky (0% cloud) and light wind (10 km/h): a frost-type night.",
+    "hi": "आसमान साफ़ (0% बादल), हवा धीमी (10 किमी/घंटा): पाले वाली रात।"
+   },
+   {
+    "rule": "forecast",
+    "en": "The weather forecast says a low of 1.2°C.",
+    "hi": "मौसम का अनुमान: कम से कम 1.2°C।"
+   },
+   {
+    "rule": "gap",
+    "en": "No record for this place yet. Using the average of measured places: 2.9°C below the forecast, held loosely.",
+    "hi": "इस जगह का रिकॉर्ड अभी नहीं है। नापी हुई जगहों का औसत लिया: अनुमान से 2.9°C नीचे।"
+   },
+   {
+    "rule": "estimate",
+    "en": "Likely low at the field: -1.7°C (between -4 and 1).",
+    "hi": "खेत पर अंदाज़न -1.7°C (-4 से 1 के बीच)।"
+   },
+   {
+    "rule": "threshold",
+    "en": "Potato are hurt when the air falls to 2°C or below.",
+    "hi": "आलू को 2°C या नीचे नुकसान होता है।"
+   },
+   {
+    "rule": "band",
+    "en": "Chance of reaching that: 93%. Decision: CALL.",
+    "hi": "वहाँ तक गिरने की संभावना: 93%। फ़ैसला: फ़ोन।"
+   }
+  ]
+ },
+ "plain_forecast_rule": "CALL",
+ "advice": [
+  "water_evening",
+  "no_hoeing"
+ ],
+ "message": {
+  "kind": "call",
+  "hi": "नमस्कार हरप्रीत जी। पहरा की तरफ़ से। आज रात आपके खेत पर पाला पड़ने का डर है। पारा करीब -2°C तक गिर सकता है। आलू के पत्ते हरे हैं तो शाम को ही हल्की सिंचाई कर दीजिए। पाले के दिनों में निराई-गुड़ाई मत कीजिए। कर लें तो नीचे का बटन दबा दीजिए।",
+  "en": "Namaste हरप्रीत ji. This is Pehra. Frost is likely on your field tonight. It may fall to about -2°C. If the potato leaves are still green, give a light irrigation this evening. Do not hoe or weed while the frost lasts. When it is done, press the button below.",
+  "ssml": "<speak><prosody rate=\"90%\">नमस्कार हरप्रीत जी।<break time=\"350ms\"/>पहरा की तरफ़ से।<break time=\"350ms\"/>आज रात आपके खेत पर पाला पड़ने का डर है।<break time=\"350ms\"/>पारा करीब शून्य से दो डिग्री नीचे तक गिर सकता है।<break time=\"350ms\"/>आलू के पत्ते हरे हैं तो शाम को ही हल्की सिंचाई कर दीजिए।<break time=\"350ms\"/>पाले के दिनों में निराई-गुड़ाई मत कीजिए।<break time=\"350ms\"/>कर लें तो नीचे का बटन दबा दीजिए।</prosody></speak>",
+  "audio": "audio/replay/jalandhar-2023-01-16.mp3"
+ },
+ "station": null,
+ "outcome": "unknown",
+ "sources": [
+  "https://www.downtoearth.org.in/climate-change/frost-causes-heavy-damage-to-potato-vegetable-crops-in-north-india-87256",
+  "https://open-meteo.com/"
+ ]
+}

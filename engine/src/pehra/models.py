@@ -63,6 +63,9 @@ class ReplayNight:
     sown: str
     label: str
     farmer: str
+    story_en: str = ""
+    story_hi: str = ""
+    story_url: str = ""
 
 
 @dataclass(frozen=True)

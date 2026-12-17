@@ -1,0 +1,86 @@
+[
+ {
+  "id": "fatehpur-2026-12-13",
+  "place_en": "Fatehpur, Sikar",
+  "place_hi": "फतेहपुर, सीकर",
+  "evening": "2026-12-13",
+  "label": "RECORDED",
+  "crop": "vegetable",
+  "state": "CALL",
+  "outcome": "hit",
+  "story_en": "This week. The forecast said 7.9°C. The thermometer read 0.1°C.",
+  "story_hi": "इसी हफ़्ते। मौसम का अनुमान 7.9°C था। थर्मामीटर ने 0.1°C दिखाया।"
+ },
+ {
+  "id": "fatehpur-2026-12-15",
+  "place_en": "Fatehpur, Sikar",
+  "place_hi": "फतेहपुर, सीकर",
+  "evening": "2026-12-15",
+  "label": "RECORDED",
+  "crop": "vegetable",
+  "state": "CALL",
+  "outcome": "false_alarm",
+  "story_en": "Pehra called. The thermometer stopped at 2.2°C, just above the danger point. A false alarm.",
+  "story_hi": "पहरा ने ख़बर दी। पारा 2.2°C पर रुक गया, ख़तरे से ज़रा ऊपर। ख़बर ग़लत निकली।"
+ },
+ {
+  "id": "fatehpur-2024-12-14",
+  "place_en": "Fatehpur, Sikar",
+  "place_hi": "फतेहपुर, सीकर",
+  "evening": "2024-12-14",
+  "label": "RECORDED",
+  "crop": "vegetable",
+  "state": "CALL",
+  "outcome": "hit",
+  "story_en": "The week more than 1,000 hectares of vegetables were spoiled in Sikar district.",
+  "story_hi": "वह हफ़्ता जब सीकर ज़िले में 1,000 हेक्टेयर से ज़्यादा सब्ज़ी ख़राब हुई।"
+ },
+ {
+  "id": "bathinda-2026-01-11",
+  "place_en": "Bathinda",
+  "place_hi": "बठिंडा",
+  "evening": "2026-01-11",
+  "label": "RECORDED",
+  "crop": "potato",
+  "state": "CALL",
+  "outcome": "hit",
+  "story_en": "Potato country, and a place Pehra had never measured. The forecast said cloud. The official frost wording came a day later.",
+  "story_hi": "आलू का इलाक़ा, और ऐसी जगह जो पहरा ने कभी नापी नहीं थी। अनुमान में बादल थे। सरकारी चेतावनी में पाले का ज़िक्र एक दिन बाद आया।"
+ },
+ {
+  "id": "sikar-2026-01-10",
+  "place_en": "Sikar",
+  "place_hi": "सीकर",
+  "evening": "2026-01-10",
+  "label": "RECORDED",
+  "crop": "vegetable",
+  "state": "HEADS_UP",
+  "outcome": "heads_up_frost",
+  "story_en": "Pehra knew Sikar from a single night, so it only said: be careful. Frost came.",
+  "story_hi": "पहरा सीकर को सिर्फ़ एक रात से जानता था, इसलिए बस सावधान किया। पाला पड़ा।"
+ },
+ {
+  "id": "jalandhar-2023-01-16",
+  "place_en": "Jalandhar",
+  "place_hi": "जालंधर",
+  "evening": "2023-01-16",
+  "label": "HINDSIGHT",
+  "crop": "potato",
+  "state": "CALL",
+  "outcome": "unknown",
+  "story_en": "The frost week that cost Punjab's potato growers 30 to 40 percent, more in late plantings. No day-before forecast survives from 2023, so this replay uses the weather as later analysed.",
+  "story_hi": "पाले का वह हफ़्ता जिसमें पंजाब के आलू किसानों का 30 से 40 प्रतिशत नुकसान हुआ। 2023 का कोई पुराना अनुमान नहीं बचा, इसलिए यह रात बाद के मौसम-विश्लेषण से दिखाई गई है।"
+ },
+ {
+  "id": "fatehpur-2026-12-11",
+  "place_en": "Fatehpur, Sikar",
+  "place_hi": "फतेहपुर, सीकर",
+  "evening": "2026-12-11",
+  "label": "RECORDED",
+  "crop": "vegetable",
+  "state": "QUIET",
+  "outcome": "unknown",
+  "story_en": "A mild, cloudy night. Pehra stays silent, as a watchman should.",
+  "story_hi": "हल्की, बादलों वाली रात। पहरा चुप रहता है, जैसा पहरेदार को रहना चाहिए।"
+ }
+]

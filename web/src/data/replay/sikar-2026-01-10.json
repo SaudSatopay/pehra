@@ -1,0 +1,307 @@
+{
+ "id": "sikar-2026-01-10",
+ "label": "RECORDED",
+ "evening": "2026-01-10",
+ "morning": "2026-01-11",
+ "place": {
+  "id": "sikar",
+  "name_en": "Sikar",
+  "name_hi": "सीकर",
+  "state": "Rajasthan",
+  "lat": 27.61,
+  "lon": 75.14
+ },
+ "crop": "vegetable",
+ "farmer": {
+  "name": "भंवरलाल",
+  "simulated": true
+ },
+ "story": {
+  "en": "Pehra knew Sikar from a single night, so it only said: be careful. Frost came.",
+  "hi": "पहरा सीकर को सिर्फ़ एक रात से जानता था, इसलिए बस सावधान किया। पाला पड़ा।",
+  "url": "https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967"
+ },
+ "knowledge": {
+  "until": "2025-12-31",
+  "nights": 1,
+  "learning": false
+ },
+ "hours": [
+  {
+   "time": "2026-01-10T16:00:00+05:30",
+   "forecast": 16.7,
+   "analysis": 16.4,
+   "estimate": 16.7,
+   "low": 16.2,
+   "high": 17.2,
+   "cloud": 2,
+   "wind": 7.0,
+   "rh": 48
+  },
+  {
+   "time": "2026-01-10T17:00:00+05:30",
+   "forecast": 14.3,
+   "analysis": 14.2,
+   "estimate": 14.3,
+   "low": 13.81,
+   "high": 14.79,
+   "cloud": 0,
+   "wind": 5.2,
+   "rh": 59
+  },
+  {
+   "time": "2026-01-10T18:00:00+05:30",
+   "forecast": 12.1,
+   "analysis": 12.5,
+   "estimate": 10.55,
+   "low": 9.67,
+   "high": 11.43,
+   "cloud": 0,
+   "wind": 6.3,
+   "rh": 67
+  },
+  {
+   "time": "2026-01-10T19:00:00+05:30",
+   "forecast": 11.4,
+   "analysis": 11.5,
+   "estimate": 9.63,
+   "low": 8.64,
+   "high": 10.63,
+   "cloud": 0,
+   "wind": 8.3,
+   "rh": 66
+  },
+  {
+   "time": "2026-01-10T20:00:00+05:30",
+   "forecast": 10.5,
+   "analysis": 10.4,
+   "estimate": 8.46,
+   "low": 7.31,
+   "high": 9.61,
+   "cloud": 0,
+   "wind": 10.7,
+   "rh": 64
+  },
+  {
+   "time": "2026-01-10T21:00:00+05:30",
+   "forecast": 9.7,
+   "analysis": 9.5,
+   "estimate": 7.42,
+   "low": 6.13,
+   "high": 8.71,
+   "cloud": 0,
+   "wind": 10.0,
+   "rh": 63
+  },
+  {
+   "time": "2026-01-10T22:00:00+05:30",
+   "forecast": 9.0,
+   "analysis": 8.8,
+   "estimate": 6.5,
+   "low": 5.09,
+   "high": 7.92,
+   "cloud": 0,
+   "wind": 9.5,
+   "rh": 63
+  },
+  {
+   "time": "2026-01-10T23:00:00+05:30",
+   "forecast": 8.8,
+   "analysis": 8.3,
+   "estimate": 6.24,
+   "low": 4.8,
+   "high": 7.69,
+   "cloud": 0,
+   "wind": 9.6,
+   "rh": 68
+  },
+  {
+   "time": "2026-01-11T00:00:00+05:30",
+   "forecast": 8.2,
+   "analysis": 8.2,
+   "estimate": 5.46,
+   "low": 3.91,
+   "high": 7.01,
+   "cloud": 0,
+   "wind": 8.5,
+   "rh": 71
+  },
+  {
+   "time": "2026-01-11T01:00:00+05:30",
+   "forecast": 7.6,
+   "analysis": 7.6,
+   "estimate": 4.68,
+   "low": 3.03,
+   "high": 6.33,
+   "cloud": 0,
+   "wind": 7.4,
+   "rh": 75
+  },
+  {
+   "time": "2026-01-11T02:00:00+05:30",
+   "forecast": 7.0,
+   "analysis": 7.1,
+   "estimate": 3.9,
+   "low": 2.14,
+   "high": 5.65,
+   "cloud": 0,
+   "wind": 7.1,
+   "rh": 79
+  },
+  {
+   "time": "2026-01-11T03:00:00+05:30",
+   "forecast": 6.8,
+   "analysis": 6.8,
+   "estimate": 3.63,
+   "low": 1.84,
+   "high": 5.43,
+   "cloud": 0,
+   "wind": 8.1,
+   "rh": 79
+  },
+  {
+   "time": "2026-01-11T04:00:00+05:30",
+   "forecast": 6.6,
+   "analysis": 6.6,
+   "estimate": 3.37,
+   "low": 1.55,
+   "high": 5.2,
+   "cloud": 0,
+   "wind": 10.0,
+   "rh": 79
+  },
+  {
+   "time": "2026-01-11T05:00:00+05:30",
+   "forecast": 6.5,
+   "analysis": 6.1,
+   "estimate": 3.24,
+   "low": 1.4,
+   "high": 5.09,
+   "cloud": 0,
+   "wind": 11.0,
+   "rh": 84
+  },
+  {
+   "time": "2026-01-11T06:00:00+05:30",
+   "forecast": 6.1,
+   "analysis": 5.7,
+   "estimate": 2.72,
+   "low": 0.81,
+   "high": 4.63,
+   "cloud": 0,
+   "wind": 9.9,
+   "rh": 88
+  },
+  {
+   "time": "2026-01-11T07:00:00+05:30",
+   "forecast": 5.7,
+   "analysis": 5.3,
+   "estimate": 2.2,
+   "low": 0.22,
+   "high": 4.18,
+   "cloud": 0,
+   "wind": 7.8,
+   "rh": 88
+  },
+  {
+   "time": "2026-01-11T08:00:00+05:30",
+   "forecast": 7.4,
+   "analysis": 7.0,
+   "estimate": 4.42,
+   "low": 2.73,
+   "high": 6.1,
+   "cloud": 0,
+   "wind": 9.5,
+   "rh": 82
+  },
+  {
+   "time": "2026-01-11T09:00:00+05:30",
+   "forecast": 10.5,
+   "analysis": 10.0,
+   "estimate": 8.46,
+   "low": 7.31,
+   "high": 9.61,
+   "cloud": 0,
+   "wind": 6.4,
+   "rh": 70
+  }
+ ],
+ "decision": {
+  "state": "HEADS_UP",
+  "probability": 0.459,
+  "threshold": 2.0,
+  "call_time": null,
+  "stage": "tender_all_winter",
+  "learning": false,
+  "estimate": {
+   "forecast_min": 5.7,
+   "gap_used": 3.5,
+   "mean": 2.2,
+   "sd": 1.98,
+   "score": 0.94
+  },
+  "summary": {
+   "mean_cloud": 0.0,
+   "mean_wind": 8.8,
+   "rh_evening": 67,
+   "min_time": "2026-01-11T07:00:00+05:30"
+  },
+  "trace": [
+   {
+    "rule": "night",
+    "en": "Clear sky (0% cloud) and light wind (9 km/h): a frost-type night.",
+    "hi": "आसमान साफ़ (0% बादल), हवा धीमी (9 किमी/घंटा): पाले वाली रात।"
+   },
+   {
+    "rule": "forecast",
+    "en": "The weather forecast says a low of 5.7°C.",
+    "hi": "मौसम का अनुमान: कम से कम 5.7°C।"
+   },
+   {
+    "rule": "gap",
+    "en": "Sikar falls about 3.5°C below the forecast on a night like this (1 nights measured).",
+    "hi": "सीकर में ऐसी रात पारा अनुमान से करीब 3.5°C नीचे जाता है (1 रातें नापी गईं)।"
+   },
+   {
+    "rule": "estimate",
+    "en": "Likely low at the field: 2.2°C (between 0 and 4).",
+    "hi": "खेत पर अंदाज़न 2.2°C (0 से 4 के बीच)।"
+   },
+   {
+    "rule": "threshold",
+    "en": "Vegetables are hurt when the air falls to 2°C or below.",
+    "hi": "सब्ज़ी को 2°C या नीचे नुकसान होता है।"
+   },
+   {
+    "rule": "band",
+    "en": "Chance of reaching that: 46%. Decision: HEADS_UP.",
+    "hi": "वहाँ तक गिरने की संभावना: 46%। फ़ैसला: सावधान।"
+   }
+  ]
+ },
+ "plain_forecast_rule": "QUIET",
+ "advice": [
+  "water_evening",
+  "cover_nursery",
+  "no_hoeing"
+ ],
+ "message": {
+  "kind": "heads_up",
+  "hi": "भंवरलाल जी, पहरा की तरफ़ से। आज रात ठंड तेज़ रहेगी, पाले का थोड़ा डर है। पारा करीब 2°C तक जा सकता है। नर्सरी और छोटे पौधे ढककर रखिए।",
+  "en": "भंवरलाल ji, this is Pehra. Tonight will be sharply cold, with a small chance of frost. It may fall to about 2°C. Keep the nursery and young plants covered.",
+  "ssml": "<speak><prosody rate=\"90%\">भंवरलाल जी, पहरा की तरफ़ से।<break time=\"350ms\"/>आज रात ठंड तेज़ रहेगी, पाले का थोड़ा डर है।<break time=\"350ms\"/>पारा करीब दो डिग्री तक जा सकता है।<break time=\"350ms\"/>नर्सरी और छोटे पौधे ढककर रखिए।</prosody></speak>",
+  "audio": "audio/replay/sikar-2026-01-10.mp3"
+ },
+ "station": {
+  "value": 1.7,
+  "morning_of": "2026-01-11",
+  "series": "unstated",
+  "source_url": "https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967"
+ },
+ "outcome": "heads_up_frost",
+ "sources": [
+  "https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967",
+  "https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967",
+  "https://open-meteo.com/"
+ ]
+}
