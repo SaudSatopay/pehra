@@ -1,0 +1,65 @@
+[
+ {
+  "id": "bathinda",
+  "name_en": "Bathinda",
+  "name_hi": "बठिंडा",
+  "lat": 30.21,
+  "lon": 74.95
+ },
+ {
+  "id": "fatehpur",
+  "name_en": "Fatehpur, Sikar",
+  "name_hi": "फतेहपुर, सीकर",
+  "lat": 27.99,
+  "lon": 74.96
+ },
+ {
+  "id": "churu",
+  "name_en": "Churu",
+  "name_hi": "चूरू",
+  "lat": 28.3,
+  "lon": 74.97
+ },
+ {
+  "id": "sikar",
+  "name_en": "Sikar",
+  "name_hi": "सीकर",
+  "lat": 27.61,
+  "lon": 75.14
+ },
+ {
+  "id": "pilani",
+  "name_en": "Pilani, Jhunjhunu",
+  "name_hi": "पिलानी, झुंझुनूं",
+  "lat": 28.37,
+  "lon": 75.6
+ },
+ {
+  "id": "jalandhar",
+  "name_en": "Jalandhar",
+  "name_hi": "जालंधर",
+  "lat": 31.27,
+  "lon": 75.63
+ },
+ {
+  "id": "hisar",
+  "name_en": "Hisar",
+  "name_hi": "हिसार",
+  "lat": 29.15,
+  "lon": 75.72
+ },
+ {
+  "id": "narnaul",
+  "name_en": "Narnaul, Mahendragarh",
+  "name_hi": "नारनौल, महेंद्रगढ़",
+  "lat": 28.04,
+  "lon": 76.11
+ },
+ {
+  "id": "gurugram",
+  "name_en": "Gurugram",
+  "name_hi": "गुरुग्राम",
+  "lat": 28.46,
+  "lon": 77.03
+ }
+]

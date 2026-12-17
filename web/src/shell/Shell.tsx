@@ -20,6 +20,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <nav className="masthead__nav">
           <a href={href.night()}>{t('nav.nights')}</a>
           <a href={href.proof}>{t('nav.proof')}</a>
+          <a href={href.register()}>{t('nav.register')}</a>
         </nav>
         <LangToggle />
       </header>

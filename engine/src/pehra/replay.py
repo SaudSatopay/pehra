@@ -193,6 +193,13 @@ def build_index() -> list[dict]:
     return index
 
 
+def places_for_web() -> list[dict]:
+    """Every place Pehra knows, west to east: the villages a helper can pick at enrolment."""
+    return [{"id": pid, "name_en": place.name_en, "name_hi": place.name_hi,
+             "lat": place.lat, "lon": place.lon}
+            for pid, place in sorted(store.load_places().items(), key=lambda item: item[1].lon)]
+
+
 def write_replays() -> None:
     target = REPO / "web" / "src" / "data" / "replay"
     target.mkdir(parents=True, exist_ok=True)
@@ -202,6 +209,8 @@ def write_replays() -> None:
             encoding="utf-8", newline="\n")
     (target / "index.json").write_text(
         json.dumps(build_index(), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    (target.parent / "places.json").write_text(
+        json.dumps(places_for_web(), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

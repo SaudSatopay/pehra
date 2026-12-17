@@ -149,3 +149,14 @@ def test_a_clear_night_counts_the_places_own_clear_nights():
     line = _gap_line("fatehpur-2026-12-13")
     assert "9 clear, calm nights measured" in line["en"]
     assert "9 साफ़, शांत रातें नापी गईं" in line["hi"]
+
+
+def test_places_for_web_lists_every_place_with_its_coordinates():
+    from pehra.replay import places_for_web
+
+    places = places_for_web()
+    assert {p["id"] for p in places} == set(store.load_places())
+    assert [p["lon"] for p in places] == sorted(p["lon"] for p in places)
+    fatehpur = next(p for p in places if p["id"] == "fatehpur")
+    assert fatehpur == {"id": "fatehpur", "name_en": "Fatehpur, Sikar", "name_hi": "फतेहपुर, सीकर",
+                        "lat": 27.99, "lon": 74.96}

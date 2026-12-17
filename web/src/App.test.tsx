@@ -36,3 +36,13 @@ test('a new page starts at its top, not where the last one was left', () => {
   go('#/proof')
   expect(scrollTo).toHaveBeenCalledWith(0, 0)
 })
+
+test('a farmer’s page has no site menu, speaks Hindi first, and the register sits in the site', () => {
+  go('#/tonight/practice')
+  render(<App />)
+  expect(screen.queryByRole('navigation')).toBeNull()
+  expect(screen.getByRole('button', { name: 'कर दिया' })).toBeTruthy()
+  go('#/register')
+  expect(screen.getByRole('heading', { level: 1, name: 'रात का रजिस्टर' })).toBeTruthy()
+  expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0)
+})

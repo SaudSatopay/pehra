@@ -33,3 +33,4 @@ Thumbs.db
 
 # Lambda bundle, rebuilt on every synth
 infra/.build/
+!web/.env.fixtures

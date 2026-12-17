@@ -1,0 +1,499 @@
+/* The farmer's page: one phone screen, 360 x 740 and up, nothing below the fold.
+   Rows: who, the sky with the sky-verdict, listen and the things to do, the answer, the week. */
+
+.farmer {
+  --sky-min: 9.5rem;
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 34rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(var(--sky-min), 1fr) auto auto auto;
+  grid-template-areas: 'head' 'sky' 'tools' 'act' 'week';
+  gap: var(--gap-2);
+  padding: var(--gap-2) var(--gap-3) calc(var(--gap-2) + env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: var(--kajal);
+  color: var(--khadiya);
+  font-family: var(--font-hi);
+}
+
+.farmer--practice {
+  grid-template-rows: auto auto minmax(var(--sky-min), 1fr) auto auto auto;
+  grid-template-areas: 'head' 'note' 'sky' 'tools' 'act' 'week';
+}
+
+.farmer__head { grid-area: head; }
+.farmer__practice { grid-area: note; }
+.farmer__sky { grid-area: sky; }
+.farmer__tools { grid-area: tools; }
+.farmer__act { grid-area: act; }
+.farmer .week { grid-area: week; }
+
+.farmer__head {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  min-height: 3rem;
+}
+
+.farmer__head--plain {
+  justify-content: space-between;
+  color: var(--kesar);
+}
+
+.farmer__crop {
+  color: var(--sarson);
+}
+
+.farmer__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.farmer__name,
+.farmer__meta {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.farmer__name {
+  font-size: 1.1875rem;
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+
+.farmer__meta {
+  font-size: var(--step--1);
+  color: var(--chalk-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-1) var(--gap-2);
+  align-items: center;
+}
+
+.farmer__label {
+  padding: 0 0.4em;
+  border: 1.5px dashed var(--chalk-faint);
+  border-radius: 0.3em;
+}
+
+.farmer .lang-toggle {
+  flex: none;
+  align-self: flex-start;
+}
+
+.farmer .lang-toggle button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.55rem;
+}
+
+.farmer__practice {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.35;
+  color: var(--sarson);
+}
+
+/* ---------- the sky and the sky-verdict ---------- */
+
+.farmer__sky {
+  min-height: var(--sky-min);
+  border-radius: 0.6rem;
+}
+
+.sky-verdict {
+  position: absolute;
+  left: var(--gap-3);
+  right: var(--gap-3);
+  bottom: 19%;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap-2);
+  text-shadow: 0 2px 14px rgb(10 14 36 / 0.85), 0 0 3px rgb(10 14 36 / 0.9);
+}
+
+.sky-verdict__words p {
+  margin: 0;
+}
+
+.sky-verdict__when {
+  font-size: var(--step-1);
+  font-weight: 560;
+  color: var(--khadiya);
+}
+
+.sky-verdict__words {
+  min-width: 0;
+}
+
+.sky-verdict__top {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+}
+
+.sky-verdict__word {
+  white-space: nowrap;
+  font-size: clamp(3.4rem, 19vw, 5rem);
+  line-height: 0.95;
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+/* A longer word (सावधान, पता नहीं) is set smaller so it never runs off the screen. */
+.sky-verdict__word[data-long='true'] {
+  font-size: clamp(2.6rem, 14vw, 4.2rem);
+}
+
+.sky-verdict__low {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-1);
+  margin-top: var(--gap-1) !important;
+  font-size: var(--step-2);
+  font-weight: 640;
+}
+
+.sky-verdict__mark {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgb(10 14 36 / 0.9));
+}
+
+/* Each sky-verdict differs in word, in shape (the mark above) and in colour. */
+.sky-verdict[data-tone='frost'] { color: var(--kesar); }
+.sky-verdict[data-tone='care'] { color: var(--sarson); }
+.sky-verdict[data-tone='safe'] { color: #8fd9ad; } /* parrot green lifted to 10:1 on kajal */
+.sky-verdict[data-tone='unknown'] { color: var(--khadiya); }
+.sky-verdict[data-tone='frost'] .sky-verdict__word,
+.sky-verdict[data-tone='care'] .sky-verdict__word,
+.sky-verdict[data-tone='safe'] .sky-verdict__word { color: inherit; }
+.sky-verdict__low { color: var(--khadiya); }
+
+.sky-verdict--ask {
+  bottom: 18%;
+}
+
+.sky-verdict__question {
+  font-size: clamp(2rem, 10vw, 2.8rem);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--khadiya);
+}
+
+/* ---------- listen, and the things to do ---------- */
+
+.farmer__tools {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--gap-2);
+}
+
+.listen,
+.todo {
+  min-height: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: var(--gap-1);
+  border-radius: 0.6rem;
+  font: inherit;
+  font-size: var(--step-0);
+  font-weight: 620;
+  line-height: 1.1;
+  color: var(--khadiya);
+  background: rgb(246 241 228 / 0.06);
+  border: 2px solid var(--chalk-faint);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.listen {
+  border-color: var(--kesar);
+  background: rgb(242 162 12 / 0.12);
+}
+
+.listen__ring {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.listen[data-playing='true'] .listen__ring {
+  animation: listen-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes listen-pulse {
+  50% { transform: scale(1.12); }
+}
+
+.listen--small {
+  min-height: 3.5rem;
+  padding: var(--gap-1) var(--gap-3);
+  flex-direction: row;
+  gap: var(--gap-2);
+}
+
+.listen:active,
+.todo:active,
+.answer:active,
+.leaf:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ---------- the answer ---------- */
+
+.farmer__act {
+  display: grid;
+  gap: var(--gap-1);
+}
+
+.answers {
+  display: grid;
+  gap: var(--gap-2);
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-2);
+  border-radius: 0.7rem;
+  font: inherit;
+  font-weight: 720;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer--done {
+  min-height: 4.75rem;
+  font-size: var(--step-3);
+  color: var(--kajal);
+  background: var(--kesar);
+  border: 3px solid var(--kesar);
+  box-shadow: 0 0 0 3px var(--kajal), 0 0 0 5px rgb(242 162 12 / 0.45);
+}
+
+.answer--done .mandana {
+  color: var(--kajal);
+}
+
+.answer__tick {
+  fill: none;
+  stroke: var(--kajal);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.answer--cannot {
+  min-height: var(--tap);
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--khadiya);
+  background: transparent;
+  border: 2px solid var(--chalk-faint);
+}
+
+.answer:disabled,
+.leaf:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.farmer__say {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.35;
+  font-weight: 560;
+  text-wrap: balance;
+}
+
+.farmer__error {
+  margin: 0;
+  padding: var(--gap-1) var(--gap-2);
+  font-size: var(--step-0);
+  font-weight: 620;
+  color: var(--kajal);
+  background: var(--khadiya);
+  border-radius: 0.4rem;
+}
+
+/* A stamp in chalk: it takes the buttons' place and cannot be pressed. */
+.seal {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  min-height: 4.75rem;
+  padding: var(--gap-2) var(--gap-3);
+  border: 3px double var(--kesar);
+  border-radius: 0.7rem;
+  color: var(--kesar);
+  transform: rotate(-1.5deg);
+  animation: seal-down 260ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.seal p {
+  margin: 0;
+  font-size: var(--step-2);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--khadiya);
+}
+
+@keyframes seal-down {
+  from { transform: rotate(-1.5deg) scale(1.25); opacity: 0; }
+}
+
+/* ---------- the morning question ---------- */
+
+.leaves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-2);
+}
+
+.leaf {
+  min-height: 8.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-1);
+  border-radius: 0.7rem;
+  font: inherit;
+  font-size: var(--step-1);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.leaf--frost {
+  color: var(--kajal);
+  background: var(--khadiya);
+  border: 3px solid var(--khadiya);
+}
+
+.leaf--frost .mandana {
+  color: var(--neel);
+}
+
+.leaf--green {
+  color: var(--khadiya);
+  background: #1d5c3a;
+  border: 3px solid #8fd9ad;
+}
+
+.leaf--green .mandana {
+  color: #b9ecca;
+}
+
+/* ---------- the week ---------- */
+
+.week {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap-2);
+  min-height: 1.25rem;
+}
+
+.week__dot {
+  fill: none;
+  stroke: var(--khadiya);
+  stroke-width: 2;
+}
+
+.week__dot--call {
+  fill: var(--khadiya);
+}
+
+.week__core {
+  fill: var(--khadiya);
+}
+
+/* ---------- notices ---------- */
+
+.farmer--message {
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'head' 'notice';
+}
+
+.farmer__notice { grid-area: notice; }
+
+.farmer__notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-3);
+  text-align: center;
+  font-size: var(--step-2);
+  line-height: 1.3;
+  font-weight: 620;
+}
+
+.farmer__notice p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.farmer__do {
+  color: var(--kesar);
+}
+
+.farmer__retry,
+.farmer__link {
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--gap-4);
+  border-radius: 0.6rem;
+  font: inherit;
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: var(--kajal);
+  background: var(--kesar);
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.farmer button:focus-visible,
+.farmer a:focus-visible {
+  outline: 3px solid var(--khadiya);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal,
+  .listen[data-playing='true'] .listen__ring {
+    animation: none;
+  }
+}
+
+/* A short phone: the sky gives way first, then the gaps. */
+@media (max-height: 700px) {
+  .farmer {
+    --sky-min: 7.5rem;
+    gap: var(--gap-1);
+  }
+
+  .sky-verdict__word {
+    font-size: clamp(2.8rem, 16vw, 4rem);
+  }
+}
