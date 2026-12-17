@@ -206,3 +206,79 @@ def test_practice_never_writes_a_real_field(world):
     added = [i for i in after if i not in before]
     assert [i["pk"] for i in added] == ["PRACTICE#4242"]
     assert store.get_field(world, field["id"]) == {**field, **store.field_keys(field["id"])}
+
+
+def test_a_broken_forecast_spoils_only_its_own_field(world):
+    seed_memories(world)
+    good = add_field(world, place_id="churu", name="भंवरलाल")
+    bad = add_field(world)
+    broken_cell = f"latitude={bad['lat']:.2f}"
+    world.fetch = lambda url: (b'{"hourly": {"temperature_2m": [1.0]}}' if broken_cell in url
+                               else live_payload())
+    evening_watch(world)
+    assert night_of(world, bad)["state"] == "STALE"
+    assert night_of(world, good)["state"] != "STALE"
+
+
+def test_a_run_already_started_is_not_an_error(world):
+    seed_memories(world)
+    field = add_field(world)
+    evening_watch(world)
+    # As if the first decide had started the run but died before writing its name down, and
+    # the run (a heads-up, say) has since finished: AWS then refuses the same name again.
+    [listed] = world.sfn.list_executions(stateMachineArn=world.machine_arn)["executions"]
+    world.sfn.stop_execution(executionArn=listed["executionArn"])
+    world.table.update_item(Key={"pk": f"FIELD#{field['id']}", "sk": "NIGHT#2026-12-13"},
+                            UpdateExpression="REMOVE execution_arn")
+    evening_watch(world)
+    assert len(executions(world)) == 1
+    assert night_of(world, field)["execution_arn"]
+
+
+def test_a_slow_forecast_service_is_tried_again_then_given_up_in_time(world):
+    seed_memories(world)
+    fields = [add_field(world), add_field(world, place_id="churu", name="भंवरलाल")]
+    tries = []
+
+    def flaky(url):
+        tries.append(url)
+        if len(tries) == 1:
+            raise TimeoutError("the first try timed out")
+        return live_payload()
+
+    world.fetch = flaky
+    left = iter([100_000, 100_000, 10_000])  # time left before each try
+    result = harvest.run(world, {"now": FROST_NOW}, remaining_ms=lambda: next(left))
+    # The first cell is fetched on its second try; then too little time is left, so the
+    # second cell is given up and decided as STALE rather than the function timing out.
+    assert len(result["fetched"]) == 1 and len(result["failed"]) == 1
+    decide.run(world, result)
+    states = sorted(night_of(world, f)["state"] for f in fields)
+    assert "STALE" in states and states != ["STALE", "STALE"]
+
+
+def test_a_later_try_the_same_evening_replaces_a_stale_night(world):
+    seed_memories(world)
+    field = add_field(world)
+
+    def down(url):
+        raise OSError("down")
+
+    world.fetch = down
+    evening_watch(world)
+    assert night_of(world, field)["state"] == "STALE"
+    world.fetch = lambda url: live_payload()
+    evening_watch(world, now="2026-12-13T17:00:00+05:30")
+    record = night_of(world, field)
+    assert record["state"] == "CALL" and record["execution_arn"]
+    assert len(executions(world)) == 1
+
+
+def test_a_later_try_does_not_fetch_again_what_it_already_has(world):
+    seed_memories(world)
+    add_field(world)
+    asked = []
+    world.fetch = lambda url: asked.append(url) or live_payload()
+    evening_watch(world)
+    evening_watch(world, now="2026-12-13T17:00:00+05:30")
+    assert len(asked) == 1

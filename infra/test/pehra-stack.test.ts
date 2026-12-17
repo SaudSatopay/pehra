@@ -87,7 +87,10 @@ test('schedules use India time', () => {
   const schedules = Object.values(template.findResources('AWS::Scheduler::Schedule'))
     .map((s) => [s.Properties.ScheduleExpression, s.Properties.ScheduleExpressionTimezone])
     .sort()
-  expect(schedules).toEqual([['cron(30 16 * * ? *)', 'Asia/Kolkata'], ['cron(30 8 * * ? *)', 'Asia/Kolkata']])
+  // 4:30 the evening watch; 5:00 a second try for any field still without a forecast,
+  // before sunset; 8:30 the morning verdict.
+  expect(schedules).toEqual([['cron(0 17 * * ? *)', 'Asia/Kolkata'], ['cron(30 16 * * ? *)', 'Asia/Kolkata'],
+    ['cron(30 8 * * ? *)', 'Asia/Kolkata']])
 })
 
 test('table is on demand, with the listing index', () => {

@@ -9,6 +9,7 @@ takes that evening as its clock, and writes only under the visitor's own keys.
 from __future__ import annotations
 
 import json
+import logging
 from collections import Counter
 from dataclasses import asdict
 from datetime import date, datetime, time, timedelta
@@ -16,7 +17,7 @@ from datetime import date, datetime, time, timedelta
 from botocore.exceptions import ClientError
 from pehra import live
 from pehra.advice import advice_for_decision
-from pehra.decide import CALL, HEADS_UP, Decision, decide
+from pehra.decide import CALL, HEADS_UP, STALE, Decision, decide
 from pehra.gap import nearest_memory
 from pehra.models import IST, Field, NightForecast, Place
 from pehra.night import evening_for
@@ -27,12 +28,16 @@ from handlers import harvest, store
 from handlers.clock import clock, stamp
 from handlers.world import World, from_environment
 
+log = logging.getLogger(__name__)
+
 LIVE_WAIT = 3600  # an hour for a tap, then a reminder; an hour more, then the neighbour
 PRACTICE_WAIT = 60
 PRACTICE_NIGHT = "fatehpur-2026-12-13"
 
 
 def _forecast(world: World, cell_name: str, evening: date) -> NightForecast | None:
+    """Tonight's kept forecast for a cell, or None when there is none or it cannot be read:
+    either way the engine decides STALE and gives no advice."""
     try:
         found = world.s3.get_object(Bucket=world.bucket,
                                     Key=harvest.snapshot_key(evening.isoformat(), cell_name))
@@ -40,8 +45,12 @@ def _forecast(world: World, cell_name: str, evening: date) -> NightForecast | No
         if error.response["Error"]["Code"] in ("NoSuchKey", "404"):
             return None
         raise
-    fetched_at = datetime.fromisoformat(found["Metadata"]["fetched-at"])
-    return parse_forecast(json.loads(found["Body"].read()), cell_name, evening, fetched_at)
+    try:
+        fetched_at = datetime.fromisoformat(found["Metadata"]["fetched-at"])
+        return parse_forecast(json.loads(found["Body"].read()), cell_name, evening, fetched_at)
+    except (KeyError, TypeError, ValueError, IndexError):
+        log.warning("the kept forecast for %s on %s could not be read", cell_name, evening)
+        return None
 
 
 def _words(kind: str, field: Field, decision: Decision, advice: list[str],
@@ -81,10 +90,16 @@ def _written(decision: Decision, field: Field, evening: date, now: datetime, *,
 def _start(world: World, record: dict, name: str, wait_seconds: int, practice: bool) -> str:
     run_input = {"pk": record["pk"], "sk": record["sk"], "kind": record["message"]["kind"],
                  "wait_seconds": wait_seconds, "practice": practice}
-    started = world.sfn.start_execution(stateMachineArn=world.machine_arn, name=name,
-                                        input=json.dumps(run_input))
-    store.update_night(world, record["pk"], record["sk"], execution_arn=started["executionArn"])
-    return started["executionArn"]
+    try:
+        arn = world.sfn.start_execution(stateMachineArn=world.machine_arn, name=name,
+                                        input=json.dumps(run_input))["executionArn"]
+    except ClientError as error:
+        if error.response["Error"]["Code"] != "ExecutionAlreadyExists":
+            raise
+        # Started by an earlier try that died before writing the name down: it ran.
+        arn = world.machine_arn.replace(":stateMachine:", ":execution:") + ":" + name
+    store.update_night(world, record["pk"], record["sk"], execution_arn=arn)
+    return arn
 
 
 def watch(world: World, event: dict) -> dict:
@@ -94,35 +109,57 @@ def watch(world: World, event: dict) -> dict:
     wait_seconds = int(event.get("wait_seconds", LIVE_WAIT))
     memories, places = store.load_memories(world)
     states: Counter[str] = Counter()
-    already = 0
+    already, failed = 0, []
     for item in store.list_fields(world):
-        field = store.field_of(item)
-        pk, sk = f"FIELD#{field.id}", f"NIGHT#{evening.isoformat()}"
-        memory = memories.get(field.place_id or "") or nearest_memory(field.lat, field.lon,
-                                                                       memories)
-        last_night = store.get_night(world, pk, f"NIGHT#{evening - timedelta(days=1)}") or {}
-        decision = decide(_forecast(world, harvest.cell(item), evening), field, memory, now,
-                          place=places.get(memory.place_id))
-        record = {
-            "pk": pk, "sk": sk, "gsi1pk": sk, "gsi1sk": pk, "field_id": field.id,
-            "label": item.get("label", "LIVE"), "name_en": item.get("name_en", field.name),
-            "practice": False,
-            "place_id": memory.place_id if memory.n or memory.n_other else None,
-            **_written(decision, field, evening, now,
-                       neighbour=item.get("neighbour_name", ""),
-                       called_yesterday=last_night.get("state") == CALL,
-                       watered_yesterday=last_night.get("answer") == "done"),
-        }
-        if not store.put_night(world, record, once=True):
+        # One field's fault must not leave the fields after it without a decision.
+        try:
+            counted = _watch_one(world, item, evening, now, memories, places, wait_seconds)
+        except Exception:
+            log.exception("field %s could not be decided", item.get("id"))
+            failed.append(item.get("id"))
+            continue
+        if counted is None:
             already += 1
-            record = store.get_night(world, pk, sk)
-            if not record.get("message") or record.get("execution_arn"):
-                continue  # decided earlier this evening, and its run (if any) has started
         else:
-            states[decision.state] += 1
-        if record["message"]:
-            _start(world, record, f"{field.id}-{evening.isoformat()}", wait_seconds, False)
-    return {"evening": evening.isoformat(), "states": dict(states), "already": already}
+            states[counted] += 1
+    return {"evening": evening.isoformat(), "states": dict(states), "already": already,
+            "failed": failed}
+
+
+def _watch_one(world: World, item: dict, evening: date, now: datetime, memories, places,
+               wait_seconds: int) -> str | None:
+    """Decides one field. Returns the state written, or None when an earlier try this
+    evening already decided it."""
+    field = store.field_of(item)
+    pk, sk = f"FIELD#{field.id}", f"NIGHT#{evening.isoformat()}"
+    memory = memories.get(field.place_id or "") or nearest_memory(field.lat, field.lon,
+                                                                   memories)
+    last_night = store.get_night(world, pk, f"NIGHT#{evening - timedelta(days=1)}") or {}
+    decision = decide(_forecast(world, harvest.cell(item), evening), field, memory, now,
+                      place=places.get(memory.place_id))
+    record = {
+        "pk": pk, "sk": sk, "gsi1pk": sk, "gsi1sk": pk, "field_id": field.id,
+        "label": item.get("label", "LIVE"), "name_en": item.get("name_en", field.name),
+        "practice": False,
+        "place_id": memory.place_id if memory.n or memory.n_other else None,
+        **_written(decision, field, evening, now,
+                   neighbour=item.get("neighbour_name", ""),
+                   called_yesterday=last_night.get("state") == CALL,
+                   watered_yesterday=last_night.get("answer") == "done"),
+    }
+    counted: str | None = decision.state
+    if not store.put_night(world, record, once=True):
+        earlier = store.get_night(world, pk, sk)
+        if earlier.get("state") == STALE and decision.state != STALE:
+            # An earlier try had no forecast; this one has. Nothing was sent for STALE.
+            store.put_night(world, record, once=False)
+        else:
+            counted, record = None, earlier
+            if not record.get("message") or record.get("execution_arn"):
+                return None  # decided earlier this evening; its run (if any) started
+    if record["message"]:
+        _start(world, record, f"{field.id}-{evening.isoformat()}", wait_seconds, False)
+    return counted
 
 
 def practice(world: World, chat_id: int, night_id: str, started: datetime) -> dict:

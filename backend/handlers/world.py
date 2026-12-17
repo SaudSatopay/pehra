@@ -34,7 +34,7 @@ class World:
 
 def http_get(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=20) as response:  # noqa: S310
+    with urllib.request.urlopen(request, timeout=8) as response:  # noqa: S310
         return response.read()
 
 

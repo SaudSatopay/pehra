@@ -186,6 +186,11 @@ export class PehraStack extends Stack {
       schedule: ScheduleExpression.cron({ minute: '30', hour: '16', timeZone: TimeZone.ASIA_KOLKATA }),
       target: new ScheduledInvoke(harvest, { input: ScheduleTargetInput.fromObject({ source: 'evening-watch' }) }),
     })
+    new Schedule(this, 'EveningRetry', {
+      description: 'At 5:00 PM India time, before sunset: fetch what 4:30 could not, and decide those fields',
+      schedule: ScheduleExpression.cron({ minute: '0', hour: '17', timeZone: TimeZone.ASIA_KOLKATA }),
+      target: new ScheduledInvoke(harvest, { input: ScheduleTargetInput.fromObject({ source: 'evening-retry' }) }),
+    })
     new Schedule(this, 'MorningVerdict', {
       description: 'Every morning at 8:30 AM India time: grade last night and ask whether frost fell',
       schedule: ScheduleExpression.cron({ minute: '30', hour: '8', timeZone: TimeZone.ASIA_KOLKATA }),
