@@ -92,6 +92,8 @@ export function phoneWithCache() {
     open: async () => ({
       put: async (key: string, response: Response) => void store.set(key, response),
       match: async (key: string) => store.get(key)?.clone(),
+      delete: async (key: string) => store.delete(key),
+      keys: async () => [...store.keys()].map((url) => new Request(url)),
     }),
   })
   vi.stubGlobal('fetch', vi.fn(async () => new Response('ID3', { headers: { 'content-type': 'audio/mpeg' } })))

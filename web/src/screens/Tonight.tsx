@@ -2,7 +2,7 @@
    Voice first: every picture speaks when tapped, and every answer is confirmed aloud
    and by a stamp that takes the place of the buttons. See docs/design.md 5.3 and 5.8. */
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ApiError, useApi } from '../api'
 import type { Answer, Reason, TonightReply } from '../api'
@@ -27,6 +27,9 @@ type Loaded =
   | { key: string; reply: TonightReply; savedAt?: string }
   | { key: string; failed: Reason }
 
+/** A page left open this long is asked for again when the phone comes back to it. */
+const STALE_AFTER_MS = 5 * 60 * 1000
+
 export function Tonight({ token }: { token: string }) {
   const api = useApi()
   const [attempt, setAttempt] = useState(0)
@@ -34,6 +37,23 @@ export function Tonight({ token }: { token: string }) {
   const [practiceNight, setPracticeNight] = useState<TonightReply | null | 'failed'>(null)
   const practice = token === PRACTICE_TOKEN
   const key = `${token}#${attempt}`
+  const loadedAt = useRef(Date.now())
+  const again = () => setAttempt((n) => n + 1)
+
+  // A phone keeps a tab for days. Coming back to it, the page asks for tonight again rather
+  // than show yesterday's verdict as tonight's.
+  useEffect(() => {
+    if (practice) return
+    const back = () => {
+      if (document.visibilityState === 'visible' && Date.now() - loadedAt.current > STALE_AFTER_MS) again()
+    }
+    document.addEventListener('visibilitychange', back)
+    window.addEventListener('pageshow', back)
+    return () => {
+      document.removeEventListener('visibilitychange', back)
+      window.removeEventListener('pageshow', back)
+    }
+  }, [practice])
 
   // The practice night comes from the recorded nights, which only the practice page downloads.
   useEffect(() => {
@@ -53,8 +73,9 @@ export function Tonight({ token }: { token: string }) {
     let live = true
     api.tonight(token).then(
       (reply) => {
+        loadedAt.current = Date.now()
         keep(token, reply)
-        if (reply.night?.audio) void keepVoice(token, reply.night.audio)
+        if (reply.night?.audio) void keepVoice(token, reply.night.evening, reply.night.audio)
         if (live) setLoaded({ key, reply })
       },
       (error: unknown) => {
@@ -62,6 +83,7 @@ export function Tonight({ token }: { token: string }) {
         const reason = error instanceof ApiError ? error.reason : 'offline'
         // With no network, the last verdict this phone saw, dated, beats an empty screen.
         const last = reason === 'offline' ? kept(token) : null
+        loadedAt.current = Date.now()
         setLoaded(last ? { key, reply: last.reply, savedAt: last.saved } : { key, failed: reason })
       },
     )
@@ -73,13 +95,17 @@ export function Tonight({ token }: { token: string }) {
   useEffect(() => () => player.stop(), [])
 
   if (practice) {
-    if (practiceNight === 'failed') return <Failure reason="offline" retry={() => setAttempt((n) => n + 1)} />
+    if (practiceNight === 'failed') return <Failure reason="offline" retry={again} />
     if (!practiceNight) return <Message say="farmer.loading" picture="moon" />
-    return <FarmerPage key="practice" token={token} reply={practiceNight} practice />
+    return <FarmerPage key="practice" token={token} reply={practiceNight} practice reload={again} />
   }
-  if (!loaded || loaded.key !== key) return <Message say="farmer.loading" picture="moon" />
-  if ('failed' in loaded) return <Failure reason={loaded.failed} retry={() => setAttempt((n) => n + 1)} />
-  return <FarmerPage key={key} token={token} reply={loaded.reply} practice={false} savedAt={loaded.savedAt} />
+  // While the page is asked for again, the last answer stays on screen until the new one comes.
+  if (!loaded || ('failed' in loaded && loaded.key !== key)) return <Message say="farmer.loading" picture="moon" />
+  if ('failed' in loaded) return <Failure reason={loaded.failed} retry={again} />
+  return (
+    <FarmerPage key={loaded.key} token={token} reply={loaded.reply} practice={false} savedAt={loaded.savedAt}
+      reload={again} />
+  )
 }
 
 /* ---------- the page itself ---------- */
@@ -125,27 +151,54 @@ function dayInIndia(instant: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(instant))
 }
 
-function FarmerPage({ token, reply, practice, savedAt }: {
-  token: string; reply: TonightReply; practice: boolean; savedAt?: string
+/* The night runs 18:00 to 09:00, India time. */
+const NIGHT_ENDS = 9
+const WATCH_DONE = 17 // the 4:30 decision has had time to arrive
+
+/** The evening whose night it is now, in India: before 9 AM still last night's. */
+function eveningNow(): string {
+  const today = dayInIndia(new Date().toISOString())
+  if (hourInIndia() >= NIGHT_ENDS) return today
+  const day = new Date(`${today}T12:00:00Z`)
+  day.setUTCDate(day.getUTCDate() - 1)
+  return day.toISOString().slice(0, 10)
+}
+
+/** After the evening watch and before the night ends, a missing verdict is news in itself. */
+function watchShouldHaveSpoken(): boolean {
+  const hour = hourInIndia()
+  return hour >= WATCH_DONE || hour < NIGHT_ENDS
+}
+
+const isState = (value: string): value is State => value in LOOK
+
+function FarmerPage({ token, reply, practice, savedAt, reload }: {
+  token: string; reply: TonightReply; practice: boolean; savedAt?: string; reload: () => void
 }) {
   const api = useApi()
   const { lang, t } = useLang()
   const say = useSay()
-  const { night, morning, field } = reply
+  const { morning, field } = reply
+  const offline = savedAt !== undefined
+  // Online, a verdict is shown only for the night it is now: from 9 AM last night's is history
+  // (the strip of dots keeps it). Offline, the kept verdict is shown with its date instead.
+  const live = !practice && !offline
+  const night = live && reply.night && reply.night.evening !== eveningNow() ? null : reply.night
   const [answer, setAnswer] = useState<Answer | null>(night?.answer ?? null)
   const [frostSeen, setFrostSeen] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(false)
   const [tapFailed, setTapFailed] = useState(false)
   const [voice, setVoice] = useState<Voice | null>(null)
   const [keptSrc, setKeptSrc] = useState<string | null>(null)
-  const offline = savedAt !== undefined
+  const evening = night?.evening ?? null
 
   useEffect(() => player.subscribe(setVoice), [])
+  // The copy on the phone plays first: it needs no network, and its link never expires.
   useEffect(() => {
-    if (!offline) return
+    if (!evening || practice) return
     let live = true
     let made: string | null = null
-    void keptVoice(token).then((src) => {
+    void keptVoice(token, evening).then((src) => {
       made = src
       if (live) setKeptSrc(src)
     })
@@ -153,15 +206,24 @@ function FarmerPage({ token, reply, practice, savedAt }: {
       live = false
       if (made) URL.revokeObjectURL(made)
     }
-  }, [offline, token])
+  }, [evening, practice, token])
 
   const asking = Boolean(morning && !morning.answered && (!night || night.evening === morning.evening))
-  const state: State | null = night?.state ?? null
+  // A state this page does not know (a newer server) is shown as "not known", never as a blank.
+  const given = night?.state ?? (live && watchShouldHaveSpoken() ? 'STALE' : null)
+  const state: State | null = given === null ? null : isState(given) ? given : 'STALE'
   const callOpen = state === 'CALL' && !answer && !asking
   const sky = asking ? SKY.morning : state ? SKY[state] : SKY.waiting
   // A verdict is always shown on the night sky, whatever the hour, so its word stands out on
   // deep indigo. Only the morning question gets the dawn, and the wait for 4:30 the real hour.
   const hour = asking ? 7.5 : state ? 20.5 : hourInIndia()
+
+  /** A tap the server refuses means the page is out of date (the night has moved on). */
+  function failed(error: unknown) {
+    if (error instanceof ApiError && error.reason === 'refused') return reload()
+    setTapFailed(true)
+    say('farmer.tap_failed')
+  }
 
   async function confirm(given: Answer) {
     player.arm()
@@ -171,9 +233,8 @@ function FarmerPage({ token, reply, practice, savedAt }: {
       if (!practice) await api.confirm(token, given)
       setAnswer(given)
       say(given === 'done' ? 'farmer.stamp.done' : 'farmer.stamp.cannot')
-    } catch {
-      setTapFailed(true)
-      say('farmer.tap_failed')
+    } catch (error) {
+      failed(error)
     } finally {
       setBusy(false)
     }
@@ -187,9 +248,8 @@ function FarmerPage({ token, reply, practice, savedAt }: {
       if (!practice) await api.morning(token, frost)
       setFrostSeen(frost)
       say('farmer.morning.thanks')
-    } catch {
-      setTapFailed(true)
-      say('farmer.tap_failed')
+    } catch (error) {
+      failed(error)
     } finally {
       setBusy(false)
     }
@@ -200,7 +260,7 @@ function FarmerPage({ token, reply, practice, savedAt }: {
     if (asking) return say('farmer.morning.ask')
     if (night?.message) {
       void player.play({
-        src: (offline ? keptSrc : night.audio) ?? undefined,
+        src: keptSrc ?? (offline ? null : night.audio) ?? undefined,
         text: lang === 'hi' ? night.message.hi : night.message.en,
         lang,
       })
@@ -321,6 +381,11 @@ function FarmerPage({ token, reply, practice, savedAt }: {
           <Stamp>{t(answer === 'done' ? 'farmer.stamp.done' : 'farmer.stamp.cannot')}</Stamp>
         ) : (
           <p className="farmer__say">{t(state ? (`farmer.say.${state}` as Key) : 'farmer.say.waiting')}</p>
+        )}
+        {busy && (
+          <p className="farmer__sending" role="status">
+            {t('farmer.sending')}
+          </p>
         )}
         {tapFailed && (
           <p className="farmer__error" role="alert">

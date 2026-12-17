@@ -120,7 +120,12 @@ export type Api = {
 
 const FAILURES: Record<number, Reason> = { 401: 'no_key', 404: 'not_found', 400: 'refused', 409: 'refused' }
 
-export function httpApi(base: string, fetcher: typeof fetch = (...args) => fetch(...args)): Api {
+/** How long a request may take before the page treats the phone as offline and shows what it
+    kept. A 2G link that stalls would otherwise leave the farmer looking at "opening…". */
+const PATIENCE_MS = 12_000
+
+export function httpApi(base: string, fetcher: typeof fetch = (...args) => fetch(...args),
+  patienceMs = PATIENCE_MS): Api {
   const root = base.replace(/\/+$/, '')
 
   async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown, key?: string): Promise<T> {
@@ -132,12 +137,13 @@ export function httpApi(base: string, fetcher: typeof fetch = (...args) => fetch
     try {
       response = await fetcher(`${root}${path}`, {
         method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+        signal: AbortSignal.timeout(patienceMs),
       })
-    } catch {
-      throw new ApiError('offline')
+      if (!response.ok) throw new ApiError(FAILURES[response.status] ?? 'offline')
+      return (await response.json()) as T
+    } catch (error) {
+      throw error instanceof ApiError ? error : new ApiError('offline')
     }
-    if (!response.ok) throw new ApiError(FAILURES[response.status] ?? 'offline')
-    return (await response.json()) as T
   }
 
   const page = (token: string) => `/tonight/${encodeURIComponent(token)}`

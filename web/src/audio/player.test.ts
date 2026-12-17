@@ -56,3 +56,24 @@ test('the earcon is two stick taps and then a whistle, and is short', () => {
   const end = Math.max(...plan.map((note) => note.at + note.length))
   expect(end).toBeLessThan(1.2)
 })
+
+test('a second tap while the first clip is still loading leaves one voice playing', async () => {
+  // On a slow link a clip takes seconds to start, and a farmer taps again.
+  const sounding = new Set<string>()
+  const loads: (() => void)[] = []
+  const player = createPlayer({
+    makeAudio: (src) => ({
+      play: () => new Promise<void>((done) => loads.push(() => { sounding.add(src); done() })),
+      pause: () => void sounding.delete(src),
+      onended: null,
+    }),
+    speak: () => {},
+    hush: () => {},
+  })
+  player.arm()
+  const first = player.play({ src: 'first.mp3', text: 'एक', lang: 'hi' })
+  const second = player.play({ src: 'second.mp3', text: 'दो', lang: 'hi' })
+  loads.forEach((load) => load())
+  await Promise.all([first, second])
+  expect([...sounding]).toEqual(['second.mp3'])
+})

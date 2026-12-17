@@ -15,6 +15,7 @@ export type Voice = 'recorded' | 'device'
 export function createPlayer(deps: PlayerDeps) {
   let armed = false
   let current: AudioLike | null = null
+  let turn = 0 // each play takes a turn; a clip that loads after a newer tap stays silent
   const listeners = new Set<(playing: Voice | null) => void>()
   const tell = (playing: Voice | null) => listeners.forEach((listener) => listener(playing))
 
@@ -37,19 +38,26 @@ export function createPlayer(deps: PlayerDeps) {
     async play(clip: Clip): Promise<boolean> {
       if (!armed) return false
       stop()
+      const mine = ++turn
       if (clip.src) {
         const audio = deps.makeAudio(clip.src)
+        current = audio // so that a tap during the load can stop it
         try {
           await audio.play()
-          current = audio
+          if (mine !== turn) {
+            audio.pause() // a newer tap came while this one loaded
+            return true
+          }
           audio.onended = () => {
-            current = null
+            if (current === audio) current = null
             tell(null)
           }
           tell('recorded')
           return true
         } catch {
           /* no recording at that address: fall through to the device voice */
+          if (current === audio) current = null
+          if (mine !== turn) return true
         }
       }
       deps.speak(clip.text, clip.lang, () => tell(null))

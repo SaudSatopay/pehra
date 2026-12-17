@@ -54,3 +54,12 @@ test('a site with no API address says so instead of calling anywhere', async () 
   await expect(api.tonight('t')).rejects.toMatchObject({ reason: 'not_connected' })
   expect(fetcher).not.toHaveBeenCalled()
 })
+
+test('a request that hangs gives up as if there were no network', async () => {
+  // On a stalled 2G link the page must fall back to the kept verdict, not wait for ever.
+  const fetcher = vi.fn((_url: string, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+    init?.signal?.addEventListener('abort', () => reject(new DOMException('gave up', 'AbortError')))
+  }))
+  const api = httpApi('https://api.example', fetcher as unknown as typeof fetch, 20)
+  await expect(api.tonight('tok')).rejects.toEqual(new ApiError('offline'))
+})

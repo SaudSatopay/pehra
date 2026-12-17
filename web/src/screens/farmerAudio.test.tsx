@@ -21,12 +21,15 @@ let play: MockInstance<typeof player.play>
 
 beforeEach(() => {
   play = vi.spyOn(player, 'play').mockResolvedValue(true)
+  // The fixture's night is 13 December: the pages are opened that evening.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-13T20:30:00+05:30') })
   vi.stubGlobal('navigator', {
     ...navigator,
     geolocation: { getCurrentPosition: (ok: (p: unknown) => void) => ok({ coords: { latitude: 28, longitude: 75 } }) },
   })
 })
 afterEach(() => {
+  vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
@@ -70,7 +73,7 @@ function tonightWith(reply: TonightReply | ApiError, token = 'tok', last?: Tonig
     if (last) {
       keep(token, last)
       phoneWithCache()
-      await keepVoice(token, last.night!.audio!)
+      await keepVoice(token, last.night!.evening, last.night!.audio!)
     }
     const tonight = vi.fn(async () => {
       if (reply instanceof ApiError) throw reply

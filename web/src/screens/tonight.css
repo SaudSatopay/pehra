@@ -367,6 +367,12 @@
   text-wrap: balance;
 }
 
+.farmer__sending {
+  margin: 0;
+  font-size: var(--step-0);
+  font-weight: 620;
+}
+
 .farmer__error {
   margin: 0;
   padding: var(--gap-1) var(--gap-2);
