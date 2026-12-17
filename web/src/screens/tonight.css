@@ -3,6 +3,9 @@
 
 .farmer {
   --sky-min: 9.5rem;
+  /* How deep the pool of dye behind the words on the cloth is: enough for 7:1 in sunlight at
+     any hour, under the lantern's glow too (src/styles/contrast.test.ts). */
+  --scrim: 0.82;
   box-sizing: border-box;
   height: 100dvh;
   min-height: 34rem;
@@ -19,13 +22,14 @@
   font-family: var(--font-hi);
 }
 
-.farmer--practice {
+.farmer--noted {
   grid-template-rows: auto auto minmax(var(--sky-min), 1fr) auto auto auto;
   grid-template-areas: 'head' 'note' 'sky' 'tools' 'act' 'week';
 }
 
 .farmer__head { grid-area: head; }
-.farmer__practice { grid-area: note; }
+.farmer__practice,
+.farmer__offline { grid-area: note; }
 .farmer__sky { grid-area: sky; }
 .farmer__tools { grid-area: tools; }
 .farmer__act { grid-area: act; }
@@ -97,6 +101,29 @@
   color: var(--sarson);
 }
 
+/* With no network: the last verdict, and how old it is. It says itself when tapped. */
+.farmer__offline {
+  min-height: var(--tap);
+  padding: 0.35rem var(--gap-2);
+  border: 2px dashed var(--sarson);
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--sarson);
+  font: inherit;
+  font-size: var(--step-0);
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.farmer__offline strong {
+  color: var(--khadiya);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 /* ---------- the sky and the sky-verdict ---------- */
 
 .farmer__sky {
@@ -117,6 +144,22 @@
 
 .sky-verdict__words p {
   margin: 0;
+}
+
+/* The words sit on a pool where the cloth was dipped twice: deeper dye, soft at the edges,
+   with the sky still showing round it. */
+.sky-verdict__words,
+.sky-verdict__pool {
+  border-radius: 1.75rem;
+  background: rgb(10 14 36 / var(--scrim));
+  box-shadow: 0 0 1.4rem 1rem rgb(10 14 36 / var(--scrim));
+}
+
+/* A question that wraps gets a pool under each line, following the words. */
+.sky-verdict__pool {
+  padding: 0 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .sky-verdict__when {
@@ -184,6 +227,7 @@
 }
 
 .sky-verdict__question {
+  text-wrap: balance;
   font-size: clamp(2rem, 10vw, 2.8rem);
   line-height: 1.15;
   font-weight: 700;
@@ -395,7 +439,7 @@
 
 .leaf--green {
   color: var(--khadiya);
-  background: #1d5c3a;
+  background: #164c2e; /* deep enough for the pale leaf at 7:1 */
   border: 3px solid #8fd9ad;
 }
 

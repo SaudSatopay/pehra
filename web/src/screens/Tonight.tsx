@@ -11,9 +11,10 @@ import type { Voice } from '../audio/player'
 import { useSay } from '../audio/say'
 import { Cloth } from '../cloth/Cloth'
 import { Lantern } from '../cloth/Lantern'
-import { PRACTICE_TOKEN, practiceReply } from '../data/practice'
+import { PRACTICE_TOKEN } from '../data/practiceToken'
 import type { Advice, State } from '../data/types'
 import { longDate, shortDate } from '../i18n/format'
+import { keep, keepVoice, kept, keptVoice } from '../offline'
 import { useLang } from '../i18n/lang'
 import type { Key } from '../i18n/strings'
 import { Picture } from '../pictures/Mandana'
@@ -23,22 +24,46 @@ import { LangToggle } from '../shell/LangToggle'
 import './tonight.css'
 
 type Loaded =
-  | { key: string; reply: TonightReply }
+  | { key: string; reply: TonightReply; savedAt?: string }
   | { key: string; failed: Reason }
 
 export function Tonight({ token }: { token: string }) {
   const api = useApi()
   const [attempt, setAttempt] = useState(0)
   const [loaded, setLoaded] = useState<Loaded | null>(null)
+  const [practiceNight, setPracticeNight] = useState<TonightReply | null | 'failed'>(null)
   const practice = token === PRACTICE_TOKEN
   const key = `${token}#${attempt}`
+
+  // The practice night comes from the recorded nights, which only the practice page downloads.
+  useEffect(() => {
+    if (!practice) return
+    let live = true
+    import('../data/practice').then(
+      ({ practiceReply }) => live && setPracticeNight(practiceReply()),
+      () => live && setPracticeNight('failed'), // offline, and never opened online before
+    )
+    return () => {
+      live = false
+    }
+  }, [practice, attempt])
 
   useEffect(() => {
     if (practice) return
     let live = true
     api.tonight(token).then(
-      (reply) => live && setLoaded({ key, reply }),
-      (error: unknown) => live && setLoaded({ key, failed: error instanceof ApiError ? error.reason : 'offline' }),
+      (reply) => {
+        keep(token, reply)
+        if (reply.night?.audio) void keepVoice(token, reply.night.audio)
+        if (live) setLoaded({ key, reply })
+      },
+      (error: unknown) => {
+        if (!live) return
+        const reason = error instanceof ApiError ? error.reason : 'offline'
+        // With no network, the last verdict this phone saw, dated, beats an empty screen.
+        const last = reason === 'offline' ? kept(token) : null
+        setLoaded(last ? { key, reply: last.reply, savedAt: last.saved } : { key, failed: reason })
+      },
     )
     return () => {
       live = false
@@ -47,10 +72,14 @@ export function Tonight({ token }: { token: string }) {
 
   useEffect(() => () => player.stop(), [])
 
-  if (practice) return <FarmerPage key="practice" token={token} reply={practiceReply()} practice />
+  if (practice) {
+    if (practiceNight === 'failed') return <Failure reason="offline" retry={() => setAttempt((n) => n + 1)} />
+    if (!practiceNight) return <Message say="farmer.loading" picture="moon" />
+    return <FarmerPage key="practice" token={token} reply={practiceNight} practice />
+  }
   if (!loaded || loaded.key !== key) return <Message say="farmer.loading" picture="moon" />
   if ('failed' in loaded) return <Failure reason={loaded.failed} retry={() => setAttempt((n) => n + 1)} />
-  return <FarmerPage key={key} token={token} reply={loaded.reply} practice={false} />
+  return <FarmerPage key={key} token={token} reply={loaded.reply} practice={false} savedAt={loaded.savedAt} />
 }
 
 /* ---------- the page itself ---------- */
@@ -91,7 +120,14 @@ function hourInIndia(): number {
   return part('hour') + part('minute') / 60
 }
 
-function FarmerPage({ token, reply, practice }: { token: string; reply: TonightReply; practice: boolean }) {
+/** The date in India of an instant, as 2026-12-13. */
+function dayInIndia(instant: string): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(instant))
+}
+
+function FarmerPage({ token, reply, practice, savedAt }: {
+  token: string; reply: TonightReply; practice: boolean; savedAt?: string
+}) {
   const api = useApi()
   const { lang, t } = useLang()
   const say = useSay()
@@ -101,8 +137,23 @@ function FarmerPage({ token, reply, practice }: { token: string; reply: TonightR
   const [busy, setBusy] = useState(false)
   const [tapFailed, setTapFailed] = useState(false)
   const [voice, setVoice] = useState<Voice | null>(null)
+  const [keptSrc, setKeptSrc] = useState<string | null>(null)
+  const offline = savedAt !== undefined
 
   useEffect(() => player.subscribe(setVoice), [])
+  useEffect(() => {
+    if (!offline) return
+    let live = true
+    let made: string | null = null
+    void keptVoice(token).then((src) => {
+      made = src
+      if (live) setKeptSrc(src)
+    })
+    return () => {
+      live = false
+      if (made) URL.revokeObjectURL(made)
+    }
+  }, [offline, token])
 
   const asking = Boolean(morning && !morning.answered && (!night || night.evening === morning.evening))
   const state: State | null = night?.state ?? null
@@ -149,7 +200,7 @@ function FarmerPage({ token, reply, practice }: { token: string; reply: TonightR
     if (asking) return say('farmer.morning.ask')
     if (night?.message) {
       void player.play({
-        src: night.audio ?? undefined,
+        src: (offline ? keptSrc : night.audio) ?? undefined,
         text: lang === 'hi' ? night.message.hi : night.message.en,
         lang,
       })
@@ -162,7 +213,9 @@ function FarmerPage({ token, reply, practice }: { token: string; reply: TonightR
   const label = practice ? t('farmer.practice') : field.label === 'SIMULATED' ? t('label.SIMULATED') : null
 
   return (
-    <div className={`farmer farmer--${asking ? 'morning' : LOOK[state ?? 'STALE'].tone}${practice ? ' farmer--practice' : ''}`}>
+    <div
+      className={`farmer farmer--${asking ? 'morning' : LOOK[state ?? 'STALE'].tone}${practice || offline ? ' farmer--noted' : ''}`}
+    >
       <header className="farmer__head">
         <Picture name={field.crop} size={40} className="farmer__crop" />
         <div className="farmer__who">
@@ -174,11 +227,17 @@ function FarmerPage({ token, reply, practice }: { token: string; reply: TonightR
             {label && <span className="farmer__label">{label}</span>}
           </p>
         </div>
-        <LangToggle />
+        <LangToggle speak />
       </header>
 
       {practice && night && (
         <p className="farmer__practice">{t('farmer.practice.note', { date: longDate(night.evening, lang) })}</p>
+      )}
+      {offline && (
+        <button type="button" className="farmer__offline" onClick={() => say('farmer.offline.old')}>
+          <span>{t('farmer.offline.old')}</span>{' '}
+          <strong>{shortDate(night?.evening ?? dayInIndia(savedAt), lang)}</strong>
+        </button>
       )}
 
       <Cloth
@@ -196,7 +255,9 @@ function FarmerPage({ token, reply, practice }: { token: string; reply: TonightR
         {() =>
           asking ? (
             <div className="sky-verdict sky-verdict--ask" data-testid="verdict" data-tone="ask" data-shape="leaf">
-              <p className="sky-verdict__question">{t('farmer.morning.ask')}</p>
+              <p className="sky-verdict__question">
+                <span className="sky-verdict__pool">{t('farmer.morning.ask')}</span>
+              </p>
             </div>
           ) : (
             <Verdict state={state} low={night?.low ?? null} />
@@ -355,7 +416,7 @@ function Message({ say: line, picture, children }: { say: Key; picture: PictureN
     <div className="farmer farmer--message">
       <header className="farmer__head farmer__head--plain">
         <Lantern size={36} />
-        <LangToggle />
+        <LangToggle speak />
       </header>
       <div className="farmer__notice">
         <Picture name={picture} size={96} framed />
@@ -374,6 +435,7 @@ function Message({ say: line, picture, children }: { say: Key; picture: PictureN
 
 function Failure({ reason, retry }: { reason: Reason; retry: () => void }) {
   const { t } = useLang()
+  const say = useSay()
   if (reason === 'not_found') {
     return (
       <Message say="farmer.missing" picture="neighbour">
@@ -384,7 +446,7 @@ function Failure({ reason, retry }: { reason: Reason; retry: () => void }) {
   if (reason === 'not_connected') {
     return (
       <Message say="farmer.not_connected" picture="sky">
-        <a className="farmer__link" href={href.tonight(PRACTICE_TOKEN)}>
+        <a className="farmer__link" href={href.tonight(PRACTICE_TOKEN)} onClick={() => say('farmer.open_practice')}>
           {t('farmer.open_practice')}
         </a>
       </Message>
@@ -392,7 +454,14 @@ function Failure({ reason, retry }: { reason: Reason; retry: () => void }) {
   }
   return (
     <Message say="farmer.offline" picture="moon">
-      <button type="button" className="farmer__retry" onClick={retry}>
+      <button
+        type="button"
+        className="farmer__retry"
+        onClick={() => {
+          say('farmer.loading')
+          retry()
+        }}
+      >
         {t('farmer.retry')}
       </button>
     </Message>

@@ -66,6 +66,8 @@ createServer((req, res) => {
   const [, page, token, action] = url.pathname.split('/')
   if (req.method === 'OPTIONS') return send(res, 204, {})
   if (page === 'tonight') {
+    // #/tonight/unreachable acts as a phone with no network: open #/tonight/call first to keep a verdict.
+    if (token === 'unreachable') return send(res, 503, { error: 'unreachable' })
     const found = PAGES[token]
     if (!found) return send(res, 404, { error: 'not found' })
     if (action === 'confirm') return send(res, 200, { answer: 'done', already: false })

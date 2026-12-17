@@ -4,7 +4,7 @@
 import type { TonightReply } from '../api'
 import { NIGHTS, loadReplay } from './replays'
 
-export const PRACTICE_TOKEN = 'practice'
+export { PRACTICE_TOKEN } from './practiceToken'
 export const PRACTICE_NIGHT = 'fatehpur-2026-12-13'
 
 export function practiceReply(): TonightReply {

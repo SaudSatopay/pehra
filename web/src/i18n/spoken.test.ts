@@ -1,12 +1,16 @@
 import { expect, test } from 'vitest'
+import { PLACES } from '../data/places'
 import { SPOKEN } from './spoken'
 import spokenJson from './spoken.hi.json'
 import { STRINGS } from './strings'
 
 const screens = import.meta.glob('../screens/*.tsx', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
-test('the clip list is the Hindi words of every spoken label, up to date', () => {
-  expect(spokenJson).toEqual(Object.fromEntries(SPOKEN.map((key) => [key, STRINGS.hi[key]])))
+test('the clip list is the Hindi words of every spoken label and place, up to date', () => {
+  expect(spokenJson).toEqual({
+    ...Object.fromEntries(SPOKEN.map((key) => [key, STRINGS.hi[key]])),
+    ...Object.fromEntries(PLACES.map((place) => [`place.${place.id}`, place.name_hi])),
+  })
 })
 
 test('every label a screen says aloud by name has a clip', () => {

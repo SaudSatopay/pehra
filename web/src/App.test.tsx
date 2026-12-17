@@ -19,15 +19,15 @@ function go(hash: string) {
   })
 }
 
-test('each address shows its own page', () => {
+test('each address shows its own page', async () => {
   render(<App />)
-  expect(screen.getByRole('link', { name: 'Watch a real night' })).toBeTruthy()
+  expect(await screen.findByRole('link', { name: 'Watch a real night' })).toBeTruthy()
   go('#/proof')
-  expect(screen.getByRole('heading', { level: 1, name: 'The proof' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { level: 1, name: 'The proof' })).toBeTruthy()
   go('#/night/fatehpur-2026-12-13')
-  expect(screen.getByRole('slider', { name: 'Time of night' })).toBeTruthy()
+  expect(await screen.findByRole('slider', { name: 'Time of night' })).toBeTruthy()
   go('#/nowhere')
-  expect(screen.getByText('This page is not part of the watch')).toBeTruthy()
+  expect(await screen.findByText('This page is not part of the watch')).toBeTruthy()
 })
 
 test('a new page starts at its top, not where the last one was left', () => {
@@ -37,12 +37,12 @@ test('a new page starts at its top, not where the last one was left', () => {
   expect(scrollTo).toHaveBeenCalledWith(0, 0)
 })
 
-test('a farmer’s page has no site menu, speaks Hindi first, and the register sits in the site', () => {
+test('a farmer’s page has no site menu, speaks Hindi first, and the register sits in the site', async () => {
   go('#/tonight/practice')
   render(<App />)
+  expect(await screen.findByRole('button', { name: 'कर दिया' })).toBeTruthy()
   expect(screen.queryByRole('navigation')).toBeNull()
-  expect(screen.getByRole('button', { name: 'कर दिया' })).toBeTruthy()
   go('#/register')
-  expect(screen.getByRole('heading', { level: 1, name: 'रात का रजिस्टर' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { level: 1, name: 'रात का रजिस्टर' })).toBeTruthy()
   expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0)
 })

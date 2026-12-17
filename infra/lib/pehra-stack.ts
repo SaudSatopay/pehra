@@ -76,6 +76,10 @@ export class PehraStack extends Stack {
     const site = new amplify.CfnApp(this, 'Site', { name: 'pehra', platform: 'WEB' })
     new amplify.CfnBranch(this, 'SiteBranch', { appId: site.attrAppId, branchName: 'main', stage: 'PRODUCTION' })
     const siteUrl = `https://main.${site.attrDefaultDomain}`
+    const devOrigin = props.devOrigin ?? 'http://localhost:5173'
+    // The farmer's page downloads tonight's voice note (by its signed link) to keep it on the
+    // phone for when there is no network.
+    bucket.addCorsRule({ allowedMethods: [s3.HttpMethods.GET], allowedOrigins: [siteUrl, devOrigin], maxAge: 3600 })
 
     const machineName = `${this.stackName}-NightWatch`
     const machineArn = this.formatArn({
@@ -159,7 +163,7 @@ export class PehraStack extends Stack {
 
     const http = new apigw.HttpApi(this, 'Http', {
       corsPreflight: {
-        allowOrigins: [siteUrl, props.devOrigin ?? 'http://localhost:5173'],
+        allowOrigins: [siteUrl, devOrigin],
         allowMethods: [apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST],
         allowHeaders: ['content-type', 'x-pehra-helper'],
         maxAge: Duration.hours(1),

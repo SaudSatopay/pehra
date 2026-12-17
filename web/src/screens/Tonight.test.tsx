@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { ApiError } from '../api'
 import type { Api } from '../api'
 import { player } from '../audio/player'
-import { FROST_REPLY, fakeApi, renderWith, withNight } from '../test/fakeApi'
+import { FROST_REPLY, fakeApi, phoneWithCache, renderWith, withNight } from '../test/fakeApi'
 import { Tonight } from './Tonight'
 
 let play: ReturnType<typeof vi.spyOn>
@@ -189,4 +189,50 @@ test('the practice page plays the recorded Fatehpur night and sends nothing', as
   expect(screen.getByRole('status').textContent).toContain('पहरा जारी है')
   expect(api.tonight).not.toHaveBeenCalled()
   expect(api.confirm).not.toHaveBeenCalled()
+})
+
+test('test_offline_tonight_shows_last_verdict_with_its_date', async () => {
+  localStorage.clear()
+  const cache = phoneWithCache()
+  const first = renderWith(<Tonight token="tok" />, { api: fakeApi({ tonight: vi.fn(async () => FROST_REPLY) }) })
+  await screen.findByTestId('verdict')
+  await waitFor(() => expect(cache.size).toBe(1)) // the voice note, downloaded while online
+  first.unmount()
+
+  // The next evening the phone has no network: the page shows the last verdict it had, dated.
+  const offline = fakeApi({ tonight: vi.fn(async () => { throw new ApiError('offline') }) })
+  renderWith(<Tonight token="tok" />, { api: offline })
+  const verdict = await screen.findByTestId('verdict')
+  expect(within(verdict).getByText('पाला')).toBeTruthy()
+  const note = screen.getByRole('button', { name: /पिछली ख़बर/ })
+  expect(note.textContent).toContain('13 दिस॰')
+  fireEvent.click(note)
+  expect(play.mock.calls.at(-1)![0]).toMatchObject({ src: 'audio/labels/farmer.offline.old.mp3', lang: 'hi' })
+
+  // Its voice note still plays, from the copy the phone kept.
+  await act(async () => {}) // the kept copy is looked up
+  fireEvent.click(screen.getByRole('button', { name: 'सुनिए' }))
+  expect(play.mock.calls.at(-1)![0]).toEqual({ src: 'blob:kept-voice', text: FROST_REPLY.night!.message!.hi, lang: 'hi' })
+  vi.unstubAllGlobals()
+})
+
+test('offline with no kept voice note, the phone reads the message aloud', async () => {
+  localStorage.clear()
+  const first = renderWith(<Tonight token="tok" />, { api: fakeApi({ tonight: vi.fn(async () => FROST_REPLY) }) })
+  await screen.findByTestId('verdict')
+  first.unmount()
+  renderWith(<Tonight token="tok" />, { api: fakeApi({ tonight: vi.fn(async () => { throw new ApiError('offline') }) }) })
+  await screen.findByTestId('verdict')
+  fireEvent.click(screen.getByRole('button', { name: 'सुनिए' }))
+  expect(play.mock.calls.at(-1)![0]).toEqual({ src: undefined, text: FROST_REPLY.night!.message!.hi, lang: 'hi' })
+})
+
+test('another field’s saved verdict is never shown offline', async () => {
+  localStorage.clear()
+  const first = renderWith(<Tonight token="tok" />, { api: fakeApi({ tonight: vi.fn(async () => FROST_REPLY) }) })
+  await screen.findByTestId('verdict')
+  first.unmount()
+  renderWith(<Tonight token="other" />, { api: fakeApi({ tonight: vi.fn(async () => { throw new ApiError('offline') }) }) })
+  expect(await screen.findByText('नेटवर्क नहीं मिला। थोड़ी देर बाद यह पन्ना फिर खोलिए।')).toBeTruthy()
+  expect(screen.queryByTestId('verdict')).toBeNull()
 })

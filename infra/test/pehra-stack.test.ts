@@ -154,6 +154,15 @@ test('the bucket is private and the secret makes its own helper key', () => {
   })
 })
 
+test('the site may download a voice note to keep it for when there is no network', () => {
+  const [bucket] = Object.values(template.findResources('AWS::S3::Bucket'))
+  const rules = bucket.Properties.CorsConfiguration.CorsRules as { AllowedMethods: string[]; AllowedOrigins: unknown[] }[]
+  expect(rules).toHaveLength(1)
+  expect(rules[0].AllowedMethods).toEqual(['GET'])
+  expect(JSON.stringify(rules[0].AllowedOrigins)).toContain('http://localhost:5173')
+  expect(JSON.stringify(rules[0].AllowedOrigins)).toContain('https://main.')
+})
+
 test('the outputs a deploy script needs', () => {
   expect(Object.keys(template.toJSON().Outputs).sort()).toEqual(
     ['ApiUrl', 'BucketName', 'SecretArn', 'SiteAppId', 'SiteUrl', 'StateMachineArn', 'TableName'])

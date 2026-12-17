@@ -7,9 +7,9 @@ import { useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { ApiError, useApi } from '../api'
 import type { EnrolReply, Reason, Sown } from '../api'
-import { useSay } from '../audio/say'
+import { useSay, useSayPlace } from '../audio/say'
 import { Lantern } from '../cloth/Lantern'
-import { PLACES } from '../data/replays'
+import { PLACES } from '../data/places'
 import type { Crop } from '../data/types'
 import { useLang } from '../i18n/lang'
 import type { Key } from '../i18n/strings'
@@ -57,7 +57,7 @@ function Frame({ children }: { children: ReactNode }) {
       <header className="enrol__head">
         <Lantern size={36} lit />
         <h1>{t('enrol.title')}</h1>
-        <LangToggle />
+        <LangToggle speak />
       </header>
       {children}
     </div>
@@ -68,6 +68,7 @@ function Steps({ helperKey }: { helperKey: string }) {
   const api = useApi()
   const { lang, t } = useLang()
   const say = useSay()
+  const sayPlace = useSayPlace()
   const [step, setStep] = useState<Step>('where')
   const [spot, setSpot] = useState<Spot | null>(null)
   const [locating, setLocating] = useState(false)
@@ -151,7 +152,14 @@ function Steps({ helperKey }: { helperKey: string }) {
           ))}
         </ol>
         {index > 0 && (
-          <button type="button" className="enrol__back" onClick={() => setStep(STEPS[index - 1])}>
+          <button
+            type="button"
+            className="enrol__back"
+            onClick={() => {
+              say('enrol.back')
+              setStep(STEPS[index - 1])
+            }}
+          >
             {t('enrol.back')}
           </button>
         )}
@@ -175,7 +183,11 @@ function Steps({ helperKey }: { helperKey: string }) {
               {t('enrol.village')}
             </p>
             {PLACES.map((place) => (
-              <button key={place.id} type="button" className="village" onClick={() => placed(place)}>
+              <button key={place.id} type="button" className="village" onClick={() => {
+                  sayPlace(place)
+                  placed(place)
+                }}
+              >
                 {lang === 'hi' ? place.name_hi : place.name_en}
               </button>
             ))}

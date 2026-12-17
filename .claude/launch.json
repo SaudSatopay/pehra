@@ -4,20 +4,55 @@
     {
       "name": "pehra-web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--dir", "web", "exec", "vite", "--port", "5173", "--strictPort"],
+      "runtimeArgs": [
+        "--dir",
+        "web",
+        "exec",
+        "vite",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
       "port": 5173
     },
     {
       "name": "pehra-fixture-api",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["web/scripts/fixture-api.mjs"],
+      "runtimeArgs": [
+        "web/scripts/fixture-api.mjs"
+      ],
       "port": 8787
     },
     {
       "name": "pehra-web-fixtures",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--dir", "web", "exec", "vite", "--mode", "fixtures", "--port", "5174", "--strictPort"],
+      "runtimeArgs": [
+        "--dir",
+        "web",
+        "exec",
+        "vite",
+        "--mode",
+        "fixtures",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
       "port": 5174
+    },
+    {
+      "name": "pehra-web-built",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "web",
+        "exec",
+        "vite",
+        "preview",
+        "--port",
+        "4173",
+        "--strictPort"
+      ],
+      "port": 4173
     }
   ]
 }

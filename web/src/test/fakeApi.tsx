@@ -83,3 +83,19 @@ export const REGISTER_REPLY: RegisterReply = {
     SIMULATED: { nights: 9, calls: 2, heads_up: 1, sent: 1, opened: 2, confirmed: 1, neighbour_told: 1, outcomes: { hit: 1 } },
   },
 }
+
+/** A phone's cache and downloads for the offline tests: fetch returns a voice note, the Cache
+    API keeps it, and a kept note plays from 'blob:kept-voice'. Undo with vi.unstubAllGlobals(). */
+export function phoneWithCache() {
+  const store = new Map<string, Response>()
+  vi.stubGlobal('caches', {
+    open: async () => ({
+      put: async (key: string, response: Response) => void store.set(key, response),
+      match: async (key: string) => store.get(key)?.clone(),
+    }),
+  })
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('ID3', { headers: { 'content-type': 'audio/mpeg' } })))
+  Object.defineProperty(URL, 'createObjectURL', { value: () => 'blob:kept-voice', configurable: true })
+  Object.defineProperty(URL, 'revokeObjectURL', { value: () => undefined, configurable: true })
+  return store
+}
