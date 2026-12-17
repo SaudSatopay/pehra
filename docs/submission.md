@@ -43,7 +43,7 @@ Read the numbers off the proof page when recording; they are generated, and the 
 >
 > Simulated in this video: every farmer named (Ramlal ji and the others) is made up; the Telegram run is a practice run of the recorded night of 13 December 2026, with one-minute waits instead of an hour.
 >
-> Code and data: ⟨repository link⟩ · Live site: ⟨SiteUrl⟩
+> Code and data: https://github.com/SaudSatopay/pehra · Live site: ⟨SiteUrl⟩
 
 ## Writeup
 
@@ -73,6 +73,6 @@ Read the numbers off the proof page when recording; they are generated, and the 
 - [ ] Tested on a cheap Android phone outdoors.
 - [ ] Video under 3:00, uploaded, and opens in a signed-out browser.
 - [ ] README: live link, video link, Step Functions screenshot, Status paragraph replaced.
-- [ ] Repository public.
+- [x] Repository public: https://github.com/SaudSatopay/pehra (17 December 2026).
 - [ ] Release tagged.
 - [ ] Submitted before the cutoff (confirm the exact time on the event's Discord).
