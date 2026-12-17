@@ -45,8 +45,8 @@
    "forecast": 14.3,
    "analysis": 14.2,
    "estimate": 14.3,
-   "low": 13.81,
-   "high": 14.79,
+   "low": 13.8,
+   "high": 14.8,
    "cloud": 0,
    "wind": 5.2,
    "rh": 59
@@ -56,7 +56,7 @@
    "forecast": 12.1,
    "analysis": 12.5,
    "estimate": 10.55,
-   "low": 9.67,
+   "low": 9.66,
    "high": 11.43,
    "cloud": 0,
    "wind": 6.3,
@@ -67,8 +67,8 @@
    "forecast": 11.4,
    "analysis": 11.5,
    "estimate": 9.63,
-   "low": 8.64,
-   "high": 10.63,
+   "low": 8.63,
+   "high": 10.64,
    "cloud": 0,
    "wind": 8.3,
    "rh": 66
@@ -78,8 +78,8 @@
    "forecast": 10.5,
    "analysis": 10.4,
    "estimate": 8.46,
-   "low": 7.31,
-   "high": 9.61,
+   "low": 7.3,
+   "high": 9.63,
    "cloud": 0,
    "wind": 10.7,
    "rh": 64
@@ -89,8 +89,8 @@
    "forecast": 9.7,
    "analysis": 9.5,
    "estimate": 7.42,
-   "low": 6.13,
-   "high": 8.71,
+   "low": 6.11,
+   "high": 8.72,
    "cloud": 0,
    "wind": 10.0,
    "rh": 63
@@ -100,8 +100,8 @@
    "forecast": 9.0,
    "analysis": 8.8,
    "estimate": 6.5,
-   "low": 5.09,
-   "high": 7.92,
+   "low": 5.08,
+   "high": 7.93,
    "cloud": 0,
    "wind": 9.5,
    "rh": 63
@@ -111,8 +111,8 @@
    "forecast": 8.8,
    "analysis": 8.3,
    "estimate": 6.24,
-   "low": 4.8,
-   "high": 7.69,
+   "low": 4.78,
+   "high": 7.7,
    "cloud": 0,
    "wind": 9.6,
    "rh": 68
@@ -122,8 +122,8 @@
    "forecast": 8.2,
    "analysis": 8.2,
    "estimate": 5.46,
-   "low": 3.91,
-   "high": 7.01,
+   "low": 3.9,
+   "high": 7.03,
    "cloud": 0,
    "wind": 8.5,
    "rh": 71
@@ -133,8 +133,8 @@
    "forecast": 7.6,
    "analysis": 7.6,
    "estimate": 4.68,
-   "low": 3.03,
-   "high": 6.33,
+   "low": 3.01,
+   "high": 6.35,
    "cloud": 0,
    "wind": 7.4,
    "rh": 75
@@ -144,8 +144,8 @@
    "forecast": 7.0,
    "analysis": 7.1,
    "estimate": 3.9,
-   "low": 2.14,
-   "high": 5.65,
+   "low": 2.12,
+   "high": 5.67,
    "cloud": 0,
    "wind": 7.1,
    "rh": 79
@@ -155,8 +155,8 @@
    "forecast": 6.8,
    "analysis": 6.8,
    "estimate": 3.63,
-   "low": 1.84,
-   "high": 5.43,
+   "low": 1.83,
+   "high": 5.44,
    "cloud": 0,
    "wind": 8.1,
    "rh": 79
@@ -166,8 +166,8 @@
    "forecast": 6.6,
    "analysis": 6.6,
    "estimate": 3.37,
-   "low": 1.55,
-   "high": 5.2,
+   "low": 1.53,
+   "high": 5.22,
    "cloud": 0,
    "wind": 10.0,
    "rh": 79
@@ -177,8 +177,8 @@
    "forecast": 6.5,
    "analysis": 6.1,
    "estimate": 3.24,
-   "low": 1.4,
-   "high": 5.09,
+   "low": 1.38,
+   "high": 5.1,
    "cloud": 0,
    "wind": 11.0,
    "rh": 84
@@ -188,8 +188,8 @@
    "forecast": 6.1,
    "analysis": 5.7,
    "estimate": 2.72,
-   "low": 0.81,
-   "high": 4.63,
+   "low": 0.79,
+   "high": 4.65,
    "cloud": 0,
    "wind": 9.9,
    "rh": 88
@@ -199,8 +199,8 @@
    "forecast": 5.7,
    "analysis": 5.3,
    "estimate": 2.2,
-   "low": 0.22,
-   "high": 4.18,
+   "low": 0.2,
+   "high": 4.2,
    "cloud": 0,
    "wind": 7.8,
    "rh": 88
@@ -210,8 +210,8 @@
    "forecast": 7.4,
    "analysis": 7.0,
    "estimate": 4.42,
-   "low": 2.73,
-   "high": 6.1,
+   "low": 2.71,
+   "high": 6.12,
    "cloud": 0,
    "wind": 9.5,
    "rh": 82
@@ -221,8 +221,8 @@
    "forecast": 10.5,
    "analysis": 10.0,
    "estimate": 8.46,
-   "low": 7.31,
-   "high": 9.61,
+   "low": 7.3,
+   "high": 9.63,
    "cloud": 0,
    "wind": 6.4,
    "rh": 70
@@ -234,12 +234,12 @@
   "threshold": 2.0,
   "call_time": null,
   "stage": "tender_all_winter",
-  "learning": false,
+  "learning": true,
   "estimate": {
    "forecast_min": 5.7,
    "gap_used": 3.5,
    "mean": 2.2,
-   "sd": 1.98,
+   "sd": 2.0,
    "score": 0.94
   },
   "summary": {
@@ -262,8 +262,8 @@
    },
    {
     "rule": "gap",
-    "en": "Sikar falls about 3.5°C below the forecast on a night like this (1 clear, calm nights measured).",
-    "hi": "सीकर में ऐसी रात पारा अनुमान से करीब 3.5°C नीचे जाता है (1 साफ़, शांत रातें नापी गईं)।"
+    "en": "Only 1 clear, calm night measured here so far: about 3.5°C below the forecast, held loosely.",
+    "hi": "यहाँ अभी तक सिर्फ़ 1 साफ़, शांत रात नापी गई: अनुमान से करीब 3.5°C नीचे, पक्का नहीं।"
    },
    {
     "rule": "estimate",

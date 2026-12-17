@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from statistics import pstdev
 
-from pehra.gap import PlaceMemory
+from pehra.gap import MIN_CLEAR_NIGHTS, PRIOR_MIN_SD, PlaceMemory
 from pehra.models import Field, NightForecast, Place
 from pehra.night import NightSummary, fog_share, summarise
 from pehra.thresholds import stage_for, threshold_for
@@ -99,7 +99,7 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
         return _stale("the forecast has too many missing hours",
                       "मौसम के अनुमान में कई घंटे ग़ायब हैं", threshold)
 
-    learning = memory.n == 0
+    learning = memory.n < MIN_CLEAR_NIGHTS
     score = summary.score
     # Slide between the place's two gaps by how radiative the night is.
     gap = memory.gap_other_mean + (memory.gap_clear_mean - memory.gap_other_mean) * score
@@ -110,6 +110,8 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
     # holds a typical forecast error (`error_sd`). Only an unusually uncertain
     # live forecast, shown by a wide ensemble, adds to it.
     sd = max(memory.gap_other_sd + (memory.gap_clear_sd - memory.gap_other_sd) * score, MIN_SD)
+    if learning:
+        sd = max(sd, PRIOR_MIN_SD)  # a place not yet learned is held loosely on any night
     if len(forecast.member_minima) >= 2:
         ensemble_sd = pstdev(forecast.member_minima)
         if ensemble_sd > error_sd:
@@ -141,7 +143,13 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
                     "the ground will not lose much heat.")
         night_hi = (f"बादल {summary.mean_cloud:.0f}%, हवा {summary.mean_wind:.0f} किमी/घंटा: "
                     "ज़मीन ज़्यादा ठंडी नहीं होगी।")
-    if learning:
+    if learning and memory.n:
+        nights_en = "night" if memory.n == 1 else "nights"
+        gap_en = (f"Only {memory.n} clear, calm {nights_en} measured here so far: about "
+                  f"{gap:.1f}°C below the forecast, held loosely.")
+        gap_hi = (f"यहाँ अभी तक सिर्फ़ {memory.n} साफ़, शांत रात नापी गई: अनुमान से करीब "
+                  f"{gap:.1f}°C नीचे, पक्का नहीं।")
+    elif learning:
         gap_en = (f"No record for this place yet. Using the average of measured places: "
                   f"{gap:.1f}°C below the forecast, held loosely.")
         gap_hi = (f"इस जगह का रिकॉर्ड अभी नहीं है। नापी हुई जगहों का औसत लिया: "
@@ -164,8 +172,8 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
     band_en = f"Chance of reaching that: {percent}%. Decision: {state}."
     band_hi = f"वहाँ तक गिरने की संभावना: {percent}%। फ़ैसला: {STATE_HI[state]}।"
     if capped:
-        band_en += " Held to a heads-up because this place has not been measured yet."
-        band_hi += " जगह अभी नापी नहीं गई, इसलिए सिर्फ़ सावधान किया।"
+        band_en += " Held to a heads-up because this place has not been measured enough yet."
+        band_hi += " जगह अभी पूरी नापी नहीं गई, इसलिए सिर्फ़ सावधान किया।"
     trace = (
         TraceLine("night", night_en, night_hi),
         TraceLine("forecast", f"The weather forecast says a low of {summary.forecast_min:.1f}°C.",

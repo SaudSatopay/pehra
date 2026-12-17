@@ -34,8 +34,8 @@
    "forecast": 14.6,
    "analysis": 12.9,
    "estimate": 14.6,
-   "low": 14.2,
-   "high": 15.0,
+   "low": 14.1,
+   "high": 15.1,
    "cloud": 0,
    "wind": 7.8,
    "rh": 63
@@ -45,8 +45,8 @@
    "forecast": 12.2,
    "analysis": 10.9,
    "estimate": 12.2,
-   "low": 11.8,
-   "high": 12.6,
+   "low": 11.7,
+   "high": 12.7,
    "cloud": 2,
    "wind": 8.2,
    "rh": 76
@@ -56,8 +56,8 @@
    "forecast": 10.3,
    "analysis": 9.0,
    "estimate": 9.45,
-   "low": 8.76,
-   "high": 10.15,
+   "low": 8.59,
+   "high": 10.32,
    "cloud": 100,
    "wind": 8.0,
    "rh": 84
@@ -67,8 +67,8 @@
    "forecast": 9.7,
    "analysis": 8.3,
    "estimate": 8.75,
-   "low": 7.97,
-   "high": 9.53,
+   "low": 7.78,
+   "high": 9.72,
    "cloud": 89,
    "wind": 9.2,
    "rh": 83
@@ -78,8 +78,8 @@
    "forecast": 8.9,
    "analysis": 7.5,
    "estimate": 7.81,
-   "low": 6.92,
-   "high": 8.71,
+   "low": 6.7,
+   "high": 8.93,
    "cloud": 32,
    "wind": 9.0,
    "rh": 83
@@ -89,8 +89,8 @@
    "forecast": 8.0,
    "analysis": 6.8,
    "estimate": 6.76,
-   "low": 5.73,
-   "high": 7.78,
+   "low": 5.48,
+   "high": 8.03,
    "cloud": 6,
    "wind": 7.3,
    "rh": 87
@@ -100,8 +100,8 @@
    "forecast": 7.2,
    "analysis": 6.2,
    "estimate": 5.82,
-   "low": 4.68,
-   "high": 6.96,
+   "low": 4.4,
+   "high": 7.24,
    "cloud": 9,
    "wind": 6.6,
    "rh": 88
@@ -111,8 +111,8 @@
    "forecast": 6.9,
    "analysis": 5.5,
    "estimate": 5.47,
-   "low": 4.29,
-   "high": 6.65,
+   "low": 4.0,
+   "high": 6.94,
    "cloud": 67,
    "wind": 7.6,
    "rh": 88
@@ -122,8 +122,8 @@
    "forecast": 6.4,
    "analysis": 4.6,
    "estimate": 4.88,
-   "low": 3.63,
-   "high": 6.14,
+   "low": 3.32,
+   "high": 6.44,
    "cloud": 59,
    "wind": 6.3,
    "rh": 90
@@ -133,8 +133,8 @@
    "forecast": 5.7,
    "analysis": 4.0,
    "estimate": 4.06,
-   "low": 2.71,
-   "high": 5.41,
+   "low": 2.38,
+   "high": 5.74,
    "cloud": 98,
    "wind": 5.5,
    "rh": 91
@@ -144,8 +144,8 @@
    "forecast": 5.3,
    "analysis": 3.9,
    "estimate": 3.59,
-   "low": 2.18,
-   "high": 5.0,
+   "low": 1.84,
+   "high": 5.34,
    "cloud": 100,
    "wind": 5.9,
    "rh": 93
@@ -155,8 +155,8 @@
    "forecast": 5.2,
    "analysis": 4.3,
    "estimate": 3.47,
-   "low": 2.05,
-   "high": 4.9,
+   "low": 1.7,
+   "high": 5.24,
    "cloud": 100,
    "wind": 6.3,
    "rh": 93
@@ -166,8 +166,8 @@
    "forecast": 5.0,
    "analysis": 4.3,
    "estimate": 3.24,
-   "low": 1.79,
-   "high": 4.69,
+   "low": 1.43,
+   "high": 5.05,
    "cloud": 100,
    "wind": 6.6,
    "rh": 93
@@ -177,8 +177,8 @@
    "forecast": 4.8,
    "analysis": 3.9,
    "estimate": 3.01,
-   "low": 1.52,
-   "high": 4.49,
+   "low": 1.16,
+   "high": 4.85,
    "cloud": 99,
    "wind": 6.0,
    "rh": 93
@@ -188,8 +188,8 @@
    "forecast": 4.4,
    "analysis": 3.5,
    "estimate": 2.54,
-   "low": 1.0,
-   "high": 4.08,
+   "low": 0.62,
+   "high": 4.45,
    "cloud": 93,
    "wind": 5.6,
    "rh": 93
@@ -199,8 +199,8 @@
    "forecast": 3.9,
    "analysis": 3.6,
    "estimate": 1.95,
-   "low": 0.34,
-   "high": 3.56,
+   "low": -0.05,
+   "high": 3.95,
    "cloud": 73,
    "wind": 4.2,
    "rh": 93
@@ -210,8 +210,8 @@
    "forecast": 5.6,
    "analysis": 5.1,
    "estimate": 3.94,
-   "low": 2.58,
-   "high": 5.31,
+   "low": 2.24,
+   "high": 5.64,
    "cloud": 87,
    "wind": 6.1,
    "rh": 91
@@ -221,8 +221,8 @@
    "forecast": 8.5,
    "analysis": 7.9,
    "estimate": 7.34,
-   "low": 6.39,
-   "high": 8.3,
+   "low": 6.16,
+   "high": 8.53,
    "cloud": 84,
    "wind": 4.0,
    "rh": 83
@@ -230,7 +230,7 @@
  ],
  "decision": {
   "state": "CALL",
-  "probability": 0.512,
+  "probability": 0.51,
   "threshold": 2.0,
   "call_time": "17:30",
   "stage": "green_foliage",
@@ -239,7 +239,7 @@
    "forecast_min": 3.9,
    "gap_used": 1.95,
    "mean": 1.95,
-   "sd": 1.61,
+   "sd": 2.0,
    "score": 0.0
   },
   "summary": {
@@ -267,8 +267,8 @@
    },
    {
     "rule": "estimate",
-    "en": "Likely low at the field: 1.9°C (between 0.3 and 3.6).",
-    "hi": "खेत पर अंदाज़न 1.9°C (0.3 से 3.6 के बीच)।"
+    "en": "Likely low at the field: 1.9°C (between -0.1 and 4.0).",
+    "hi": "खेत पर अंदाज़न 1.9°C (-0.1 से 4.0 के बीच)।"
    },
    {
     "rule": "threshold",

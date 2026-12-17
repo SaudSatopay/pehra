@@ -85,6 +85,26 @@ def test_new_place_can_call_when_forecast_is_near_threshold():
     assert decide(night, VEG, NEW_PLACE, watch_time(night)).state == "CALL"
 
 
+def test_a_place_with_one_or_two_measured_nights_is_still_learning():
+    # Two agreeing nights would otherwise give a spread narrower than one night's, and a
+    # confident call from almost nothing.
+    for n in (1, 2):
+        thin = PlaceMemory("thin", 27.99, 74.96, 8.0, 1.0, n)
+        night = night_with_min(6.0)
+        decision = decide(night, VEG, thin, watch_time(night))
+        assert decision.learning is True, n
+        assert decision.state in ("HEADS_UP", "QUIET"), n
+        assert decision.estimate.sd >= 2.0, n
+        assert f"{n} clear, calm night" in decision.trace[2].en
+
+
+def test_a_learning_place_is_held_loosely_on_any_night():
+    night = night_with_min(6.0, cloud=60.0, wind=14.0)
+    decision = decide(night, VEG, NEW_PLACE, watch_time(night))
+    assert decision.learning is True
+    assert decision.estimate.sd >= 2.0
+
+
 def test_known_place_is_not_marked_learning():
     night = night_with_min(6.0)
     assert decide(night, VEG, FATEHPUR_LIKE, watch_time(night)).learning is False

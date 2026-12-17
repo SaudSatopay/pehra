@@ -24,6 +24,9 @@ NEARBY_KM = 40.0  # a field borrows the memory of a calibrated place this close
 MIN_SD = 1.0  # a few agreeing nights do not make a certainty
 SINGLE_NIGHT_SD = 2.0
 PRIOR_MIN_SD = 2.0
+# Fewer clear, calm nights than this and a place is still being learned: its own gap is
+# used, but held as loosely as the prior, and it cannot raise a confident call.
+MIN_CLEAR_NIGHTS = 3
 FALLBACK_PRIOR = (3.0, 2.5)  # used only when nothing at all has been calibrated
 MIN_OTHER_NIGHTS = 3  # fewer cloudy or windy nights than this and the place borrows the pool's
 FALLBACK_OTHER = (0.5, 1.5)

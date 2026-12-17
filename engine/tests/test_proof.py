@@ -169,3 +169,30 @@ def test_the_readme_scoreboard_is_copied_from_the_proof_page():
     readme = (calibrate.REPO / "README.md").read_text(encoding="utf-8")
     assert calibrate.with_scoreboard(readme, board) == readme
     assert board in readme
+
+
+def test_the_result_gives_the_harder_test_beside_the_easier_one():
+    # The reported nights were picked by newspapers for being cold. The every-night test was
+    # picked by nobody, and Pehra does worse there; the headline must say both.
+    proof = calibrate.build_proof()
+    every = proof["every_night"]["counts"]
+    frost = every.get("hit", 0) + every.get("heads_up_frost", 0) + every.get("miss", 0)
+    board = calibrate.scoreboard(calibrate.render_markdown(proof))
+    assert (f"frost came on {frost} nights: Pehra called {every.get('hit', 0)}, gave a heads-up "
+            f"on {every.get('heads_up_frost', 0)} and missed {every.get('miss', 0)}") in board
+
+
+def test_the_every_night_test_lists_its_wrong_nights():
+    proof = calibrate.build_proof()
+    text = calibrate.render_markdown(proof)
+    part = text.split("## 2. Every night of one winter", 1)[1].split("## 3.", 1)[0]
+    wrong = [n for n in proof["every_night"]["nights"] if n["outcome"] in calibrate.WRONG]
+    assert wrong
+    for n in wrong:
+        assert f"| {n['morning_of']} | {n['place_id'].capitalize()} |" in part
+
+
+def test_learning_is_explained_as_too_few_measured_nights():
+    text = calibrate.render_markdown(calibrate.build_proof())
+    assert "fewer than 3 clear, calm nights" in text
+    assert "after the result" in text.split("fewer than 3 clear, calm nights", 1)[1][:600]

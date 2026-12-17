@@ -89,3 +89,25 @@ test('the proof reads in Hindi when Hindi is chosen', () => {
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('सबूत')
   expect(screen.getByRole('table', { name: '2026 की बताई गई ठंडी रातें, हर रात एक पंक्ति' })).toBeTruthy()
 })
+
+function everyNightTally() {
+  const c = PROOF.every_night.counts
+  const called = c.hit ?? 0, headsUp = c.heads_up_frost ?? 0, missed = c.miss ?? 0
+  return { frost: called + headsUp + missed, called, headsUp, missed, plain: PROOF.every_night.baseline_counts.hit ?? 0 }
+}
+
+test('the result also gives the harder test, every night of one winter', () => {
+  show()
+  const { frost, called, headsUp, missed, plain } = everyNightTally()
+  expect(screen.getByText(
+    `Over every night of one mild winter at two stations, frost came on ${frost} nights. ` +
+    `Pehra called ${called}, gave a heads-up on ${headsUp} and missed ${missed}. The plain forecast rule called ${plain}.`,
+  )).toBeTruthy()
+})
+
+test('the every-night test lists its wrong nights too', () => {
+  show()
+  const wrong = PROOF.every_night.nights.filter((night) => WRONG.includes(night.outcome))
+  const list = screen.getByRole('list', { name: 'Nights Pehra got wrong in the every-night test' })
+  expect(within(list).getAllByRole('listitem').length).toBe(wrong.length)
+})

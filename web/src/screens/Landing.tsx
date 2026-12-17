@@ -96,6 +96,12 @@ export function Landing() {
   const replay = loadReplay(FIRST_NIGHT) as Replay
   const geo = useMemo(() => nightGeometry(replay), [replay])
   const { headline, tally, first_run: firstRun, memories } = PROOF
+  const every = PROOF.every_night
+  const everyNightLine = t('score.every', {
+    frost: (every.counts.hit ?? 0) + (every.counts.heads_up_frost ?? 0) + (every.counts.miss ?? 0),
+    called: every.counts.hit ?? 0, headsup: every.counts.heads_up_frost ?? 0, missed: every.counts.miss ?? 0,
+    plain: every.baseline_counts.hit ?? 0,
+  })
   const coldest = geo.stationAt?.minutes ?? 14 * 60
   const threshold = replay.decision.threshold ?? 2
 
@@ -212,6 +218,7 @@ export function Landing() {
         <p className="score__firstrun">
           {t('fog.score', { first: firstRun.counts.false_alarm ?? 0, fog: firstRun.changed.length })}
         </p>
+        <p className="score__firstrun">{everyNightLine}</p>
         <a className="chalk-button" href={href.proof}>
           {t('score.link')}
         </a>

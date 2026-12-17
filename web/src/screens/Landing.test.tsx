@@ -108,3 +108,14 @@ test('the AWS section reads in Hindi, with the services under their own names', 
   expect(within(section).getAllByText('AWS Step Functions').length).toBeGreaterThan(0)
   expect(within(section).getByText('सुबह 8:30')).toBeTruthy()
 })
+
+test('the score also says how Pehra did on every night of one winter', () => {
+  show()
+  const c = PROOF.every_night.counts
+  const frost = (c.hit ?? 0) + (c.heads_up_frost ?? 0) + (c.miss ?? 0)
+  expect(screen.getByText(
+    `On every night of one mild winter at two stations, frost came ${frost} times: Pehra called ` +
+    `${c.hit ?? 0}, gave a heads-up on ${c.heads_up_frost ?? 0} and missed ${c.miss ?? 0}. ` +
+    `The plain rule called ${PROOF.every_night.baseline_counts.hit ?? 0}.`,
+  )).toBeTruthy()
+})

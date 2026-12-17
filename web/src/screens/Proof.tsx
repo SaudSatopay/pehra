@@ -24,9 +24,27 @@ export function Proof() {
   const everyNight = PROOF.every_night
   const lower = PROOF.second_thermometer_reads_lower_by
   const wrong = reported.nights.filter((night) => WRONG.includes(night.outcome))
+  const everyWrong = everyNight.nights.filter((night) => WRONG.includes(night.outcome))
+  const everyCalled = count(everyNight.counts, 'hit')
+  const everyHeadsUp = count(everyNight.counts, 'heads_up_frost')
+  const everyMissed = count(everyNight.counts, 'miss')
   const placeName = (id: string) => (lang === 'hi' ? places[id].name_hi : places[id].name_en)
   const reading = (night: ProofNight) => (
     <a href={night.source_url} rel="noreferrer">{`${degrees(night.station_min)}°C`}</a>
+  )
+  const wrongList = (nights: ProofNight[], label: string) => (
+    <ul className="wrong" role="list" aria-label={label}>
+      {nights.map((night) => (
+        <li key={`${night.place_id}-${night.morning_of}`}>
+          <strong>{t(`outcome.${night.outcome}`)}</strong>
+          <span>{`${longDate(night.morning_of, lang)}, ${placeName(night.place_id)}`}</span>
+          <span>
+            {`${t('col.forecast')} ${degrees(night.forecast_min)}°C, ${t('proof.estimate', { t: degrees(night.estimate_mean) })}, ${t('col.station')} `}
+            {reading(night)}
+          </span>
+        </li>
+      ))}
+    </ul>
   )
   const slots: Partial<Record<Key, Record<string, string | number>>> = {
     'fog.limit': { n: memories.fatehpur.n },
@@ -58,6 +76,12 @@ export function Proof() {
         <p>
           {t('proof.result.false', {
             clear: tally.clear_nights, false: tally.false_alarms, first: count(firstRun.counts, 'false_alarm'),
+          })}
+        </p>
+        <p>
+          {t('proof.result.every', {
+            frost: everyCalled + everyHeadsUp + everyMissed, called: everyCalled, headsup: everyHeadsUp,
+            missed: everyMissed, plain: count(everyNight.baseline_counts, 'hit'),
           })}
         </p>
       </section>
@@ -125,22 +149,7 @@ export function Proof() {
 
       <section>
         <h2>{t('proof.wrong')}</h2>
-        {wrong.length === 0 ? (
-          <p>{t('proof.wrong.none')}</p>
-        ) : (
-          <ul className="wrong" role="list" aria-label={t('proof.wrong')}>
-            {wrong.map((night) => (
-              <li key={`${night.place_id}-${night.morning_of}`}>
-                <strong>{t(`outcome.${night.outcome}`)}</strong>
-                <span>{`${longDate(night.morning_of, lang)}, ${placeName(night.place_id)}`}</span>
-                <span>
-                  {`${t('col.forecast')} ${degrees(night.forecast_min)}°C, ${t('proof.estimate', { t: degrees(night.estimate_mean) })}, ${t('col.station')} `}
-                  {reading(night)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
+        {wrong.length === 0 ? <p>{t('proof.wrong.none')}</p> : wrongList(wrong, t('proof.wrong'))}
       </section>
 
       <section className="proof__fog">
@@ -208,6 +217,12 @@ export function Proof() {
           </table>
         </div>
         <p className="proof__note">{t('proof.nights.count', { n: everyNight.nights.length })}</p>
+        {everyWrong.length > 0 && (
+          <>
+            <h3>{t('proof.wrong.every')}</h3>
+            {wrongList(everyWrong, t('proof.wrong.every'))}
+          </>
+        )}
       </section>
 
       <section>

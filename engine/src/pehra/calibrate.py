@@ -21,7 +21,7 @@ from pathlib import Path
 
 from pehra import store
 from pehra.decide import CALL, CALL_AT, HEADS_UP_AT, QUIET, decide
-from pehra.gap import PlaceMemory, fit_memory, nearest_memory
+from pehra.gap import MIN_CLEAR_NIGHTS, PRIOR_MIN_SD, PlaceMemory, fit_memory, nearest_memory
 from pehra.models import IST, Field, NightForecast, StationNight
 from pehra.night import FOG_FULL_RH, FOG_STARTS_RH, summarise
 from pehra.openmeteo import parse_previous_runs
@@ -305,6 +305,15 @@ def render_markdown(proof: dict) -> str:
     reported, every, method = proof["reported_nights"], proof["every_night"], proof["method"]
     over = proof["overshoot"]
     wrong = [n for n in reported["nights"] if n["outcome"] in WRONG]
+    every_wrong = [n for n in every["nights"] if n["outcome"] in WRONG]
+    ec, eb = every["counts"], every["baseline_counts"]
+    every_frost = ec.get("hit", 0) + ec.get("heads_up_frost", 0) + ec.get("miss", 0)
+    every_result = (
+        f"frost came on {every_frost} nights: Pehra called {ec.get('hit', 0)}, gave a heads-up "
+        f"on {ec.get('heads_up_frost', 0)} and missed {ec.get('miss', 0)}; the plain forecast "
+        f"rule called {eb.get('hit', 0)}.")
+    learning_rule = (f"fewer than {MIN_CLEAR_NIGHTS} clear, calm nights measured before 2026. "
+                     f"Such a place is held at a spread of at least {PRIOR_MIN_SD:.0f} °C,")
     fatehpur = proof["memories"]["fatehpur"]
     lower = proof["second_thermometer_reads_lower_by"]
     memory_lines = ["| Place | Clear, calm nights: gap | Nights | Other nights: gap | Nights |",
@@ -332,7 +341,9 @@ the obvious alternative: alert only when the forecast itself says 2 °C or lower
 {tally['pehra_called']} of them, gave a heads-up on {tally['pehra_heads_up']}, and missed
 {tally['pehra_missed']}. The plain forecast rule called {tally['plain_called']}. On the
 {tally['clear_nights']} nights without frost Pehra raised {tally['false_alarms']} false
-alarm; in its first run it raised {first['counts'].get('false_alarm', 0)}. That story is told below.
+alarm; in its first run it raised {first['counts'].get('false_alarm', 0)}. Over every night of one
+mild winter at two stations, which nobody picked for being cold,
+{every_result} Both stories are told below.
 
 ## The headline night
 
@@ -348,8 +359,11 @@ quiet.
 
 {_night_rows(reported['nights'])}
 
-"(learning)" marks a place with no readings before 2026. Such a place is held to a heads-up
-unless the raw forecast is already within 2 °C of the danger point.
+"(learning)" marks a place with {learning_rule} and to a heads-up
+unless the raw forecast is already within 2 °C of the danger point. Counting a place with one
+or two measured nights as learning, and that spread, were added on 17 December 2026 after a
+code review, after the result. They widened the spreads shown; any decision that differs from
+the first run is in the table under "What the first run got wrong".
 
 ### Nights Pehra got wrong (not hidden)
 
@@ -381,7 +395,11 @@ night's own reading left out of the calibration.
 {_count_rows(every['counts'], every['baseline_counts'])}
 
 This is one mild winter at two stations. It mostly measures whether Pehra stays quiet when it
-should, and how many false alarms it raises.
+should, and how many false alarms it raises. It is also where Pehra does worst on frost.
+
+### Nights Pehra got wrong in this test
+
+{_night_rows(every_wrong) if every_wrong else 'None.'}
 
 ## 3. Live
 
@@ -425,7 +443,7 @@ def scoreboard(proof_page: str) -> str:
     table = re.search(r"## 1\. The 2026 nights\n\n(\|.*?)(?=\n\n)", proof_page, re.S)
     if not result or not table:
         raise ValueError("docs/proof.md has no result paragraph or no count of outcomes")
-    words = result.group(0).removesuffix(" That story is told below.")
+    words = result.group(0).removesuffix(" Both stories are told below.")
     return f"{words}\n\n{table.group(1)}"
 
 

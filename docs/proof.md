@@ -13,7 +13,9 @@ the obvious alternative: alert only when the forecast itself says 2 °C or lower
 10 of them, gave a heads-up on 1, and missed
 0. The plain forecast rule called 2. On the
 10 nights without frost Pehra raised 1 false
-alarm; in its first run it raised 5. That story is told below.
+alarm; in its first run it raised 5. Over every night of one
+mild winter at two stations, which nobody picked for being cold,
+frost came on 9 nights: Pehra called 2, gave a heads-up on 3 and missed 4; the plain forecast rule called 0. Both stories are told below.
 
 ## The headline night
 
@@ -39,13 +41,13 @@ quiet.
 | 2026-01-06 | Fatehpur | 6.8 | 4.8 ± 1.6 | [6.7](https://theprint.in/india/mercury-below-10-in-most-parts-of-rajasthan-winter-vacation-extended/2819926/) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
 | 2026-01-08 | Fatehpur | 4.5 | 2.5 ± 1.6 | [5.5](https://hindi.theprint.in/india/cold-wave-dense-fog-in-many-areas-of-rajasthan/916602/) | HEADS_UP | heads-up, no frost | stayed quiet, no frost |
 | 2026-01-11 | Churu | 3.3 | 1.0 ± 1.9 | [2.0](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | CALL | called, frost came | stayed quiet, frost came |
-| 2026-01-11 | Pilani | 3.0 | 1.1 ± 1.6 | [1.2](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | CALL (learning) | called, frost came | stayed quiet, frost came |
-| 2026-01-11 | Sikar | 5.7 | 2.2 ± 2.0 | [1.7](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | HEADS_UP | heads-up only, frost came | stayed quiet, frost came |
-| 2026-01-12 | Bathinda | 3.9 | 1.9 ± 1.6 | [0.6](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL (learning) | called, frost came | stayed quiet, frost came |
+| 2026-01-11 | Pilani | 3.0 | 1.1 ± 2.0 | [1.2](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | CALL (learning) | called, frost came | stayed quiet, frost came |
+| 2026-01-11 | Sikar | 5.7 | 2.2 ± 2.0 | [1.7](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | HEADS_UP (learning) | heads-up only, frost came | stayed quiet, frost came |
+| 2026-01-12 | Bathinda | 3.9 | 1.9 ± 2.0 | [0.6](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL (learning) | called, frost came | stayed quiet, frost came |
 | 2026-01-12 | Churu | 1.8 | -0.9 ± 1.6 | [1.3](https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/) | CALL | called, frost came | called, frost came |
 | 2026-01-12 | Fatehpur | 2.0 | -4.4 ± 1.8 | [-0.4](https://www.tribuneindia.com/news/weather-report/fatehpur-coldest-in-rajasthan-at-minus-0-4-degrees-celsius-as-severe-cold-wave-grips-state/) | CALL | called, frost came | called, frost came |
-| 2026-01-12 | Gurugram | 2.6 | 0.7 ± 1.6 | [0.6](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL (learning) | called, frost came | stayed quiet, frost came |
-| 2026-01-12 | Narnaul | 3.3 | 0.6 ± 2.0 | [1.2](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL | called, frost came | stayed quiet, frost came |
+| 2026-01-12 | Gurugram | 2.6 | 0.7 ± 2.0 | [0.6](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL (learning) | called, frost came | stayed quiet, frost came |
+| 2026-01-12 | Narnaul | 3.3 | 0.6 ± 2.0 | [1.2](https://www.theweek.in/wire-updates/national/2026/01/12/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0.6-deg-c.html) | CALL (learning) | called, frost came | stayed quiet, frost came |
 | 2026-01-13 | Fatehpur | 5.8 | 3.9 ± 1.6 | [4.3](https://hindi.theprint.in/india/severe-cold-continues-in-rajasthan-cold-wave-in-many-places/918628/) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
 | 2026-01-14 | Fatehpur | 5.0 | 3.0 ± 1.6 | [2.2](https://theprint.in/india/rajasthan-reels-under-cold-conditions-lunkaransar-shivers-at-1-4-deg-celsius/2826688/) | HEADS_UP | heads-up, no frost | stayed quiet, no frost |
 | 2026-01-15 | Fatehpur | 4.2 | -2.2 ± 1.8 | [0.4](https://hindi.theprint.in/india/cold-wave-and-fog-continue-in-many-areas-of-rajasthan/919731/) | CALL | called, frost came | stayed quiet, frost came |
@@ -53,19 +55,22 @@ quiet.
 | 2026-12-13 | Fatehpur | 10.6 | 5.5 ± 1.8 | [7.3](https://www.etvbharat.com/hi/state/weather-update-first-time-minus-temperature-fatehpur-cold-wave-alert-in-rajasthan-rjs26121400830) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
 | 2026-12-14 | Churu | 8.0 | 5.1 ± 1.5 | [4.0](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
 | 2026-12-14 | Fatehpur | 7.9 | 1.5 ± 1.8 | [0.1](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/) | CALL | called, frost came | stayed quiet, frost came |
-| 2026-12-14 | Sikar | 9.3 | 5.7 ± 2.0 | [2.5](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/) | QUIET | stayed quiet, no frost | stayed quiet, no frost |
+| 2026-12-14 | Sikar | 9.3 | 5.7 ± 2.0 | [2.5](https://theprint.in/india/cold-wave-frost-warning-in-parts-of-rajasthan-as-mercury-dips-to-0-1-degrees-celsius/3125971/) | QUIET (learning) | stayed quiet, no frost | stayed quiet, no frost |
 | 2026-12-15 | Fatehpur | 6.8 | 0.4 ± 1.8 | [0.9](https://hindi.theprint.in/india/severe-cold-in-rajasthan-fatehpur-records-minimum-temperature-of-0-9-degrees-celsius/1085832/) | CALL | called, frost came | stayed quiet, frost came |
 | 2026-12-16 | Fatehpur | 8.2 | 1.8 ± 1.8 | [2.2](https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region) | CALL | called, no frost | stayed quiet, no frost |
 | 2026-12-17 | Fatehpur | 8.6 | 2.2 ± 1.8 | [3.3](https://hindi.theprint.in/india/fog-prevailed-at-many-places-in-rajasthan/1090292/) | HEADS_UP | heads-up, no frost | stayed quiet, no frost |
 
-"(learning)" marks a place with no readings before 2026. Such a place is held to a heads-up
-unless the raw forecast is already within 2 °C of the danger point.
+"(learning)" marks a place with fewer than 3 clear, calm nights measured before 2026. Such a place is held at a spread of at least 2 °C, and to a heads-up
+unless the raw forecast is already within 2 °C of the danger point. Counting a place with one
+or two measured nights as learning, and that spread, were added on 17 December 2026 after a
+code review, after the result. They widened the spreads shown; any decision that differs from
+the first run is in the table under "What the first run got wrong".
 
 ### Nights Pehra got wrong (not hidden)
 
 | Morning of | Place | Forecast low | Pehra's estimate | Thermometer | Pehra | Result | Plain forecast rule |
 |---|---|---|---|---|---|---|---|
-| 2026-01-11 | Sikar | 5.7 | 2.2 ± 2.0 | [1.7](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | HEADS_UP | heads-up only, frost came | stayed quiet, frost came |
+| 2026-01-11 | Sikar | 5.7 | 2.2 ± 2.0 | [1.7](https://www.newsdrum.in/national/cold-wave-conditions-intensify-in-rajasthan-pratapgarh-coldest-at-minus-2-deg-c-10988967) | HEADS_UP (learning) | heads-up only, frost came | stayed quiet, frost came |
 | 2026-12-16 | Fatehpur | 8.2 | 1.8 ± 1.8 | [2.2](https://ddindia.co.in/2026/12/fatehpur-records-lowest-temperature-in-rajasthan-at-2-2c-cold-wave-alert-for-shekhawati-region) | CALL | called, no frost | stayed quiet, no frost |
 
 ### What the first run got wrong
@@ -106,7 +111,20 @@ night's own reading left out of the calibration.
 | Stayed quiet, no frost | 160 | 169 |
 
 This is one mild winter at two stations. It mostly measures whether Pehra stays quiet when it
-should, and how many false alarms it raises.
+should, and how many false alarms it raises. It is also where Pehra does worst on frost.
+
+### Nights Pehra got wrong in this test
+
+| Morning of | Place | Forecast low | Pehra's estimate | Thermometer | Pehra | Result | Plain forecast rule |
+|---|---|---|---|---|---|---|---|
+| 2024-12-11 | Churu | 8.0 | 5.2 ± 1.4 | [1.8](https://www.ncei.noaa.gov/products/land-based-station/global-summary-of-the-day) | QUIET | stayed quiet, frost came | stayed quiet, frost came |
+| 2024-12-12 | Hisar | 6.7 | 4.9 ± 1.5 | [1.6](https://www.ncei.noaa.gov/products/land-based-station/global-summary-of-the-day) | QUIET | stayed quiet, frost came | stayed quiet, frost came |
+| 2024-12-13 | Hisar | 4.5 | 2.7 ± 1.4 | [1.7](https://www.ncei.noaa.gov/products/land-based-station/global-summary-of-the-day) | HEADS_UP | heads-up only, frost came | stayed quiet, frost came |
+| 2024-12-15 | Churu | 6.0 | 3.2 ± 1.5 | [1.6](https://www.ncei.noaa.gov/products/land-based-station/global-summary-of-the-day) | HEADS_UP | heads-up only, frost came | stayed quiet, frost came |
+| 2024-12-15 | Hisar | 6.8 | 5.0 ± 1.5 | [1.7](https://www.ncei.noaa.gov/products/land-based-station/global-summary-of-the-day) | QUIET | stayed quiet, frost came | stayed quiet, frost came |
+| 2024-12-16 | Hisar | 5.3 | 3.5 ± 1.5 | [0.6](https://www.ncei.noaa.gov/products/land-based-station/global-summary-of-the-day) | QUIET | stayed quiet, frost came | stayed quiet, frost came |
+| 2024-12-17 | Hisar | 4.4 | 2.8 ± 1.3 | [1.6](https://www.ncei.noaa.gov/products/land-based-station/global-summary-of-the-day) | HEADS_UP | heads-up only, frost came | stayed quiet, frost came |
+| 2025-01-27 | Churu | 4.4 | 1.5 ± 1.5 | [3.4](https://www.ncei.noaa.gov/products/land-based-station/global-summary-of-the-day) | CALL | called, no frost | stayed quiet, no frost |
 
 ## 3. Live
 

@@ -35,7 +35,9 @@ Pehra was taught each place's habits from readings taken before 1 January 2026, 
 10 of them, gave a heads-up on 1, and missed
 0. The plain forecast rule called 2. On the
 10 nights without frost Pehra raised 1 false
-alarm; in its first run it raised 5.
+alarm; in its first run it raised 5. Over every night of one
+mild winter at two stations, which nobody picked for being cold,
+frost came on 9 nights: Pehra called 2, gave a heads-up on 3 and missed 4; the plain forecast rule called 0.
 
 | Outcome | Pehra | First run | Plain forecast rule |
 |---|---|---|---|
