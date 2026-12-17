@@ -172,3 +172,22 @@ test('the web app is hosted on Amplify', () => {
   template.hasResourceProperties('AWS::Amplify::App', { Platform: 'WEB' })
   template.hasResourceProperties('AWS::Amplify::Branch', { BranchName: 'main', Stage: 'PRODUCTION' })
 })
+
+test('a function told where the secret is may read it', () => {
+  // world.from_environment reads the secret whenever SECRET_ARN is set, so a function
+  // given the name without the right would fail on every call.
+  const policies = Object.values(template.findResources('AWS::IAM::Policy'))
+  const actionsOf = (role: string) => policies
+    .filter((p) => (p.Properties.Roles as { Ref: string }[]).some((r) => r.Ref === role))
+    .flatMap((p) => p.Properties.PolicyDocument.Statement)
+    .flatMap((s: { Action: string | string[] }) => [s.Action].flat())
+  const functions = Object.values(template.findResources('AWS::Lambda::Function'))
+    .filter((f) => f.Properties.Runtime?.startsWith('python'))
+  const told = functions.filter((f) => 'SECRET_ARN' in f.Properties.Environment.Variables)
+  expect(told.length).toBe(4)
+  for (const f of functions) {
+    const role = f.Properties.Role['Fn::GetAtt'][0] as string
+    const hasName = 'SECRET_ARN' in f.Properties.Environment.Variables
+    expect(actionsOf(role).includes('secretsmanager:GetSecretValue'), f.Properties.Handler).toBe(hasName)
+  }
+})

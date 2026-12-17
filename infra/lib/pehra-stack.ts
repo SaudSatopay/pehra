@@ -93,7 +93,6 @@ export class PehraStack extends Stack {
     const environment: Record<string, string> = {
       TABLE_NAME: table.tableName,
       BUCKET_NAME: bucket.bucketName,
-      SECRET_ARN: secret.secretArn,
       SITE_URL: siteUrl,
       BOT_NAME: props.botName ?? '',
       POWERTOOLS_SERVICE_NAME: 'pehra',
@@ -115,6 +114,9 @@ export class PehraStack extends Stack {
           removalPolicy: RemovalPolicy.DESTROY,
         }),
       })
+    // Only the functions that talk to Telegram or check the helper key are told where the
+    // secret is, and each of them may read it: world.from_environment reads it when told.
+    const withSecret = { SECRET_ARN: secret.secretArn }
     const speakAloud = new iam.PolicyStatement({ actions: ['polly:SynthesizeSpeech'], resources: ['*'] })
     const answerRuns = new iam.PolicyStatement({ actions: ['states:SendTaskSuccess'], resources: [machineArn] })
 
@@ -123,7 +125,7 @@ export class PehraStack extends Stack {
     bucket.grantReadWrite(speak)
     speak.addToRolePolicy(speakAloud)
 
-    const send = fn('Send', 30)
+    const send = fn('Send', 30, withSecret)
     table.grantReadWriteData(send)
     bucket.grantRead(send)
     secret.grantRead(send)
@@ -142,20 +144,20 @@ export class PehraStack extends Stack {
     bucket.grantPut(harvest)
     decide.grantInvoke(harvest)
 
-    const webhook = fn('Webhook', 30, withMachine)
+    const webhook = fn('Webhook', 30, { ...withMachine, ...withSecret })
     table.grantReadWriteData(webhook)
     bucket.grantRead(webhook)
     secret.grantRead(webhook)
     machine.grantStartExecution(webhook)
     webhook.addToRolePolicy(answerRuns)
 
-    const api = fn('Api', 15)
+    const api = fn('Api', 15, withSecret)
     table.grantReadWriteData(api)
     bucket.grantRead(api)
     secret.grantRead(api)
     api.addToRolePolicy(answerRuns)
 
-    const verdict = fn('Verdict', 120)
+    const verdict = fn('Verdict', 120, withSecret)
     table.grantReadWriteData(verdict)
     bucket.grantReadWrite(verdict)
     secret.grantRead(verdict)
