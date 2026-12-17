@@ -1,0 +1,56 @@
+# The nights a visitor can replay. Labels: RECORDED (true day-before forecast)
+# or HINDSIGHT (no day-before forecast is archived for that date).
+
+[[night]]
+id = "fatehpur-2026-12-13"
+place = "fatehpur"
+evening = 2026-12-13
+crop = "vegetable"
+sown = "unknown"
+label = "RECORDED"
+farmer = "रामलाल"
+
+[[night]]
+id = "fatehpur-2024-12-14"
+place = "fatehpur"
+evening = 2024-12-14
+crop = "vegetable"
+sown = "unknown"
+label = "RECORDED"
+farmer = "रामलाल"
+
+[[night]]
+id = "bathinda-2026-01-11"
+place = "bathinda"
+evening = 2026-01-11
+crop = "potato"
+sown = "dussehra_diwali"
+label = "RECORDED"
+farmer = "गुरमीत"
+
+[[night]]
+id = "jalandhar-2023-01-16"
+place = "jalandhar"
+evening = 2023-01-16
+crop = "potato"
+sown = "dussehra_diwali"
+label = "HINDSIGHT"
+farmer = "हरप्रीत"
+
+[[night]]
+id = "jalandhar-2026-01-12"
+place = "jalandhar"
+evening = 2026-01-12
+crop = "potato"
+sown = "dussehra_diwali"
+label = "RECORDED"
+farmer = "हरप्रीत"
+
+[[night]]
+id = "fatehpur-2026-12-11"
+place = "fatehpur"
+evening = 2026-12-11
+crop = "vegetable"
+sown = "unknown"
+label = "RECORDED"
+farmer = "रामलाल"

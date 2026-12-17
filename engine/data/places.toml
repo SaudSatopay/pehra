@@ -1,0 +1,63 @@
+# Places Pehra knows. Coordinates are approximate station or town centres.
+[fatehpur]
+name_en = "Fatehpur, Sikar"
+name_hi = "फतेहपुर, सीकर"
+state = "Rajasthan"
+lat = 27.99
+lon = 74.96
+
+[sikar]
+name_en = "Sikar"
+name_hi = "सीकर"
+state = "Rajasthan"
+lat = 27.61
+lon = 75.14
+
+[churu]
+name_en = "Churu"
+name_hi = "चूरू"
+state = "Rajasthan"
+lat = 28.30
+lon = 74.97
+
+[pilani]
+name_en = "Pilani, Jhunjhunu"
+name_hi = "पिलानी, झुंझुनूं"
+state = "Rajasthan"
+lat = 28.37
+lon = 75.60
+
+[narnaul]
+name_en = "Narnaul, Mahendragarh"
+name_hi = "नारनौल, महेंद्रगढ़"
+state = "Haryana"
+lat = 28.04
+lon = 76.11
+
+[hisar]
+name_en = "Hisar"
+name_hi = "हिसार"
+state = "Haryana"
+lat = 29.15
+lon = 75.72
+
+[gurugram]
+name_en = "Gurugram"
+name_hi = "गुरुग्राम"
+state = "Haryana"
+lat = 28.46
+lon = 77.03
+
+[bathinda]
+name_en = "Bathinda"
+name_hi = "बठिंडा"
+state = "Punjab"
+lat = 30.21
+lon = 74.95
+
+[jalandhar]
+name_en = "Jalandhar"
+name_hi = "जालंधर"
+state = "Punjab"
+lat = 31.27
+lon = 75.63
