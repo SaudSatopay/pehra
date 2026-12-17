@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from xml.sax.saxutils import escape
 
 from pehra.advice import COVER, NO_HOE, WATER
-from pehra.decide import Decision
+from pehra.decide import CALL, HEADS_UP, Decision
 from pehra.models import Field
 
 KINDS = ("call", "repeat", "heads_up", "neighbour", "morning", "thanks", "cannot")
@@ -85,6 +85,13 @@ class Message:
     lang: str
     text: str  # for the screen and for captions
     ssml: str  # for the voice
+
+
+def evening_kind(state: str, called_yesterday: bool = False) -> str | None:
+    """Which message a state sends in the evening. A quiet or undecided night sends none."""
+    if state == CALL:
+        return "repeat" if called_yesterday else "call"
+    return "heads_up" if state == HEADS_UP else None
 
 
 def expected_low(decision: Decision) -> int | None:

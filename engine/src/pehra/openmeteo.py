@@ -54,6 +54,12 @@ def parse_previous_runs(payload: dict, place_id: str, evening: date,
                   issued_at)
 
 
+def parse_forecast(payload: dict, place_id: str, evening: date,
+                   issued_at: datetime) -> NightForecast:
+    """A forecast fetched this evening. `issued_at` is when it reached Pehra's hands."""
+    return _parse(payload, place_id, evening, "", "open-meteo forecast", issued_at)
+
+
 def parse_analysis(payload: dict, place_id: str, evening: date,
                    issued_at: datetime | None = None) -> NightForecast:
     """The weather model's own account after the fact. Used for hindsight and error checks."""

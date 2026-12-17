@@ -1,0 +1,36 @@
+[project]
+name = "pehra-backend"
+version = "0.1.0"
+description = "Pehra: the live watch. Lambda handlers that carry data to and from the engine."
+requires-python = ">=3.11"
+dependencies = ["pehra"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+pehra = { path = "../engine", editable = true }
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+  "boto3>=1.40.13",
+  "moto[dynamodb,s3,stepfunctions,polly]>=5.1",
+  "aws-lambda-powertools>=3.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = [".", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
