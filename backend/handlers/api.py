@@ -86,8 +86,18 @@ def _night(record: dict | None) -> dict | None:
     }
 
 
-def _last_night(now) -> str:
-    return (now.astimezone(IST).date() - timedelta(days=1)).isoformat()
+# India time, the hour the spec asks the morning question (5.5). Before it the night is
+# still on: frost forms towards sunrise.
+DAWN = 8
+
+
+def _last_night(now) -> str | None:
+    """The night whose morning it is, once it is light. Before dawn there is none: the
+    warning stays up, and nobody is asked whether frost fell while it may still fall."""
+    local = now.astimezone(IST)
+    if local.hour < DAWN:
+        return None
+    return (local.date() - timedelta(days=1)).isoformat()
 
 
 @app.get("/tonight/<token>")
@@ -102,7 +112,8 @@ def tonight(token: str):
     record = store.get_night(world, pk, sk)
     if record and role == "farmer":
         store.update_night(world, pk, sk, unless_set="opened_at", opened_at=stamp(now))
-    asked = store.get_night(world, pk, f"NIGHT#{_last_night(now)}")
+    last = _last_night(now)
+    asked = store.get_night(world, pk, f"NIGHT#{last}") if last else None
     morning = None
     if asked and asked.get("state") in answers.GRADED:
         morning = {"evening": asked["evening"], "answered": bool(asked.get("morning_answer"))}
@@ -143,7 +154,10 @@ def morning(token: str):
     frost = _body().get("frost")
     if not isinstance(frost, bool):
         return _reply(400, {"error": "frost must be true or false"})
-    pk, sk = f"FIELD#{found[0]['id']}", f"NIGHT#{_last_night(now)}"
+    last = _last_night(now)
+    if last is None:
+        return _reply(409, {"error": "the night is not over yet"})
+    pk, sk = f"FIELD#{found[0]['id']}", f"NIGHT#{last}"
     record = store.get_night(world, pk, sk)
     if record is None or record.get("state") not in answers.GRADED:
         return _reply(409, {"error": "no night to answer for"})

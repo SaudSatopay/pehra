@@ -253,3 +253,23 @@ def test_live_score_counts_live_fields_only(world):
     assert status == 200
     assert proof["live"] == {"since": "2026-12-13", "nights": 1,
                              "counts": {"false_alarm": 1}}
+
+
+def test_the_morning_question_waits_for_the_night_to_end(world):
+    # At half past midnight the frost night is still on: the page must keep the warning,
+    # and an answer about the morning must not be taken yet.
+    [field] = watched(world)
+    after_midnight = "2026-12-14T00:30:00+05:30"
+    status, page = http(world, "GET", f"/tonight/{field['token']}", now=after_midnight)
+    assert status == 200
+    assert page["night"]["evening"] == "2026-12-13" and page["night"]["state"] == "CALL"
+    assert page["morning"] is None
+    status, reply = http(world, "POST", f"/tonight/{field['token']}/morning", {"frost": False},
+                         now=after_midnight)
+    assert status == 409
+    record = night(world, field)
+    assert "morning_answer" not in record and "outcome" not in record
+    status, page = http(world, "GET", f"/tonight/{field['token']}", now="2026-12-14T07:59:00+05:30")
+    assert page["morning"] is None
+    status, page = http(world, "GET", f"/tonight/{field['token']}", now=MORNING_14)
+    assert page["morning"] == {"evening": "2026-12-13", "answered": False}
