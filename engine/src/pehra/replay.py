@@ -92,7 +92,7 @@ def build_replay(night_id: str) -> dict:
                   crop=night.crop, sown=night.sown)
     memory = memory_for(place, night.evening)
     now = datetime.combine(night.evening, time(16, 30), IST)
-    decision = decide(basis, field, memory, now, place=place)
+    decision = decide(basis, field, memory, now, place=place, hindsight=forecast is None)
     threshold = threshold_for(field, night.evening)
 
     morning = night.evening + timedelta(days=1)

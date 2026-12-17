@@ -180,3 +180,18 @@ def test_the_replays_on_the_site_are_what_the_engine_gives_today():
         assert held == json.dumps(replay.build_replay(night.id), ensure_ascii=False, indent=1), night.id
     index = (folder / "index.json").read_text(encoding="utf-8")
     assert index == json.dumps(replay.build_index(), ensure_ascii=False, indent=1)
+
+
+def test_a_night_judged_in_hindsight_says_what_it_was_judged_from():
+    # No forecast is archived for it: the decision is made from the later analysis, and no
+    # place had been measured yet. The explanation must not claim a forecast or a measurement.
+    hindsight = [n for n in store.load_nights() if n.label == "HINDSIGHT"]
+    assert hindsight
+    for night in hindsight:
+        bundle = replay.build_replay(night.id)
+        lines = " ".join(line["en"] for line in bundle["decision"]["trace"])
+        lines_hi = " ".join(line["hi"] for line in bundle["decision"]["trace"])
+        assert "weather forecast says" not in lines
+        assert "later analysis" in lines and "बाद का विश्लेषण" in lines_hi
+        assert "average of measured places" not in lines
+        assert "starting assumption" in lines

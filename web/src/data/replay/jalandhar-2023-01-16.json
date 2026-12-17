@@ -257,13 +257,13 @@
    },
    {
     "rule": "forecast",
-    "en": "The weather forecast says a low of 1.2°C.",
-    "hi": "मौसम का अनुमान: कम से कम 1.2°C।"
+    "en": "The later analysis of that night's weather, not a forecast, gives a low of 1.2°C.",
+    "hi": "उस रात के मौसम का बाद का विश्लेषण (अनुमान नहीं): कम से कम 1.2°C।"
    },
    {
     "rule": "gap",
-    "en": "No record for this place yet. Using the average of measured places: 2.9°C below the forecast, held loosely.",
-    "hi": "इस जगह का रिकॉर्ड अभी नहीं है। नापी हुई जगहों का औसत लिया: अनुमान से 2.9°C नीचे।"
+    "en": "No place had been measured yet. Using a starting assumption: 2.9°C below the forecast, held loosely.",
+    "hi": "तब तक कोई जगह नापी नहीं गई थी। शुरुआती मान लिया: अनुमान से 2.9°C नीचे, पक्का नहीं।"
    },
    {
     "rule": "estimate",

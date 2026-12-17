@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from statistics import pstdev
 
-from pehra.gap import MIN_CLEAR_NIGHTS, PRIOR_MIN_SD, PlaceMemory
+from pehra.gap import ASSUMED, MIN_CLEAR_NIGHTS, PRIOR_MIN_SD, PlaceMemory
 from pehra.models import Field, NightForecast, Place
 from pehra.night import NightSummary, fog_share, summarise
 from pehra.thresholds import stage_for, threshold_for
@@ -79,7 +79,10 @@ def _stale(reason_en: str, reason_hi: str, threshold: float | None) -> Decision:
 
 
 def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, now: datetime,
-           error_sd: float = 1.0, place: Place | None = None) -> Decision:
+           error_sd: float = 1.0, place: Place | None = None,
+           hindsight: bool = False) -> Decision:
+    """`hindsight`: the forecast is the later analysis of the night, used where no forecast
+    was archived. The decision is the same; its explanation says what it was made from."""
     crop_en, crop_hi = CROP_NAMES.get(field.crop, (field.crop, field.crop))
     on_date = forecast.evening if forecast is not None else now.date()
     stage = stage_for(field, on_date)
@@ -149,6 +152,11 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
                   f"{gap:.1f}°C below the forecast, held loosely.")
         gap_hi = (f"यहाँ अभी तक सिर्फ़ {memory.n} साफ़, शांत रात नापी गई: अनुमान से करीब "
                   f"{gap:.1f}°C नीचे, पक्का नहीं।")
+    elif memory.place_id == ASSUMED:
+        gap_en = (f"No place had been measured yet. Using a starting assumption: "
+                  f"{gap:.1f}°C below the forecast, held loosely.")
+        gap_hi = (f"तब तक कोई जगह नापी नहीं गई थी। शुरुआती मान लिया: "
+                  f"अनुमान से {gap:.1f}°C नीचे, पक्का नहीं।")
     elif learning:
         gap_en = (f"No record for this place yet. Using the average of measured places: "
                   f"{gap:.1f}°C below the forecast, held loosely.")
@@ -176,7 +184,12 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
         band_hi += " जगह अभी पूरी नापी नहीं गई, इसलिए सिर्फ़ सावधान किया।"
     trace = (
         TraceLine("night", night_en, night_hi),
-        TraceLine("forecast", f"The weather forecast says a low of {summary.forecast_min:.1f}°C.",
+        TraceLine("forecast",
+                  f"The later analysis of that night's weather, not a forecast, gives a low of "
+                  f"{summary.forecast_min:.1f}°C." if hindsight else
+                  f"The weather forecast says a low of {summary.forecast_min:.1f}°C.",
+                  f"उस रात के मौसम का बाद का विश्लेषण (अनुमान नहीं): कम से कम "
+                  f"{summary.forecast_min:.1f}°C।" if hindsight else
                   f"मौसम का अनुमान: कम से कम {summary.forecast_min:.1f}°C।"),
         TraceLine("gap", gap_en, gap_hi),
         TraceLine("estimate",

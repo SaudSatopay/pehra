@@ -28,6 +28,7 @@ PRIOR_MIN_SD = 2.0
 # used, but held as loosely as the prior, and it cannot raise a confident call.
 MIN_CLEAR_NIGHTS = 3
 FALLBACK_PRIOR = (3.0, 2.5)  # used only when nothing at all has been calibrated
+ASSUMED = "assumed"  # the place id of a memory built from FALLBACK_PRIOR alone
 MIN_OTHER_NIGHTS = 3  # fewer cloudy or windy nights than this and the place borrows the pool's
 FALLBACK_OTHER = (0.5, 1.5)
 
@@ -89,9 +90,10 @@ def fit_memory(pairs: Iterable[tuple[NightForecast, StationNight]],
 def prior_memory(memories: dict[str, PlaceMemory]) -> PlaceMemory:
     """What to assume about a place nobody has measured: the pooled gap, held loosely."""
     means = [m.gap_clear_mean for m in memories.values()]
-    if not means:
+    if not means:  # nothing measured yet: a starting assumption, set by hand
         mean, spread = FALLBACK_PRIOR
         other_mean, other_sd = FALLBACK_OTHER
+        return PlaceMemory(ASSUMED, 0.0, 0.0, mean, spread, 0, other_mean, other_sd, 0)
     else:
         mean = fmean(means)
         spread = max(pstdev(means) if len(means) >= 2 else 0.0, PRIOR_MIN_SD)
