@@ -273,3 +273,14 @@ def test_the_morning_question_waits_for_the_night_to_end(world):
     assert page["morning"] is None
     status, page = http(world, "GET", f"/tonight/{field['token']}", now=MORNING_14)
     assert page["morning"] == {"evening": "2026-12-13", "answered": False}
+
+
+def test_voice_links_name_the_buckets_region(world):
+    # A bucket only hours old answers the global address with a redirect, which a page's
+    # download (and its signature) does not survive. The demo happens in that first day.
+    from handlers.world import s3_client
+
+    link = s3_client("ap-south-1").generate_presigned_url(
+        "get_object", Params={"Bucket": "pehra-voice", "Key": "voice/a.mp3"}, ExpiresIn=60)
+    assert link.startswith("https://pehra-voice.s3.ap-south-1.amazonaws.com/voice/a.mp3?")
+    assert "X-Amz-Signature=" in link

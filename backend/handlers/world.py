@@ -38,6 +38,18 @@ def http_get(url: str) -> bytes:
         return response.read()
 
 
+def s3_client(region: str | None = None):
+    """Signed links name the bucket's region (bucket.s3.<region>.amazonaws.com). A new
+    bucket answers the global address with a redirect for its first hours, and a page's
+    download does not survive one."""
+    import boto3
+    from botocore.config import Config
+
+    return boto3.client("s3", region_name=region or os.environ.get("AWS_REGION"),
+                        config=Config(signature_version="s3v4",
+                                      s3={"addressing_style": "virtual"}))
+
+
 @cache
 def from_environment() -> World:
     """The real thing, built once per Lambda container from its environment."""
@@ -56,7 +68,7 @@ def from_environment() -> World:
 
     return World(
         table=boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"]),
-        s3=boto3.client("s3"),
+        s3=s3_client(),
         bucket=os.environ["BUCKET_NAME"],
         sfn=boto3.client("stepfunctions"),
         machine_arn=os.environ.get("STATE_MACHINE_ARN", ""),
