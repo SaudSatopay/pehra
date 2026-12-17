@@ -27,8 +27,10 @@ test('t fills in named slots', () => {
   expect(t('night.of', 'hi', { date: '13 दिसंबर' })).toContain('13 दिसंबर')
 })
 
-test('the frost word is पाला and never कोहरा', () => {
-  const all = Object.values(STRINGS.hi).join(' ')
-  expect(all).toContain('पाला')
-  expect(all).not.toMatch(/कोहर/)
+test('frost is पाला; कोहरा (fog) appears only where fog itself is meant', () => {
+  expect(Object.values(STRINGS.hi).join(' ')).toContain('पाला')
+  for (const [key, value] of Object.entries(STRINGS.hi)) {
+    if (key.startsWith('fog.')) continue
+    expect(value, key).not.toMatch(/कोहर/)
+  }
 })

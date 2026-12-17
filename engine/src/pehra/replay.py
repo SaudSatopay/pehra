@@ -137,7 +137,7 @@ def build_replay(night_id: str) -> dict:
         "morning": morning.isoformat(),
         "place": asdict(place),
         "crop": night.crop,
-        "farmer": {"name": night.farmer, "simulated": True},
+        "farmer": {"name": night.farmer, "name_en": night.farmer_en, "simulated": True},
         "story": {"en": night.story_en, "hi": night.story_hi, "url": night.story_url},
         "knowledge": {"until": knowledge_until(night.evening).isoformat(), "nights": memory.n,
                       "learning": memory.n == 0},

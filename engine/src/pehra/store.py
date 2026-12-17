@@ -86,7 +86,7 @@ def load_nights() -> list[ReplayNight]:
     return [
         ReplayNight(
             id=n["id"], place_id=n["place"], evening=n["evening"], crop=n["crop"],
-            sown=n["sown"], label=n["label"], farmer=n["farmer"],
+            sown=n["sown"], label=n["label"], farmer=n["farmer"], farmer_en=n["farmer_en"],
             story_en=n.get("story_en", ""), story_hi=n.get("story_hi", ""),
             story_url=n.get("story_url", ""),
         )

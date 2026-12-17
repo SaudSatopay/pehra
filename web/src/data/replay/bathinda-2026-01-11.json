@@ -15,6 +15,7 @@
  "crop": "potato",
  "farmer": {
   "name": "गुरमीत",
+  "name_en": "Gurmeet",
   "simulated": true
  },
  "story": {
@@ -266,8 +267,8 @@
    },
    {
     "rule": "estimate",
-    "en": "Likely low at the field: 1.9°C (between 0 and 4).",
-    "hi": "खेत पर अंदाज़न 1.9°C (0 से 4 के बीच)।"
+    "en": "Likely low at the field: 1.9°C (between 0.3 and 3.6).",
+    "hi": "खेत पर अंदाज़न 1.9°C (0.3 से 3.6 के बीच)।"
    },
    {
     "rule": "threshold",

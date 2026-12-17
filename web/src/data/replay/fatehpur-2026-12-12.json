@@ -15,6 +15,7 @@
  "crop": "vegetable",
  "farmer": {
   "name": "रामलाल",
+  "name_en": "Ramlal",
   "simulated": true
  },
  "story": {
@@ -261,13 +262,13 @@
    },
    {
     "rule": "gap",
-    "en": "Fatehpur, Sikar falls about 5.1°C below the forecast on a night like this (9 nights measured).",
-    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 5.1°C नीचे जाता है (9 रातें नापी गईं)।"
+    "en": "Fatehpur, Sikar falls about 5.1°C below the forecast on a night like this (9 clear, calm nights measured).",
+    "hi": "फतेहपुर, सीकर में ऐसी रात पारा अनुमान से करीब 5.1°C नीचे जाता है (9 साफ़, शांत रातें नापी गईं)।"
    },
    {
     "rule": "estimate",
-    "en": "Likely low at the field: 5.5°C (between 4 and 7).",
-    "hi": "खेत पर अंदाज़न 5.5°C (4 से 7 के बीच)।"
+    "en": "Likely low at the field: 5.5°C (between 3.7 and 7.3).",
+    "hi": "खेत पर अंदाज़न 5.5°C (3.7 से 7.3 के बीच)।"
    },
    {
     "rule": "threshold",

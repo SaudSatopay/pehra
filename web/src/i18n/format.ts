@@ -19,11 +19,22 @@ export function shortDate(isoDate: string, lang: Lang): string {
   }).format(day)
 }
 
-/** "5:30 PM" in India time, from an ISO instant or epoch milliseconds. */
+/** "5:30 pm" in India time, from an ISO instant or epoch milliseconds.
+    Hindi names the part of the day the way people say it: "शाम 5:30", "रात 2:00". */
 export function clock(when: string | number, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
-    hour: 'numeric', minute: '2-digit', hour12: true, timeZone: IST, numberingSystem: 'latn',
-  }).format(new Date(when))
+  const at = new Date(when)
+  if (lang === 'en') {
+    return new Intl.DateTimeFormat(LOCALE.en, {
+      hour: 'numeric', minute: '2-digit', hour12: true, timeZone: IST, numberingSystem: 'latn',
+    }).format(at)
+  }
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: IST,
+  }).formatToParts(at)
+  const hour = Number(parts.find((part) => part.type === 'hour')?.value)
+  const minute = parts.find((part) => part.type === 'minute')?.value ?? '00'
+  const part = hour >= 4 && hour < 12 ? 'सुबह' : hour >= 12 && hour < 16 ? 'दोपहर' : hour >= 16 && hour < 20 ? 'शाम' : 'रात'
+  return `${part} ${hour % 12 || 12}:${minute}`
 }
 
 /** One decimal with a true minus sign: -0.4 becomes "−0.4". */

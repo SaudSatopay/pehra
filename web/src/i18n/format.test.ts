@@ -17,3 +17,11 @@ test('temperatures use a true minus sign and never show minus zero', () => {
   expect(degrees(-0.04)).toBe('0.0')
   expect(degrees(-1.2, 0)).toBe('\u22121')
 })
+
+test('in Hindi the clock names the part of the day instead of AM and PM', () => {
+  expect(clock('2026-12-13T17:30:00+05:30', 'hi')).toBe('शाम 5:30')
+  expect(clock('2026-12-14T02:00:00+05:30', 'hi')).toBe('रात 2:00')
+  expect(clock('2026-12-14T07:00:00+05:30', 'hi')).toBe('सुबह 7:00')
+  expect(clock('2026-12-14T12:15:00+05:30', 'hi')).toBe('दोपहर 12:15')
+  expect(clock('2026-12-14T00:00:00+05:30', 'hi')).toBe('रात 12:00')
+})

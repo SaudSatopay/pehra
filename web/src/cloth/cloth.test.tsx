@@ -2,7 +2,7 @@ import { render } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { Cloth } from './Cloth'
 import { dotLattice } from './lattice'
-import { skyColour, skyRgb } from './sky'
+import { skyBands, skyColour, skyRgb } from './sky'
 import { stitchPath } from './stitch'
 
 function hsl([r, g, b]: [number, number, number]) {
@@ -32,64 +32,84 @@ function reducedMotion(reduce: boolean) {
 
 afterEach(() => vi.unstubAllGlobals())
 
-test('at 5:30 PM the cloth is in the red-ochre family', () => {
-  const { hue, sat } = hsl(skyRgb(17.5))
-  expect(hue).toBeGreaterThan(5)
-  expect(hue).toBeLessThan(30)
-  expect(sat).toBeGreaterThan(0.4)
+test('at 5:30 PM the horizon is red-ochre and the top of the cloth is already indigo', () => {
+  const { top, low } = skyBands(17.5)
+  const horizon = hsl(low)
+  expect(horizon.hue).toBeGreaterThan(5)
+  expect(horizon.hue).toBeLessThan(30)
+  expect(horizon.sat).toBeGreaterThan(0.4)
+  const zenith = hsl(top)
+  expect(zenith.hue).toBeGreaterThan(215)
+  expect(zenith.hue).toBeLessThan(260)
+  expect(zenith.light).toBeLessThan(0.35)
 })
 
-test('at 3 AM the cloth is lamp-black', () => {
+test('at 3 AM the whole cloth is lamp-black', () => {
+  const { top, mid, low } = skyBands(3)
   expect(skyColour(3)).toBe('#0a0e24')
+  expect(mid).toEqual(skyRgb(3))
+  for (const band of [top, low]) expect(hsl(band).light).toBeLessThan(0.14)
 })
 
-test('at 7 AM the cloth is ash-blue', () => {
-  const [r, , b] = skyRgb(7)
-  const { sat, light } = hsl(skyRgb(7))
-  expect(b).toBeGreaterThan(r)
-  expect(sat).toBeLessThan(0.35)
-  expect(light).toBeGreaterThan(0.3)
-  expect(light).toBeLessThan(0.65)
+test('at 7 AM the horizon is saffron while the top is still blue', () => {
+  const { top, low } = skyBands(7)
+  expect(hsl(low).hue).toBeGreaterThan(8)
+  expect(hsl(low).hue).toBeLessThan(40)
+  expect(hsl(low).light).toBeGreaterThan(0.4)
+  expect(top[2]).toBeGreaterThan(top[0] + 40)
 })
 
 test('the sky changes smoothly: no jump between neighbouring minutes', () => {
   for (let minute = 0; minute < 17 * 60; minute += 1) {
-    const a = skyRgb(16 + minute / 60)
-    const b = skyRgb(16 + (minute + 1) / 60)
-    const jump = Math.max(...a.map((channel, i) => Math.abs(channel - b[i])))
-    expect(jump).toBeLessThan(6)
+    const a = skyBands(16 + minute / 60)
+    const b = skyBands(16 + (minute + 1) / 60)
+    for (const band of ['top', 'mid', 'low'] as const) {
+      const jump = Math.max(...a[band].map((channel, i) => Math.abs(channel - b[band][i])))
+      expect(jump).toBeLessThan(6)
+    }
   }
 })
 
 test('the lattice is the same every time for one seed', () => {
-  expect(dotLattice(7, 12, 9)).toEqual(dotLattice(7, 12, 9))
+  expect(dotLattice(7, 24, 9)).toEqual(dotLattice(7, 24, 9))
 })
 
 test('a different seed ties different knots', () => {
-  expect(dotLattice(7, 12, 9)).not.toEqual(dotLattice(8, 12, 9))
+  expect(dotLattice(7, 24, 9)).not.toEqual(dotLattice(8, 24, 9))
 })
 
-test('every knot sits on the cloth, in offset rows', () => {
-  const dots = dotLattice(3, 10, 8)
-  expect(dots.length).toBe(80)
+test('every knot sits on the cloth, close to its place on the grid', () => {
+  const rows = 32
+  const cols = 16
+  const dots = dotLattice(3, rows, cols)
   for (const dot of dots) {
     expect(dot.x).toBeGreaterThanOrEqual(0)
     expect(dot.x).toBeLessThanOrEqual(1)
     expect(dot.y).toBeGreaterThanOrEqual(0)
     expect(dot.y).toBeLessThanOrEqual(1)
+    const gridX = (dot.col + 0.25 + (dot.row % 2) * 0.5) / cols
+    const gridY = (dot.row + 0.5) / rows
+    expect(Math.abs(dot.x - gridX)).toBeLessThan(0.08 / cols)
+    expect(Math.abs(dot.y - gridY)).toBeLessThan(0.12 / rows)
   }
-  const rowZero = dots.filter((dot) => dot.row === 0).map((dot) => dot.x)
-  const rowOne = dots.filter((dot) => dot.row === 1).map((dot) => dot.x)
-  expect(Math.abs(rowOne[0] - rowZero[0])).toBeGreaterThan(0.02)
 })
 
-test('some knots are stars, most are not, and a trellis runs through the rest', () => {
-  const dots = dotLattice(11, 30, 24)
-  const stars = dots.filter((dot) => dot.kind === 'star').length
-  const trellis = dots.filter((dot) => dot.kind === 'trellis').length
-  expect(stars).toBeGreaterThan(dots.length * 0.03)
-  expect(stars).toBeLessThan(dots.length * 0.15)
-  expect(trellis).toBeGreaterThan(dots.length * 0.15)
+test('the knots make a diamond trellis with one knot at the heart of each diamond', () => {
+  const dots = dotLattice(11, 64, 32)
+  const at = (kind: string) => dots.filter((dot) => dot.kind === kind)
+  // Lattice coordinates: a runs along one diagonal, b along the other.
+  const a = (dot: { row: number; col: number }) => (2 * dot.col + (dot.row % 2) + dot.row) / 2
+  const b = (dot: { row: number; col: number }) => (2 * dot.col + (dot.row % 2) - dot.row) / 2
+  const mod = (value: number) => ((value % 4) + 4) % 4
+  for (const dot of at('trellis')) expect(mod(a(dot)) === 0 || mod(b(dot)) === 0).toBe(true)
+  for (const dot of [...at('star'), ...at('heart')]) expect([mod(a(dot)), mod(b(dot))]).toEqual([2, 2])
+  for (const dot of at('fill')) expect(mod(a(dot)) === 2 || mod(b(dot)) === 2).toBe(true)
+  // 64 rows by 32 columns holds 128 diamonds: seven trellis knots, four fill and one heart each.
+  expect(at('trellis').length).toBe(128 * 7)
+  expect(at('fill').length).toBe(128 * 4)
+  expect(at('star').length + at('heart').length).toBe(128)
+  expect(at('star').length).toBeGreaterThan(128 * 0.4)
+  expect(at('star').length).toBeLessThan(128 * 0.85)
 })
 
 test('a stitch starts and ends exactly on its first and last point', () => {

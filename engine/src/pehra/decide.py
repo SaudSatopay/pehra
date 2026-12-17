@@ -146,11 +146,21 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
                   f"{gap:.1f}°C below the forecast, held loosely.")
         gap_hi = (f"इस जगह का रिकॉर्ड अभी नहीं है। नापी हुई जगहों का औसत लिया: "
                   f"अनुमान से {gap:.1f}°C नीचे।")
-    else:
+    elif score >= 0.5:
         gap_en = (f"{where_en} falls about {gap:.1f}°C below the forecast on a night like this "
-                  f"({memory.n} nights measured).")
+                  f"({memory.n} clear, calm nights measured).")
         gap_hi = (f"{where_hi} में ऐसी रात पारा अनुमान से करीब {gap:.1f}°C नीचे जाता है "
-                  f"({memory.n} रातें नापी गईं)।")
+                  f"({memory.n} साफ़, शांत रातें नापी गईं)।")
+    elif memory.n_other:
+        gap_en = (f"{where_en} falls about {gap:.1f}°C below the forecast on a night like this "
+                  f"({memory.n_other} cloudy or windy nights measured).")
+        gap_hi = (f"{where_hi} में ऐसी रात पारा अनुमान से करीब {gap:.1f}°C नीचे जाता है "
+                  f"({memory.n_other} बादल या हवा वाली रातें नापी गईं)।")
+    else:
+        gap_en = (f"{where_en} has no night like this on record. Using {gap:.1f}°C below the "
+                  f"forecast, mostly from other measured places.")
+        gap_hi = (f"{where_hi} में ऐसी रात का रिकॉर्ड नहीं है। अनुमान से {gap:.1f}°C नीचे माना, "
+                  f"ज़्यादातर दूसरी नापी हुई जगहों से।")
     band_en = f"Chance of reaching that: {percent}%. Decision: {state}."
     band_hi = f"वहाँ तक गिरने की संभावना: {percent}%। फ़ैसला: {STATE_HI[state]}।"
     if capped:
@@ -162,8 +172,8 @@ def decide(forecast: NightForecast | None, field: Field, memory: PlaceMemory, no
                   f"मौसम का अनुमान: कम से कम {summary.forecast_min:.1f}°C।"),
         TraceLine("gap", gap_en, gap_hi),
         TraceLine("estimate",
-                  f"Likely low at the field: {mean:.1f}°C (between {low:.0f} and {high:.0f}).",
-                  f"खेत पर अंदाज़न {mean:.1f}°C ({low:.0f} से {high:.0f} के बीच)।"),
+                  f"Likely low at the field: {mean:.1f}°C (between {low:.1f} and {high:.1f}).",
+                  f"खेत पर अंदाज़न {mean:.1f}°C ({low:.1f} से {high:.1f} के बीच)।"),
         TraceLine("threshold",
                   f"{crop_en} are hurt when the air falls to {threshold:g}°C or below.",
                   f"{crop_hi} को {threshold:g}°C या नीचे नुकसान होता है।"),

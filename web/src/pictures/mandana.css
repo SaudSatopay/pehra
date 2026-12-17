@@ -1,0 +1,36 @@
+.mandana {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--khadiya);
+  overflow: visible;
+}
+
+.mandana .mandana__fill {
+  fill: currentColor;
+}
+
+.mandana .mandana__dot {
+  stroke-width: 5;
+}
+
+.mandana .mandana__strike {
+  stroke-width: 4.2;
+}
+
+.mandana--framed {
+  stroke-width: 2.3;
+}
+
+.mandana .mandana__frame {
+  stroke-width: 2.2;
+}
+
+/* A row of chalk beads just inside the frame, the way a mandana panel is bordered. */
+.mandana .mandana__beads {
+  stroke-width: 2.6;
+  stroke-dasharray: 0.1 6.800;
+}

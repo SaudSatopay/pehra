@@ -1,6 +1,7 @@
 """Task 7: the bundles the web app replays. They must say exactly what the engine says."""
 
 import json
+import re
 from datetime import date, datetime, time
 
 from pehra import replay, store
@@ -116,3 +117,35 @@ def test_the_fog_night_shows_what_the_first_run_decided():
 
 def test_a_night_the_fog_rule_left_alone_carries_no_first_run_note():
     assert replay.build_replay("fatehpur-2026-12-13")["first_run"] is None
+
+
+def test_no_trace_line_prints_minus_zero():
+    for night_id in IDS:
+        for line in replay.build_replay(night_id)["decision"]["trace"]:
+            for text in (line["en"], line["hi"]):
+                assert not re.search(r"-0(?![.\d])", text), (night_id, text)
+
+
+def test_every_farmer_has_a_name_in_both_scripts():
+    for night_id in IDS:
+        farmer = replay.build_replay(night_id)["farmer"]
+        assert farmer["name_en"].isascii() and farmer["name_en"]
+        assert re.search(r"[\u0900-\u097F]", farmer["name"])
+
+
+def _gap_line(night_id: str) -> dict:
+    trace = replay.build_replay(night_id)["decision"]["trace"]
+    return next(line for line in trace if line["rule"] == "gap")
+
+
+def test_a_fog_night_says_its_gap_is_borrowed_from_other_places():
+    line = _gap_line("fatehpur-2026-01-07")
+    assert "9 nights" not in line["en"] and "9 रातें" not in line["hi"]
+    assert "other measured places" in line["en"]
+    assert "दूसरी नापी हुई जगहों" in line["hi"]
+
+
+def test_a_clear_night_counts_the_places_own_clear_nights():
+    line = _gap_line("fatehpur-2026-12-13")
+    assert "9 clear, calm nights measured" in line["en"]
+    assert "9 साफ़, शांत रातें नापी गईं" in line["hi"]

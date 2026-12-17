@@ -1,0 +1,91 @@
+.threads {
+  pointer-events: none;
+  font-family: var(--font);
+}
+
+.threads path,
+.threads line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The line a thread presses into the cloth, and the shadow under each stitch: together they
+   keep the thread readable where it crosses white knots. */
+.threads__furrow {
+  stroke: rgb(10 14 36 / 0.3);
+  stroke-width: 7;
+}
+
+.threads__shade {
+  stroke: rgb(10 14 36 / 0.7);
+  stroke-width: 3.6;
+}
+
+.threads__stitch--forecast {
+  stroke: var(--thread-forecast);
+  stroke-width: 3;
+}
+
+.threads__stitch--estimate {
+  stroke: #fffdf6;
+  stroke-width: 3.8;
+}
+
+.threads .threads__wash {
+  fill: rgb(246 241 228 / 0.11);
+  stroke: none;
+}
+
+.threads__needle line {
+  stroke: rgb(246 241 228 / 0.6);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 5;
+}
+
+.threads__eye {
+  stroke: var(--kajal);
+  stroke-width: 2;
+}
+
+.threads__eye--forecast {
+  fill: var(--thread-forecast);
+}
+
+.threads__eye--estimate {
+  fill: var(--khadiya);
+}
+
+.threads__knot circle {
+  fill: var(--kesar);
+  stroke: var(--kajal);
+  stroke-width: 2;
+}
+
+.threads__knot .threads__knot-heart {
+  fill: var(--geru-deep);
+  stroke: none;
+}
+
+.threads .threads__knot path {
+  stroke: var(--kesar);
+  stroke-width: 2.4;
+}
+
+.threads text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--kajal);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.threads__knot text {
+  fill: var(--kesar);
+  font-size: 1rem;
+}
+
+.threads__danger {
+  fill: var(--khadiya);
+}
