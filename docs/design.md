@@ -19,6 +19,7 @@ The text below is kept as it was written. Where the build departed from it, the 
 - **Not used (8):** Amazon Location Service and Bedrock. Messages are fixed text in both languages.
 - **The farmer's verdict (5.3)** is always drawn on the night sky; only the morning question gets the dawn, because the saffron word lost contrast against the dusk colours.
 - **Added during the build (5.8):** every control on a farmer's screen speaks, including the language switch and the village names; the last verdict and its voice note are kept on the phone for when there is no network; and everything a farmer must read is held to 7:1 contrast against the cloth at every hour.
+- **After the code review (17 December 2026):** a place with fewer than three measured clear, calm nights still counts as learning, held at a spread of at least 2 °C (it changed no decision in the proof); a forecast missing more than one hour between 2 and 7 AM is STALE; the farmer's page asks the morning question from 8 AM, not from midnight; a second evening try at 5:00 PM; the first Telegram chat to open a link keeps its field; a heads-up gives the field's own advice; the proof's headline gives the every-night test beside the reported nights.
 - **Not done yet:** section 11 (calls to growers, the Hindi read-through, real fields) and deployment.
 
 ## 1. What it is, and why

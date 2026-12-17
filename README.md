@@ -57,7 +57,7 @@ Everything runs on AWS and is deployed from code: one CDK stack in [infra/](infr
 
 | Service | What it does in Pehra |
 |---|---|
-| Amazon EventBridge Scheduler | Starts the evening watch at 4:30 PM and the morning verdict at 8:30 AM, on India time |
+| Amazon EventBridge Scheduler | Starts the evening watch at 4:30 PM, a second try at 5:00 PM for any field still without a forecast, and the morning verdict at 8:30 AM, on India time |
 | AWS Lambda (Python 3.13, Powertools for AWS Lambda) | Seven small functions: harvest, decide, speak, send, webhook, api and verdict |
 | AWS Step Functions (Standard) | One run per warned field: speak, send, wait for the farmer's tap with a task token, remind after an hour, tell the neighbour after another |
 | Amazon DynamoDB | One on-demand table: fields, every night with its reasons, each place's memory, calls and links |
