@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# AWS / CDK
+cdk.out/
+cdk.context.json
+.aws-sam/
+
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+*.pem
+.claude/settings.local.json
+
+# Tooling scratch
+.superpowers/
+.playwright/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
