@@ -8,11 +8,15 @@ Pehra keeps watch over one field at a time. At 4:30 every evening it reads the f
 
 Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × AWS Builder Center), 17–20 December 2026.
 
+![Pehra's first page: "The forecast said 7.9°C. The thermometer read 0.1°C." beside the night drawn as tie-dyed cloth, with the forecast's thread staying high and Pehra's estimate falling into the field.](docs/img/landing.jpg)
+
 **Status.** Built and tested on a laptop. Not yet deployed to AWS; the live link, a recording of a real Step Functions run and the video will be added here when they exist.
 
 ## What a farmer gets
 
 Pehra is built for farmers who may not read.
+
+![Three phone screens in Hindi: tonight's warning, the word पाला (frost) over a drawing of the night sky with buttons to listen, water and cover; the same page after the farmer tapped "done", now a stamp that says the watch goes on, sleep; and the morning question, did frost fall, with two pictured answers.](docs/img/farmer-page.jpg)
 
 - **A voice note** in Hindi (Amazon Polly, voice Kajal): how cold it will get and what to do: water the field in the evening, cover the nursery, leave the hoe for tomorrow.
 - **A page that speaks**: every word and every button on it plays a recorded Hindi clip when tapped. The verdict is one word (पाला, frost) on a drawing of tonight's sky, made as tie-dyed cloth. There is nothing to type, no menu and no scrolling on a 360 × 740 phone screen.
@@ -86,6 +90,8 @@ flowchart LR
 More detail, including what each function reads and writes, is in [docs/architecture.md](docs/architecture.md).
 
 ## How a decision is made
+
+![The replay of 13 December 2026 at Fatehpur: the forecast's thread stays near 8°C while Pehra's estimate for the field falls below the 2°C danger line; beside it, the decision "Frost tonight, chance 6 in 10" and the numbered reasons.](docs/img/night.jpg)
 
 Plain, tested Python in [engine/](engine/) makes every decision. No language model decides anything.
 
