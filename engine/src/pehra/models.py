@@ -51,6 +51,7 @@ class StationNight:
     minimum_c: float
     source_url: str
     kind: str = "reported"  # "reported" (news or IMD release) or "daily" (archive)
+    series: str = "unstated"  # which thermometer, where the source says
 
 
 @dataclass(frozen=True)
@@ -62,3 +63,18 @@ class ReplayNight:
     sown: str
     label: str
     farmer: str
+
+
+@dataclass(frozen=True)
+class Field:
+    """One farmer's field. `crop`: vegetable, mustard, potato or nursery.
+    `sown`: before_dussehra, dussehra_diwali, after_diwali or unknown."""
+
+    id: str
+    name: str
+    lat: float
+    lon: float
+    crop: str
+    sown: str = "unknown"
+    low_lying: bool = False
+    place_id: str | None = None

@@ -19,8 +19,13 @@ def load_places() -> dict[str, Place]:
     return {key: Place(id=key, **value) for key, value in raw.items()}
 
 
-def load_stations() -> list[StationNight]:
-    """Reported frost nights: readings taken from news and IMD releases."""
+def load_stations(include_unconfirmed: bool = False) -> list[StationNight]:
+    """Reported frost nights: readings taken from news and IMD releases.
+
+    Each row was re-read at its source on 17 Dec 2026. Rows whose date could not
+    be pinned down, or whose measurer is unofficial, are kept in the file for
+    the record but are not used unless asked for.
+    """
     with (DATA_DIR / "stations.csv").open(encoding="utf-8", newline="") as handle:
         return [
             StationNight(
@@ -29,8 +34,10 @@ def load_stations() -> list[StationNight]:
                 minimum_c=float(row["minimum_c"]),
                 source_url=row["source_url"],
                 kind="reported",
+                series=row["series"],
             )
             for row in csv.DictReader(handle)
+            if include_unconfirmed or row["status"] == "confirmed"
         ]
 
 

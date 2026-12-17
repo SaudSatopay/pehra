@@ -1,8 +1,12 @@
 """A place's memory: how far its thermometer falls below the forecast.
 
-The gap is forecast minimum minus station minimum, both at screen height, on
-clear and calm nights. It is the weather model's local error and nothing else.
-Cold pockets such as Fatehpur have a large one; other places have almost none.
+The gap is forecast minimum minus station minimum, both at screen height. It is
+the weather model's local error and nothing else. Each place has two: one for
+clear, calm nights, when cold air settles and cold pockets such as Fatehpur
+fall far below the grid, and one for every other night.
+
+Both are measured against day-before forecasts, so their spread already
+contains the forecast's own error. It must not be added again.
 """
 
 from __future__ import annotations
@@ -21,6 +25,8 @@ MIN_SD = 1.0  # a few agreeing nights do not make a certainty
 SINGLE_NIGHT_SD = 2.0
 PRIOR_MIN_SD = 2.0
 FALLBACK_PRIOR = (3.0, 2.5)  # used only when nothing at all has been calibrated
+MIN_OTHER_NIGHTS = 3  # fewer cloudy or windy nights than this and the place borrows the pool's
+FALLBACK_OTHER = (0.5, 1.5)
 
 
 @dataclass(frozen=True)
@@ -31,23 +37,48 @@ class PlaceMemory:
     gap_clear_mean: float
     gap_clear_sd: float
     n: int  # clear, calm nights behind the numbers; 0 means "learning"
+    gap_other_mean: float = FALLBACK_OTHER[0]  # cloudy or windy nights
+    gap_other_sd: float = FALLBACK_OTHER[1]
+    n_other: int = 0
+
+
+def _spread(values: list[float]) -> float:
+    return max(stdev(values), MIN_SD) if len(values) >= 2 else SINGLE_NIGHT_SD
 
 
 def fit_memory(pairs: Iterable[tuple[NightForecast, StationNight]],
                places: dict[str, Place]) -> dict[str, PlaceMemory]:
-    """Learn each place's gap from (day-before forecast, station reading) pairs."""
-    gaps: dict[str, list[float]] = defaultdict(list)
+    """Learn each place's gaps from (day-before forecast, station reading) pairs."""
+    clear: dict[str, list[float]] = defaultdict(list)
+    other: dict[str, list[float]] = defaultdict(list)
+    seen: set[tuple[str, object]] = set()
     for forecast, station in pairs:
+        key = (forecast.place_id, station.morning_of)
         summary = summarise(forecast)
-        if summary is None or not is_clear_calm(summary):
+        if summary is None or key in seen:
             continue
-        gaps[forecast.place_id].append(summary.forecast_min - station.minimum_c)
+        seen.add(key)
+        bucket = clear if is_clear_calm(summary) else other
+        bucket[forecast.place_id].append(summary.forecast_min - station.minimum_c)
+
+    own_other = {p: v for p, v in other.items() if len(v) >= MIN_OTHER_NIGHTS}
+    if own_other:
+        pooled_other = (fmean(fmean(v) for v in own_other.values()),
+                        fmean(_spread(v) for v in own_other.values()))
+    else:
+        pooled_other = FALLBACK_OTHER
+
     memories = {}
-    for place_id, values in gaps.items():
-        spread = max(stdev(values), MIN_SD) if len(values) >= 2 else SINGLE_NIGHT_SD
+    for place_id, values in clear.items():
         place = places[place_id]
+        if place_id in own_other:
+            cloudy = own_other[place_id]
+            other_mean, other_sd, n_other = fmean(cloudy), _spread(cloudy), len(cloudy)
+        else:
+            (other_mean, other_sd), n_other = pooled_other, 0
         memories[place_id] = PlaceMemory(
-            place_id, place.lat, place.lon, round(fmean(values), 2), round(spread, 2), len(values)
+            place_id, place.lat, place.lon, round(fmean(values), 2), round(_spread(values), 2),
+            len(values), round(other_mean, 2), round(other_sd, 2), n_other,
         )
     return memories
 
@@ -57,10 +88,14 @@ def prior_memory(memories: dict[str, PlaceMemory]) -> PlaceMemory:
     means = [m.gap_clear_mean for m in memories.values()]
     if not means:
         mean, spread = FALLBACK_PRIOR
+        other_mean, other_sd = FALLBACK_OTHER
     else:
         mean = fmean(means)
         spread = max(pstdev(means) if len(means) >= 2 else 0.0, PRIOR_MIN_SD)
-    return PlaceMemory("prior", 0.0, 0.0, round(mean, 2), round(spread, 2), 0)
+        other_mean = fmean(m.gap_other_mean for m in memories.values())
+        other_sd = max(fmean(m.gap_other_sd for m in memories.values()), FALLBACK_OTHER[1])
+    return PlaceMemory("prior", 0.0, 0.0, round(mean, 2), round(spread, 2), 0,
+                       round(other_mean, 2), round(other_sd, 2), 0)
 
 
 def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

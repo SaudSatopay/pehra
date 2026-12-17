@@ -25,6 +25,15 @@ def test_every_station_row_has_a_source():
         assert row.source_url.startswith("https://"), row
 
 
+def test_unconfirmed_rows_are_kept_but_not_used():
+    used = store.load_stations()
+    everything = store.load_stations(include_unconfirmed=True)
+    assert len(everything) > len(used)
+    dropped = {(r.place_id, r.morning_of.isoformat()) for r in everything} - {
+        (r.place_id, r.morning_of.isoformat()) for r in used}
+    assert ("fatehpur", "2026-01-11") in dropped  # an unofficial reading
+
+
 def test_station_rows_name_known_places():
     places = store.load_places()
     for row in store.load_stations():

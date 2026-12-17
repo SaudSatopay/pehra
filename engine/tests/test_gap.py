@@ -3,7 +3,6 @@
 from datetime import date, timedelta
 
 import pytest
-from test_night import make_night
 
 from pehra import store
 from pehra.gap import (
@@ -15,6 +14,7 @@ from pehra.gap import (
 )
 from pehra.models import Place, StationNight
 from pehra.openmeteo import parse_previous_runs
+from test_night import make_night
 
 PLACES = {
     "a": Place("a", "A", "अ", "X", 28.0, 75.0),
@@ -96,6 +96,31 @@ def test_fatehpur_gap_from_december_2024():
             evening = row.morning_of - timedelta(days=1)
             payload = store.load_recorded("fatehpur", evening)
             pairs.append((parse_previous_runs(payload, "fatehpur", evening), row))
-    assert len(pairs) >= 2
+    assert len(pairs) >= 4
     memory = fit_memory(pairs, places)["fatehpur"]
-    assert 7.5 <= memory.gap_clear_mean <= 9.0
+    # Four verified nights: the forecast ran 4 to 9 degrees too warm on each.
+    assert 6.0 <= memory.gap_clear_mean <= 9.0
+    assert memory.gap_clear_sd >= 1.0
+
+
+def test_other_nights_have_their_own_gap():
+    clear = [pair("a", date(2025, 1, d), 7.0, 1.0) for d in (1, 2, 3)]
+    cloudy = [pair("a", date(2025, 1, d), 7.0, 5.0, cloud=90.0) for d in (4, 5, 6)]
+    memory = fit_memory([*clear, *cloudy], PLACES)["a"]
+    assert memory.gap_clear_mean == pytest.approx(6.0)
+    assert memory.gap_other_mean == pytest.approx(2.0)
+    assert memory.n_other == 3
+
+
+def test_place_without_cloudy_nights_borrows_the_pooled_other_gap():
+    a_clear = [pair("a", date(2025, 1, d), 7.0, 1.0) for d in (1, 2, 3)]
+    b_clear = [pair("b", date(2025, 1, d), 7.0, 4.0) for d in (1, 2, 3)]
+    b_cloudy = [pair("b", date(2025, 1, d), 7.0, 5.0, cloud=90.0) for d in (4, 5, 6)]
+    memories = fit_memory([*a_clear, *b_clear, *b_cloudy], PLACES)
+    assert memories["a"].n_other == 0
+    assert memories["a"].gap_other_mean == pytest.approx(memories["b"].gap_other_mean)
+
+
+def test_duplicate_readings_for_one_morning_count_once():
+    one = pair("a", date(2025, 1, 1), 7.0, 1.0)
+    assert fit_memory([one, one, one], PLACES)["a"].n == 1
