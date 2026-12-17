@@ -1,0 +1,43 @@
+.lantern {
+  color: var(--khadiya);
+  overflow: visible;
+  flex: none;
+}
+
+.lantern__glass {
+  fill: rgb(246 241 228 / 0.06);
+}
+
+.lantern__flame {
+  fill: none;
+}
+
+.lantern--lit .lantern__glass {
+  fill: rgb(242 162 12 / 0.3);
+  stroke: var(--kesar);
+}
+
+.lantern--lit .lantern__flame {
+  fill: var(--sarson);
+  stroke: var(--kesar);
+}
+
+.lantern__glow {
+  fill: var(--kesar);
+  opacity: 0.28;
+  filter: blur(7px);
+  transform-origin: 24px 34px;
+  animation: lantern-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes lantern-breathe {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.36;
+    transform: scale(1.06);
+  }
+}
