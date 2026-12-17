@@ -16,6 +16,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "backend"))
 
 import boto3  # noqa: E402
+
 import seed  # noqa: E402
 from handlers.world import World  # noqa: E402
 

@@ -16,8 +16,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "backend"))
 
-import audio  # noqa: E402
 import boto3  # noqa: E402
+
+import audio  # noqa: E402
 
 
 def main() -> None:

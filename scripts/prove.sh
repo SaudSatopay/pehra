@@ -10,7 +10,7 @@ fi
 
 if [ -f "$root/backend/pyproject.toml" ]; then
   echo "== backend: lint and tests"
-  (cd "$root/backend" && uv run ruff check . && uv run pytest -q)
+  (cd "$root/backend" && uv run ruff check . ../scripts && uv run pytest -q)
 fi
 
 if [ -f "$root/web/package.json" ]; then

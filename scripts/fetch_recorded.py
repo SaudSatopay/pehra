@@ -50,7 +50,8 @@ WINTER_2024_25 = (
 
 # (api, place, start, end)
 FETCHES: list[tuple[str, str, str, str]] = (
-    [("previous_runs", p, *DEC_2024) for p in ("fatehpur", "sikar", "narnaul", "bathinda", "pilani")]
+    [("previous_runs", p, *DEC_2024)
+     for p in ("fatehpur", "sikar", "narnaul", "bathinda", "pilani")]
     + [("previous_runs", p, *w) for p in ("churu", "hisar") for w in WINTER_2024_25]
     + [
         ("previous_runs", p, *JAN_2026)
