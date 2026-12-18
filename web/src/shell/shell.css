@@ -37,7 +37,7 @@
 .masthead__name {
   font-size: var(--step-2);
   font-weight: 800;
-  font-stretch: 118%;
+  font-stretch: 100%;
   letter-spacing: 0.01em;
   line-height: 1;
   text-shadow: 0 1px 10px rgb(10 14 36 / 0.7);

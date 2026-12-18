@@ -19,7 +19,7 @@
 
 .night__head h1 {
   font-size: var(--step-2);
-  font-stretch: 118%;
+  font-stretch: 100%;
   font-weight: 800;
 }
 
@@ -90,7 +90,7 @@ button.night__lantern {
 
 .stamp strong {
   font-size: var(--step-0);
-  font-stretch: 112%;
+  font-stretch: 100%;
   font-weight: 800;
 }
 
@@ -150,7 +150,7 @@ button.night__lantern {
 .readout__value {
   font-size: var(--step-1);
   font-weight: 700;
-  font-stretch: 108%;
+  font-stretch: 100%;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -367,7 +367,7 @@ button.night__lantern {
 .verdict {
   font-size: var(--step-4);
   font-weight: 800;
-  font-stretch: 122%;
+  font-stretch: 100%;
   line-height: 1.05;
 }
 
@@ -395,7 +395,7 @@ button.night__lantern {
 .dawn {
   font-size: var(--step-2);
   font-weight: 700;
-  font-stretch: 112%;
+  font-stretch: 100%;
   line-height: 1.2;
   padding-left: 0.7rem;
   border-left: 5px solid var(--chalk-soft);
@@ -463,7 +463,7 @@ button.night__lantern {
 
 .strip a strong {
   font-size: var(--step-0);
-  font-stretch: 110%;
+  font-stretch: 100%;
 }
 
 .strip a[aria-current='page'] {

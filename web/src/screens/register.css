@@ -13,7 +13,7 @@
   margin: 0 0 var(--gap-2);
   font-size: var(--step-4);
   line-height: 1.05;
-  font-stretch: 112%;
+  font-stretch: 100%;
 }
 
 .register__note {

@@ -21,6 +21,15 @@ The problem itself (crop losses, official warning wording, the end of the distri
 
 [Anek Devanagari and Anek Latin](https://github.com/EkType/Anek), by the Anek Project Authors, under the SIL Open Font License 1.1 (no reserved font name). Taken from the `@fontsource-variable` packages and cut by `web/scripts/subset_fonts.py` to the weights, widths and characters Pehra uses; the licence is in `web/src/assets/fonts/OFL.txt`.
 
+## Motion libraries
+
+Loaded only by the site's own pages (the first page for now), after the page has drawn, and never by a farmer's page; nothing loads when the reader asks for reduced motion.
+
+| Library | Used for | Licence |
+|---|---|---|
+| [GSAP](https://gsap.com/) 3.15 with ScrollTrigger and DrawSVGPlugin | Drawing the chalk pictures line by line, tying the score's knots, unrolling the printed border | [GSAP Standard "no charge" licence](https://gsap.com/standard-license) |
+| [Lenis](https://github.com/darkroomengineering/lenis) 1.3 | Even, smooth scrolling of the long first page | MIT |
+
 ## Services
 
 - **Amazon Polly**, voice Kajal (neural, Hindi), speaks every message and every spoken label.
