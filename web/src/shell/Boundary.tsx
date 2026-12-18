@@ -6,15 +6,26 @@ import { Component } from 'react'
 import type { ReactNode } from 'react'
 import { useSay } from '../audio/say'
 import { useLang } from '../i18n/lang'
+import { isStalePiece, mayOpenFresh, openFreshOnce } from './stale'
 
-export class Boundary extends Component<{ children: ReactNode }, { broken: boolean }> {
-  state = { broken: false }
+type State = { broken: boolean; freshening: boolean }
 
-  static getDerivedStateFromError() {
-    return { broken: true }
+export class Boundary extends Component<{ children: ReactNode }, State> {
+  state: State = { broken: false, freshening: false }
+
+  // A piece of an older copy of the site that is gone: open fresh once (src/shell/stale.ts).
+  static getDerivedStateFromError(error: unknown): State {
+    return { broken: true, freshening: isStalePiece(error) && mayOpenFresh() }
+  }
+
+  componentDidCatch(error: unknown) {
+    if (this.state.freshening && isStalePiece(error) && !openFreshOnce()) {
+      this.setState({ freshening: false })
+    }
   }
 
   render() {
+    if (this.state.freshening) return null
     return this.state.broken ? <Broken /> : this.props.children
   }
 }

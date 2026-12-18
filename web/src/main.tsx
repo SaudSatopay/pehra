@@ -6,8 +6,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { armOnFirstTouch } from './audio/player'
+import { watchStaleBuild } from './shell/stale'
 
 armOnFirstTouch()
+watchStaleBuild()
 
 // With no network, the farmer's page still opens: the service worker keeps its files (src/sw.ts).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
