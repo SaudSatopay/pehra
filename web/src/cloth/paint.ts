@@ -40,12 +40,6 @@ function knot(
   ctx.translate(x, y)
   ctx.rotate(turn)
   ctx.fillStyle = pale
-  if (alpha > 0.35) {
-    ctx.globalAlpha = alpha * 0.16
-    ctx.beginPath()
-    ctx.roundRect(-side * 0.95, -side * 0.95, side * 1.9, side * 1.9, side * 0.6)
-    ctx.fill()
-  }
   ctx.globalAlpha = alpha
   ctx.beginPath()
   ctx.roundRect(-side / 2, -side / 2, side, side, side * 0.3)
@@ -58,6 +52,72 @@ function knot(
     ctx.fill()
   }
   ctx.restore()
+}
+
+/** A block-printed buti: eight petals round a seed, as a carved wooden block leaves it on cloth.
+    The seed is a second, separate print, so it sits a hair off the flower. */
+function buti(
+  ctx: CanvasRenderingContext2D, x: number, y: number, r: number, turn: number,
+  ink: string, seed: string | null, alpha: number,
+) {
+  if (alpha <= 0.01 || r <= 0.6) return
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.rotate(turn)
+  ctx.globalAlpha = alpha
+  ctx.fillStyle = ink
+  for (let i = 0; i < 8; i += 1) {
+    const a = (i * Math.PI) / 4
+    ctx.beginPath()
+    ctx.ellipse(Math.cos(a) * r * 0.56, Math.sin(a) * r * 0.56, r * 0.44, r * (i % 2 ? 0.17 : 0.22), a, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  if (seed) {
+    ctx.fillStyle = seed
+    ctx.beginPath()
+    ctx.arc(r * 0.06, -r * 0.05, r * 0.2, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  ctx.restore()
+}
+
+/** An eight-pointed tara, the star of an ajrakh block. */
+function tara(
+  ctx: CanvasRenderingContext2D, x: number, y: number, r: number, turn: number,
+  ink: string, seed: string | null, alpha: number,
+) {
+  if (alpha <= 0.01 || r <= 0.6) return
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.rotate(turn)
+  ctx.globalAlpha = alpha
+  ctx.fillStyle = ink
+  ctx.beginPath()
+  for (let i = 0; i < 16; i += 1) {
+    const a = (i * Math.PI) / 8
+    const reach = i % 2 ? r * 0.42 : r
+    ctx.lineTo(Math.cos(a) * reach, Math.sin(a) * reach)
+  }
+  ctx.closePath()
+  ctx.fill()
+  if (seed) {
+    ctx.fillStyle = seed
+    ctx.beginPath()
+    ctx.arc(-r * 0.05, r * 0.06, r * 0.22, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  ctx.restore()
+}
+
+/** One dana: the smallest dot of the printed trellis. */
+function dana(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, ink: string, alpha: number) {
+  if (alpha <= 0.01 || r <= 0.3) return
+  ctx.globalAlpha = alpha
+  ctx.fillStyle = ink
+  ctx.beginPath()
+  ctx.arc(x, y, r, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.globalAlpha = 1
 }
 
 /** A steady pseudo-random number for the thing at (i, j). */
@@ -76,13 +136,31 @@ export function paintCloth(
   ctx.globalAlpha = 1
   ctx.globalCompositeOperation = 'source-over'
 
-  // The dyed ground.
-  const ground = ctx.createLinearGradient(0, 0, 0, fieldY)
-  ground.addColorStop(0, css(bands.top))
-  ground.addColorStop(0.5, css(bands.mid))
-  ground.addColorStop(1, css(bands.low))
-  ctx.fillStyle = ground
-  ctx.fillRect(0, 0, width, fieldY)
+  // The dyed ground, dipped band by band: each dip leaves a hard, wavering tide-mark where the
+  // indigo stopped climbing the cloth, so the sky changes in steps, never in a smooth wash.
+  const dips = 9
+  for (let k = 0; k < dips; k += 1) {
+    const top = (k / dips) * fieldY
+    const colour = groundAt(bands, (k + 0.5) / dips)
+    const edge = (x: number) =>
+      k === 0 ? 0 : top + Math.sin(x * 0.017 + k * 1.7) * 3.2 + Math.sin(x * 0.053 + k * 0.9) * 1.4
+    ctx.beginPath()
+    ctx.moveTo(0, edge(0))
+    for (let x = 12; x < width + 12; x += 12) ctx.lineTo(x, edge(x))
+    ctx.lineTo(width, fieldY)
+    ctx.lineTo(0, fieldY)
+    ctx.closePath()
+    ctx.fillStyle = css(colour)
+    ctx.fill()
+    if (k > 0) {
+      ctx.beginPath()
+      ctx.moveTo(0, edge(0))
+      for (let x = 12; x < width + 12; x += 12) ctx.lineTo(x, edge(x))
+      ctx.strokeStyle = css(mix(colour, KAJAL, 0.35), 0.55)
+      ctx.lineWidth = 1.3
+      ctx.stroke()
+    }
+  }
 
   // The field: the border band of the veil, in red earth.
   const earth = mix(mix(GERU_DEEP, KAJAL, 0.58 * dark), bands.low, 0.1)
@@ -101,18 +179,21 @@ export function paintCloth(
   }
 
   if (look.lit) {
+    // Lamplight falls on the ground round the lantern, not across the sky.
     const cx = look.lanternX * width
-    const reach = Math.max(width * 0.6, height * 0.48)
-    const light = ctx.createRadialGradient(cx, fieldY, 0, cx, fieldY, reach)
-    light.addColorStop(0, css(KESAR, 0.42))
-    light.addColorStop(0.35, css(KESAR, 0.14))
+    const reach = Math.max(width * 0.32, 120)
+    ctx.save()
+    ctx.translate(cx, fieldY + 6)
+    ctx.scale(1, 0.32)
+    const light = ctx.createRadialGradient(0, 0, 0, 0, 0, reach)
+    light.addColorStop(0, css(KESAR, 0.34))
+    light.addColorStop(0.5, css(KESAR, 0.1))
     light.addColorStop(1, css(KESAR, 0))
     ctx.globalCompositeOperation = 'screen'
     ctx.fillStyle = light
-    ctx.fillRect(0, 0, width, height)
-    ctx.globalCompositeOperation = 'source-over'
+    ctx.fillRect(-reach, -reach, reach * 2, reach * 2)
+    ctx.restore()
   }
-
   // The colours each row of knots needs, worked out once per row.
   const pale: string[] = []
   const heart: string[] = []
@@ -135,26 +216,30 @@ export function paintCloth(
     const x = dot.x * width
     const reached = smoothstep(0, 1, (frontY - y) / soft + (dot.order - 0.5) * 0.8)
     if (dot.kind === 'trellis') {
-      knot(ctx, x, y, unit * (0.25 + 0.07 * reached) * dot.size, dot.turn,
-        pale[dot.row], reached > 0.4 ? heart[dot.row] : null, 0.17 + 0.7 * reached)
+      // The printer's trellis: a fine line of dana, faint until the cold reaches it.
+      if (dot.order < 0.3 && reached < 0.5) continue
+      dana(ctx, x, y, unit * (0.05 + 0.035 * reached) * dot.size, pale[dot.row], 0.12 + 0.6 * reached)
     } else if (dot.kind === 'star') {
       const out = dark * smoothstep(dot.order * 0.6, dot.order * 0.6 + 0.4, dark)
       const colour = reached > 0.5 ? pale[dot.row] : star[dot.row]
-      knot(ctx, x, y, unit * (0.36 + 0.06 * reached) * dot.size, dot.turn,
-        colour, heart[dot.row], Math.max(0.2 + 0.72 * out, reached))
+      tara(ctx, x, y, unit * (0.34 + 0.06 * reached) * dot.size, dot.turn,
+        colour, heart[dot.row], Math.max(0.22 + 0.7 * out, reached))
     } else if (dot.kind === 'heart') {
-      knot(ctx, x, y, unit * 0.3 * dot.size, dot.turn, pale[dot.row], heart[dot.row], 0.17 + 0.8 * reached)
-    } else {
-      knot(ctx, x, y, unit * 0.19 * dot.size, dot.turn, pale[dot.row], null, reached * 0.55)
+      // Before the cold it is a ghost of resist; the frost prints it whole.
+      buti(ctx, x, y, unit * (0.3 + 0.06 * reached) * dot.size, dot.turn, pale[dot.row],
+        reached > 0.4 ? heart[dot.row] : null, 0.1 + 0.85 * reached)
+    } else if (reached > 0.6) {
+      dana(ctx, x, y, unit * 0.045 * dot.size, pale[dot.row], (reached - 0.6) * 1.2)
     }
   }
+  ctx.globalAlpha = 1
 
   // The crop: seedlings tied three knots at a time, in rows. Frost turns them white one by one.
   const white = css(KHADIYA)
   const leafNow = css(mix(LEAF, earth, 0.35 * dark))
   const soilHeart = css(mix(earth, KAJAL, 0.3))
-  const across = unit * 1.7
-  const down = Math.max(17, unit * 1.25)
+  const across = unit * 1.25
+  const down = Math.max(17, unit * 0.9)
   const lines = Math.max(1, Math.floor((height - fieldY - 10) / down))
   for (let line = 0; line < lines; line += 1) {
     const y = fieldY + 17 + line * down
@@ -164,7 +249,7 @@ export function paintCloth(
       const bloom = smoothstep(order - 0.08, order + 0.08, look.fieldFrost * 1.08)
       const colour = bloom > 0.5 ? white : leafNow
       const alpha = 0.78 + 0.22 * bloom
-      const side = unit * (0.24 + 0.05 * bloom)
+      const side = unit * (0.15 + 0.04 * bloom)
       const lean = (scatter(i, line + 3) - 0.5) * 0.5
       knot(ctx, x, y + side * 0.9, side * 0.85, lean, colour, null, alpha)
       knot(ctx, x - side * 1.05, y - side * 0.45, side, lean - 0.5, colour, soilHeart, alpha)

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Cloth } from '../cloth/Cloth'
 import { Lantern } from '../cloth/Lantern'
 import { FIRST_NIGHT, PROOF, loadReplay } from '../data/replays'
@@ -72,7 +72,7 @@ type Mark = 'called' | 'heads-up' | 'missed'
 /** One knot per frost night: tied solid when the night was called. */
 function Marks({ marks, label }: { marks: Mark[]; label: string }) {
   return (
-    <div className="marks" role="img" aria-label={label}>
+    <div className="marks" role="img" aria-label={label} data-knots>
       {marks.map((mark, i) => (
         <span key={i} data-mark={mark} />
       ))}
@@ -110,8 +110,24 @@ export function Landing() {
     night.outcome === 'hit' ? 'called' : night.outcome === 'heads_up_frost' ? 'heads-up' : 'missed')
   const plainMarks = frostNights.map<Mark>((night) => (night.baseline_outcome === 'hit' ? 'called' : 'missed'))
 
+  const pageRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const page = pageRef.current
+    if (!page) return
+    let undo: (() => void) | undefined
+    let gone = false
+    import('../motion/craft')
+      .then(({ craft }) => craft(page))
+      .then((stop) => (gone ? stop() : (undo = stop)))
+      .catch(() => {})
+    return () => {
+      gone = true
+      undo?.()
+    }
+  }, [])
+
   return (
-    <article className="landing">
+    <article className="landing" ref={pageRef}>
       <section className="hero">
         <div className="hero__words">
           <p className="hero__dateline">{t('landing.dateline', { date: longDate(headline.evening, lang) })}</p>
@@ -163,10 +179,11 @@ export function Landing() {
       </section>
 
       <section className="wall">
+        <span className="wall__border wall__border--top" data-unroll aria-hidden="true" />
         <h2>{t('how.title')}</h2>
         <ol className="steps" role="list" aria-label={t('how.title')}>
           {STEPS.map((picture, i) => (
-            <li key={picture}>
+            <li key={picture} data-chalk>
               <Picture name={picture} size={104} framed />
               <div>
                 <Count n={i + 1} />
@@ -176,6 +193,7 @@ export function Landing() {
             </li>
           ))}
         </ol>
+        <span className="wall__border wall__border--foot" data-unroll aria-hidden="true" />
       </section>
 
       <section className="score">

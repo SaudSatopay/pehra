@@ -480,3 +480,94 @@
   }
 
 }
+
+/* ── Craft layer ────────────────────────────────────────────────────────────────
+   Block-printed cloth, not glow: a hand-woven grain under the whole page, a kangura border
+   (the stepped merlon of a Shekhawati wall and an ajrakh selvedge) printed in chalk, and the
+   headline sewn with the chart's two threads. */
+.landing {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .89 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgb(246 241 228 / 0.012) 0 1px, transparent 1px 3px),
+    var(--kajal);
+}
+
+.landing h2 {
+  font-size: clamp(var(--step-3), 6vw, var(--step-4));
+  font-stretch: 100%;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.04;
+}
+
+:lang(hi) .landing h2 {
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+
+.hero h1 {
+  font-size: clamp(2.05rem, 9.4vw, 4.75rem);
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+}
+
+:lang(hi) .hero h1 {
+  letter-spacing: 0;
+}
+
+/* Each sentence is sewn with its own thread: the forecast in pale indigo, the thermometer in
+   saffron, exactly as the two threads run across the cloth beside it. */
+.hero h1 span {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.16em;
+  text-decoration-skip-ink: none;
+  text-decoration-color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.hero h1 .hero__station {
+  margin-top: 0.12em;
+}
+
+.hero__promise {
+  color: var(--chalk-soft);
+  max-width: 26ch;
+}
+
+/* The wall: flat ochre, block-printed with a faint dabu buti, framed by a printed kangura. */
+.wall {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23f6f1e4' fill-opacity='.075'%3E%3Ccircle cx='14' cy='9.5' r='3.2'/%3E%3Ccircle cx='14' cy='18.5' r='3.2'/%3E%3Ccircle cx='9.5' cy='14' r='3.2'/%3E%3Ccircle cx='18.5' cy='14' r='3.2'/%3E%3Ccircle cx='42' cy='42' r='1.7'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--geru-deep);
+  padding-block: calc(var(--gap-5) + 22px);
+}
+
+.wall::before,
+.wall::after {
+  content: none;
+}
+
+.wall__border {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath fill='%23f6f1e4' d='M0 13h3v-3h3V7h3V4h6v3h3v3h3v3h3v3H0z'/%3E%3Ccircle cx='12' cy='1.7' r='1.5' fill='%23f2a20c'/%3E%3C/svg%3E") 0 0 / 24px 16px repeat-x;
+}
+
+.wall__border--top {
+  top: 10px;
+}
+
+.wall__border--foot {
+  bottom: 10px;
+  transform: scaleY(-1);
+}
+
+.steps h3 {
+  font-stretch: 100%;
+  font-weight: 650;
+}

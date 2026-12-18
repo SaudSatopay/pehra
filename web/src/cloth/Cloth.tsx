@@ -75,9 +75,9 @@ export function Cloth({
   const shownField = fieldFrost * Math.max(0, (eased - 0.6) / 0.4)
 
   const assets = useMemo(() => {
-    // One knot spacing for a phone, a little wider on a big screen; rows at half that, so the
+    // One block's repeat for a phone, a little wider on a big screen; rows at half that, so the
     // trellis makes square diamonds.
-    const unit = Math.min(22, Math.max(15, size.width / 40))
+    const unit = Math.min(34, Math.max(24, size.width / 24))
     const cols = Math.max(12, Math.round(size.width / unit))
     const rows = Math.max(16, Math.round(size.height / (unit / 2)))
     return { dots: dotLattice(seed, rows, cols), rows, cols }
