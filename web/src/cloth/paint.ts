@@ -1,11 +1,11 @@
-/* Paints the night as a length of tie-dyed cloth.
-   Sky: an indigo ground whose horizon takes the colour of the hour. Knots: a trellis of resist
-   dots, faint until the cold reaches them, then white. Stars: the knot at the heart of each
-   diamond, dyed yellow. Field: the border band at the foot of the cloth, with the crop tied
-   into it three knots to a seedling. */
+/* Paints the night as a length of dyed and block-printed cloth.
+   Sky: an indigo ground printed indigo on indigo with keri, by hand. Stars: a few small resist
+   knots. The hour's colour (madder, ochre) is printed only in the border at the horizon, the way
+   a sari's pallu carries it. Field: the band at the foot of the cloth, the crop tied into it three
+   knots to a seedling. White is kept for frost alone. */
 
 import type { Dot } from './lattice'
-import { css, darkness, groundAt, mix, skyBands, smoothstep } from './sky'
+import { css, darkness, mix, skyBands, smoothstep } from './sky'
 import type { RGB } from './sky'
 
 export type ClothLook = {
@@ -27,6 +27,10 @@ const GERU: RGB = [181, 83, 46]
 const KESAR: RGB = [242, 162, 12]
 const STAR: RGB = [240, 214, 112] // a knot dipped in turmeric before the indigo
 const LEAF: RGB = [176, 208, 128]
+const NEEL: RGB = [16, 26, 74] // the indigo vat
+const PRINT: RGB = [104, 124, 196] // indigo printed over indigo: a shade, not a colour
+const FROST_BLUE: RGB = [150, 170, 200] // the print where the cold has come: greyer, never white
+const MADDER: RGB = [150, 46, 38] // al, the madder red of a printed border
 
 export const BORDER = 26 // the tied border along the top edge, in px
 
@@ -54,62 +58,36 @@ function knot(
   ctx.restore()
 }
 
-/** A block-printed buti: eight petals round a seed, as a carved wooden block leaves it on cloth.
-    The seed is a second, separate print, so it sits a hair off the flower. */
-function buti(
-  ctx: CanvasRenderingContext2D, x: number, y: number, r: number, turn: number,
-  ink: string, seed: string | null, alpha: number,
+/** A keri (mango, the paisley of every dabu block): a teardrop whose tip curls over. */
+function keri(
+  ctx: CanvasRenderingContext2D, x: number, y: number, r: number, turn: number, flip: boolean,
+  ink: string, alpha: number,
 ) {
-  if (alpha <= 0.01 || r <= 0.6) return
+  if (alpha <= 0.01 || r <= 0.8) return
   ctx.save()
   ctx.translate(x, y)
   ctx.rotate(turn)
-  ctx.globalAlpha = alpha
-  ctx.fillStyle = ink
-  for (let i = 0; i < 8; i += 1) {
-    const a = (i * Math.PI) / 4
-    ctx.beginPath()
-    ctx.ellipse(Math.cos(a) * r * 0.56, Math.sin(a) * r * 0.56, r * 0.44, r * (i % 2 ? 0.17 : 0.22), a, 0, Math.PI * 2)
-    ctx.fill()
-  }
-  if (seed) {
-    ctx.fillStyle = seed
-    ctx.beginPath()
-    ctx.arc(r * 0.06, -r * 0.05, r * 0.2, 0, Math.PI * 2)
-    ctx.fill()
-  }
-  ctx.restore()
-}
-
-/** An eight-pointed tara, the star of an ajrakh block. */
-function tara(
-  ctx: CanvasRenderingContext2D, x: number, y: number, r: number, turn: number,
-  ink: string, seed: string | null, alpha: number,
-) {
-  if (alpha <= 0.01 || r <= 0.6) return
-  ctx.save()
-  ctx.translate(x, y)
-  ctx.rotate(turn)
+  if (flip) ctx.scale(-1, 1)
   ctx.globalAlpha = alpha
   ctx.fillStyle = ink
   ctx.beginPath()
-  for (let i = 0; i < 16; i += 1) {
-    const a = (i * Math.PI) / 8
-    const reach = i % 2 ? r * 0.42 : r
-    ctx.lineTo(Math.cos(a) * reach, Math.sin(a) * reach)
-  }
+  ctx.moveTo(r * 0.15, -r * 1.05) // the curled tip
+  ctx.bezierCurveTo(r * 0.75, -r * 0.95, r * 0.95, -r * 0.1, r * 0.62, r * 0.45)
+  ctx.bezierCurveTo(r * 0.35, r * 0.95, -r * 0.55, r * 0.98, -r * 0.72, r * 0.35)
+  ctx.bezierCurveTo(-r * 0.9, -r * 0.2, -r * 0.35, -r * 0.55, r * 0.05, -r * 0.5)
+  ctx.bezierCurveTo(r * 0.3, -r * 0.48, r * 0.32, -r * 0.8, r * 0.15, -r * 1.05)
   ctx.closePath()
   ctx.fill()
-  if (seed) {
-    ctx.fillStyle = seed
-    ctx.beginPath()
-    ctx.arc(-r * 0.05, r * 0.06, r * 0.22, 0, Math.PI * 2)
-    ctx.fill()
-  }
+  // The block's carved inner line: a resist left by the wood, so it shows the ground through.
+  ctx.globalCompositeOperation = 'destination-out'
+  ctx.globalAlpha = alpha * 0.55
+  ctx.beginPath()
+  ctx.ellipse(-r * 0.08, r * 0.22, r * 0.34, r * 0.4, 0.5, 0, Math.PI * 2)
+  ctx.fill()
   ctx.restore()
 }
 
-/** One dana: the smallest dot of the printed trellis. */
+/** One dana: the smallest dot of a printed trellis. */
 function dana(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, ink: string, alpha: number) {
   if (alpha <= 0.01 || r <= 0.3) return
   ctx.globalAlpha = alpha
@@ -126,6 +104,61 @@ function scatter(i: number, j: number): number {
   return value - Math.floor(value)
 }
 
+/** The printed border at the horizon, like the pallu of a sari: the hour's dye lives here only. */
+function pallu(
+  ctx: CanvasRenderingContext2D, width: number, top: number, depth: number, ground: RGB, sky: RGB,
+) {
+  const ink = css(mix(ground, KAJAL, 0.5))
+  const rule = css(mix(ground, KESAR, 0.35))
+  ctx.globalAlpha = 1
+  ctx.fillStyle = css(ground)
+  ctx.fillRect(0, top, width, depth)
+  // Kangura: the stepped battlement that every Rajasthani border bites into the field with.
+  const tooth = Math.max(14, depth * 0.62)
+  ctx.beginPath()
+  for (let x = -tooth / 2; x < width + tooth; x += tooth) {
+    const lift = depth * 0.34
+    ctx.moveTo(x, top + 1)
+    ctx.lineTo(x + tooth * 0.2, top + 1)
+    ctx.lineTo(x + tooth * 0.2, top - lift * 0.5)
+    ctx.lineTo(x + tooth * 0.35, top - lift * 0.5)
+    ctx.lineTo(x + tooth * 0.35, top - lift)
+    ctx.lineTo(x + tooth * 0.65, top - lift)
+    ctx.lineTo(x + tooth * 0.65, top - lift * 0.5)
+    ctx.lineTo(x + tooth * 0.8, top - lift * 0.5)
+    ctx.lineTo(x + tooth * 0.8, top + 1)
+  }
+  ctx.fill()
+  // Two printed rules, each a separate pass of the block, so neither is quite straight.
+  ctx.fillStyle = rule
+  ctx.globalAlpha = 0.8
+  ctx.fillRect(0, top + depth * 0.14, width, 1.6)
+  ctx.fillRect(0, top + depth * 0.86 + 0.8, width, 1.6)
+  // Between them a running chain of lozenges and dots, printed dark into the dye.
+  const step = depth * 0.9
+  ctx.fillStyle = ink
+  for (let i = 0, x = step / 2; x < width + step; i += 1, x += step) {
+    const y = top + depth * 0.5 + (scatter(i, 3) - 0.5) * 1.2
+    const s = depth * 0.2
+    ctx.globalAlpha = 0.62 + scatter(i, 9) * 0.3
+    ctx.beginPath()
+    ctx.moveTo(x, y - s)
+    ctx.lineTo(x + s * 0.8, y)
+    ctx.lineTo(x, y + s)
+    ctx.lineTo(x - s * 0.8, y)
+    ctx.closePath()
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(x + step / 2, y, s * 0.28, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  // A thin dark line where the border meets the night, the edge of the dip.
+  ctx.globalAlpha = 0.5
+  ctx.fillStyle = css(mix(sky, KAJAL, 0.4))
+  ctx.fillRect(0, top + depth - 1, width, 1)
+  ctx.globalAlpha = 1
+}
+
 export function paintCloth(
   ctx: CanvasRenderingContext2D, width: number, height: number, look: ClothLook, assets: ClothAssets,
 ) {
@@ -136,12 +169,14 @@ export function paintCloth(
   ctx.globalAlpha = 1
   ctx.globalCompositeOperation = 'source-over'
 
-  // The dyed ground, dipped band by band: each dip leaves a hard, wavering tide-mark where the
-  // indigo stopped climbing the cloth, so the sky changes in steps, never in a smooth wash.
-  const dips = 9
+  // The ground is neel, all night: one indigo, dipped again and again, deepest at the top. Each
+  // dip leaves a wavering tide-mark. The hour's colour does not wash across it; it lives in the
+  // border at the horizon (pallu, below).
+  const neel = mix(bands.top, NEEL, 0.35)
+  const dips = 7
   for (let k = 0; k < dips; k += 1) {
     const top = (k / dips) * fieldY
-    const colour = groundAt(bands, (k + 0.5) / dips)
+    const colour = mix(neel, KAJAL, 0.3 * (1 - k / (dips - 1)))
     const edge = (x: number) =>
       k === 0 ? 0 : top + Math.sin(x * 0.017 + k * 1.7) * 3.2 + Math.sin(x * 0.053 + k * 0.9) * 1.4
     ctx.beginPath()
@@ -156,8 +191,8 @@ export function paintCloth(
       ctx.beginPath()
       ctx.moveTo(0, edge(0))
       for (let x = 12; x < width + 12; x += 12) ctx.lineTo(x, edge(x))
-      ctx.strokeStyle = css(mix(colour, KAJAL, 0.35), 0.55)
-      ctx.lineWidth = 1.3
+      ctx.strokeStyle = css(mix(colour, KAJAL, 0.45), 0.5)
+      ctx.lineWidth = 1.2
       ctx.stroke()
     }
   }
@@ -169,6 +204,74 @@ export function paintCloth(
   soil.addColorStop(1, css(mix(earth, KAJAL, 0.3)))
   ctx.fillStyle = soil
   ctx.fillRect(0, fieldY, width, height - fieldY)
+
+  // The sky's print: keri stamped indigo on indigo by hand, so no two sit quite alike. Some are
+  // pressed hard, some light, some printed twice a hair apart; a few the printer missed.
+  const unit = width / assets.cols
+  const rowHeight = height / assets.rows
+  const frontY = skyTopY + Math.max(0, look.frost) * (fieldY - skyTopY)
+  const soft = rowHeight * 5
+  const depth = Math.min(46, Math.max(22, height * 0.07))
+  const palluTop = fieldY - depth
+  // The jaal: an ogee net, two sinuous lines to a column swinging in turn, as one block prints it.
+  const w = Math.min(48, Math.max(26, width / 12))
+  const h = w * 1.2
+  const netTop = BORDER + 2
+  const tint = (y: number) => {
+    const local = mix(neel, KAJAL, 0.3 * (1 - y / fieldY))
+    // The cold, where it has come, greys the print a little; it never whitens the sky.
+    const reached = smoothstep(0, 1, (frontY - y) / soft)
+    return mix(local, mix(PRINT, FROST_BLUE, reached * 0.6), 0.11 + 0.06 * reached)
+  }
+  ctx.lineWidth = 1.2
+  for (let i = -1; i * w < width + w; i += 1) {
+    const sign = i % 2 === 0 ? 1 : -1
+    ctx.strokeStyle = css(tint(fieldY * 0.5))
+    ctx.globalAlpha = 0.45 + scatter(i, 2) * 0.2
+    ctx.beginPath()
+    for (let y = netTop; y <= palluTop; y += 6) {
+      const x = i * w + (w / 2) * 0.96 * Math.sin((Math.PI * y) / h) * sign + (scatter(i, 4) - 0.5) * 1.5
+      if (y === netTop) ctx.moveTo(x, y)
+      else ctx.lineTo(x, y)
+    }
+    ctx.stroke()
+  }
+  // A keri in each cell of the net, stamped by hand: some pressed hard, some light, some printed
+  // twice a hair apart, a few the printer missed.
+  for (let k = 0; 2 * h * k < palluTop; k += 1) {
+    for (let i = -1; i * w < width + w; i += 1) {
+      // Between lines i and i + 1 the cells open where the two swing apart: half a drop apart.
+      const odd = ((i % 2) + 2) % 2 === 1
+      const y = (odd ? h / 2 : (3 * h) / 2) + 2 * h * k
+      if (y < netTop + h * 0.45 || y > palluTop - h * 0.5) continue
+      const press = scatter(i + 40, k)
+      if (press > 0.95) continue
+      const x = i * w + w / 2 + (scatter(i, k + 5) - 0.5) * 2.5
+      const r = w * 0.5 * (0.92 + scatter(k, i) * 0.12)
+      const turn = 0.18 + (press - 0.5) * 0.12
+      const ink = css(tint(y))
+      keri(ctx, x, y + (scatter(k + 2, i) - 0.5) * 2, r, turn, odd, ink, 0.6 + press * 0.35)
+      if (press > 0.8) keri(ctx, x + 1.6, y - 1.2, r, turn, odd, ink, 0.25)
+      // The knot of the net where its lines meet, under the cell.
+      dana(ctx, x, y + h, w * 0.07, ink, 0.7)
+    }
+  }
+  // Stars: a few small resist knots tied before the dyeing, a little straw left in each.
+  for (const dot of assets.dots) {
+    if (dot.kind !== 'star' || dot.order >= 0.45) continue
+    const y0 = dot.y * height
+    if (y0 < BORDER + 6 || y0 > palluTop - 10) continue
+    const local = mix(neel, KAJAL, 0.3 * (1 - y0 / fieldY))
+    const out = dark * smoothstep(dot.order * 0.8, dot.order * 0.8 + 0.3, dark)
+    knot(ctx, dot.x * width, y0, unit * 0.08 * (0.8 + 0.4 * dot.size), dot.turn,
+      css(mix(STAR, local, 0.3)), null, 0.3 + 0.6 * out)
+  }
+  ctx.globalAlpha = 1
+
+  // The hour's dye, printed as a border at the horizon: madder and ochre at dusk and dawn, a
+  // deeper indigo border in the dark.
+  const dye = mix(bands.low, MADDER, 0.25 * (1 - dark))
+  pallu(ctx, width, palluTop, depth, mix(dye, mix(neel, KAJAL, 0.15), 0.55 * dark), neel)
 
   if (assets.grain) {
     ctx.globalCompositeOperation = 'soft-light'
@@ -194,47 +297,9 @@ export function paintCloth(
     ctx.fillRect(-reach, -reach, reach * 2, reach * 2)
     ctx.restore()
   }
-  // The colours each row of knots needs, worked out once per row.
-  const pale: string[] = []
-  const heart: string[] = []
-  const star: string[] = []
-  for (let row = 0; row < assets.rows; row += 1) {
-    const local = groundAt(bands, ((row + 0.5) / assets.rows) * height / fieldY)
-    pale.push(css(mix(KHADIYA, local, 0.16)))
-    heart.push(css(mix(local, KAJAL, 0.25)))
-    star.push(css(mix(STAR, local, 0.08)))
-  }
 
-  const unit = width / assets.cols
-  const rowHeight = height / assets.rows
-  const frontY = skyTopY + Math.max(0, look.frost) * (fieldY - skyTopY)
-  const soft = rowHeight * 5
-
-  for (const dot of assets.dots) {
-    const y = dot.y * height
-    if (y < BORDER + 5 || y > fieldY - 8) continue
-    const x = dot.x * width
-    const reached = smoothstep(0, 1, (frontY - y) / soft + (dot.order - 0.5) * 0.8)
-    if (dot.kind === 'trellis') {
-      // The printer's trellis: a fine line of dana, faint until the cold reaches it.
-      if (dot.order < 0.3 && reached < 0.5) continue
-      dana(ctx, x, y, unit * (0.05 + 0.035 * reached) * dot.size, pale[dot.row], 0.12 + 0.6 * reached)
-    } else if (dot.kind === 'star') {
-      const out = dark * smoothstep(dot.order * 0.6, dot.order * 0.6 + 0.4, dark)
-      const colour = reached > 0.5 ? pale[dot.row] : star[dot.row]
-      tara(ctx, x, y, unit * (0.34 + 0.06 * reached) * dot.size, dot.turn,
-        colour, heart[dot.row], Math.max(0.22 + 0.7 * out, reached))
-    } else if (dot.kind === 'heart') {
-      // Before the cold it is a ghost of resist; the frost prints it whole.
-      buti(ctx, x, y, unit * (0.3 + 0.06 * reached) * dot.size, dot.turn, pale[dot.row],
-        reached > 0.4 ? heart[dot.row] : null, 0.1 + 0.85 * reached)
-    } else if (reached > 0.6) {
-      dana(ctx, x, y, unit * 0.045 * dot.size, pale[dot.row], (reached - 0.6) * 1.2)
-    }
-  }
-  ctx.globalAlpha = 1
-
-  // The crop: seedlings tied three knots at a time, in rows. Frost turns them white one by one.
+  // The crop: seedlings tied three knots at a time, in rows. White is kept for frost alone: a
+  // plant turns white only when the frost takes it.
   const white = css(KHADIYA)
   const leafNow = css(mix(LEAF, earth, 0.35 * dark))
   const soilHeart = css(mix(earth, KAJAL, 0.3))
@@ -262,25 +327,29 @@ export function paintCloth(
     }
   }
 
-  // The tied border along the top edge: two close rows, the way a veil is finished.
+  // The selvedge along the top edge: a narrow band printed in a deeper indigo.
   ctx.globalAlpha = 1
-  ctx.fillStyle = css(mix(bands.top, KAJAL, 0.5), 0.6)
+  ctx.fillStyle = css(mix(neel, KAJAL, 0.55))
   ctx.fillRect(0, 0, width, BORDER)
-  const count = Math.max(8, Math.round(width / 11))
+  const ink = css(mix(neel, PRINT, 0.2))
+  const count = Math.max(8, Math.round(width / 14))
   for (let i = 0; i < count; i += 1) {
-    const wobble = Math.sin(i * 12.9898) * 0.9
     const x = ((i + 0.5) / count) * width
-    knot(ctx, x, 8 + wobble, 4.2, wobble * 0.3, pale[0], heart[0], 0.9)
-    knot(ctx, x + width / count / 2, 18 - wobble, 4.2, -wobble * 0.3, pale[0], heart[0], 0.9)
+    dana(ctx, x, BORDER * 0.5 + (scatter(i, 1) - 0.5), 2.2, ink, 0.75)
+    dana(ctx, x + width / count / 2, BORDER * 0.5, 1.1, ink, 0.6)
   }
+  ctx.globalAlpha = 0.7
+  ctx.fillStyle = ink
+  ctx.fillRect(0, BORDER - 3, width, 1.2)
 
-  // The edge of the field, where the crop's danger temperature sits: one tight row of knots.
-  ctx.fillStyle = css(mix(GERU, bands.low, 0.2), 0.95)
-  ctx.fillRect(0, fieldY - 1.5, width, 3)
+  // The edge of the field, where the crop's danger temperature sits: one tight row of knots,
+  // earth-coloured until the frost comes, then white.
+  ctx.globalAlpha = 1
+  const edgeKnot = css(mix(mix(GERU, KESAR, 0.3), KHADIYA, look.fieldFrost))
   const edge = Math.max(10, Math.round(width / 9))
   for (let i = 0; i < edge; i += 1) {
     const x = ((i + 0.5) / edge) * width
-    knot(ctx, x, fieldY + Math.sin(i * 7.31) * 0.7, 3.8, Math.sin(i * 3.7) * 0.4, white, soilHeart, 0.95)
+    knot(ctx, x, fieldY + 2 + Math.sin(i * 7.31) * 0.7, 3.8, Math.sin(i * 3.7) * 0.4, edgeKnot, soilHeart, 0.95)
   }
 }
 

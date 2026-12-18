@@ -20,6 +20,19 @@
   padding-top: 3.75rem;
 }
 
+/* On a phone the cloth takes what the words leave of the first screen, but never so much that
+   the night stands on end: at most about square, at most 70% of the screen. */
+@media (max-width: 61.99rem) {
+  .hero {
+    min-height: 0;
+    grid-template-rows: auto auto;
+  }
+
+  .hero__cloth {
+    height: clamp(17rem, 100svh - 26rem, min(70svh, 120vw));
+  }
+}
+
 .hero__words {
   display: grid;
   gap: 0.7rem;
