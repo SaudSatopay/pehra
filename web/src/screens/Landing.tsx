@@ -202,6 +202,7 @@ export function Landing() {
           {t('score.body', { n: tally.nights })} {t('score.frost', { n: tally.frost_nights })}
         </p>
 
+        <div className="score__sum">
         <div className="tally">
           <div className="tally__row">
             <p>
@@ -233,6 +234,7 @@ export function Landing() {
             <strong>{tally.false_alarms}</strong>
           </li>
         </ul>
+        </div>
         <p className="score__firstrun">
           {t('fog.score', { first: firstRun.counts.false_alarm ?? 0, fog: firstRun.changed.length })}
         </p>

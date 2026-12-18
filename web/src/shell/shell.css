@@ -97,3 +97,15 @@
 main:focus {
   outline: none;
 }
+
+/* The site's pages stand on the same cloth as the night: indigo printed on indigo, an ogee jaal
+   of keri as one block leaves it (src/cloth/paint.ts paints the same print on the canvas). The
+   farmer's pages do not use this: they stay plain for the cheapest phones. */
+.printed {
+  min-height: 100svh;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='76'%3E%3Cg fill='none' stroke='rgb(120 140 215 / .09)' stroke-width='1'%3E%3Cpath d='M0 0C20.5 12.7 20.5 25.3 0 38C-20.5 50.7-20.5 63.3 0 76'/%3E%3Cpath d='M64 0C84.5 12.7 84.5 25.3 64 38C43.5 50.7 43.5 63.3 64 76'/%3E%3Cpath d='M32 0C11.5 12.7 11.5 25.3 32 38C52.5 50.7 52.5 63.3 32 76'/%3E%3C/g%3E%3Cg fill='rgb(120 140 215 / .1)'%3E%3Cpath transform='translate(16 57) rotate(10) scale(13)' d='M.15-1.05C.75-.95.95-.1.62.45C.35.95-.55.98-.72.35C-.9-.2-.35-.55.05-.5C.3-.48.32-.8.15-1.05Z'/%3E%3Cpath transform='translate(48 19) rotate(10) scale(-13 13)' d='M.15-1.05C.75-.95.95-.1.62.45C.35.95-.55.98-.72.35C-.9-.2-.35-.55.05-.5C.3-.48.32-.8.15-1.05Z'/%3E%3Ccircle cx='16' cy='19' r='1.6'/%3E%3Ccircle cx='48' cy='57' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 76px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .89 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgb(246 241 228 / 0.012) 0 1px, transparent 1px 3px),
+    #0e1640;
+}

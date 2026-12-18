@@ -24,7 +24,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
         <LangToggle />
       </header>
-      <main id="page" tabIndex={-1}>
+      <main id="page" className="printed" tabIndex={-1}>
         {children}
       </main>
     </>

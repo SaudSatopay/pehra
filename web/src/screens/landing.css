@@ -498,12 +498,6 @@
    Block-printed cloth, not glow: a hand-woven grain under the whole page, a kangura border
    (the stepped merlon of a Shekhawati wall and an ajrakh selvedge) printed in chalk, and the
    headline sewn with the chart's two threads. */
-.landing {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .89 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(0deg, rgb(246 241 228 / 0.012) 0 1px, transparent 1px 3px),
-    var(--kajal);
-}
 
 .landing h2 {
   font-size: clamp(var(--step-3), 6vw, var(--step-4));
@@ -583,4 +577,56 @@
 .steps h3 {
   font-stretch: 100%;
   font-weight: 650;
+}
+
+/* On a wide screen the score sits beside its explanation, the way a ledger keeps the sum in
+   the right-hand column: words on the left, the knots and counts on the right. */
+.score__sum {
+  display: grid;
+  gap: var(--gap-3);
+  justify-self: stretch;
+}
+
+@media (min-width: 62rem) {
+  .score {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-areas:
+      'title title'
+      'body sum'
+      'first sum'
+      'every sum'
+      'link sum'
+      '. sum';
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .score > h2 {
+    grid-area: title;
+  }
+
+  .score > p:nth-of-type(1) {
+    grid-area: body;
+  }
+
+  .score > p:nth-of-type(2) {
+    grid-area: first;
+  }
+
+  .score > p:nth-of-type(3) {
+    grid-area: every;
+  }
+
+  .score > .chalk-button {
+    grid-area: link;
+  }
+
+  .score__sum {
+    grid-area: sum;
+  }
+
+  .score__sum > .tally {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
