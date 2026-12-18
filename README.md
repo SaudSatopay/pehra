@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pehra-rust.vercel.app"><img src="docs/img/banner.png" width="100%" alt="Pehra (पहरा), a night watch that calls farmers before the frost. The night is drawn as dip-dyed indigo cloth block-printed with flowers and stars; the forecast's thread stays high at 7.9°C while the thermometer's thread falls through the printed border into the field at 0.1°C, where the crop has turned white. A saffron lantern stands at the field's edge."></a>
+  <a href="https://pehra-rust.vercel.app"><img src="docs/img/banner.png" width="100%" alt="Pehra (पहरा), a night watch that calls farmers before the frost. The night is drawn as indigo cloth printed indigo on indigo with keri (paisley) in an ogee net and a few small resist-knot stars; the forecast's thread stays high at 7.9°C while the thermometer's thread falls through the madder border printed at the horizon into the field at 0.1°C, where the crop has turned white with frost. A saffron lantern stands at the field's edge."></a>
 </p>
 
 <h3 align="center">A night watch that calls farmers before the frost.<br>पाला पड़ने से पहले किसान को ख़बर करता है।</h3>
@@ -46,7 +46,7 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 
 <table>
   <tr>
-    <td width="60%"><a href="https://pehra-rust.vercel.app"><img src="docs/img/landing.jpg" alt="Pehra's first page: the headline sewn with the chart's two threads, the forecast said 7.9°C in pale indigo and the thermometer read 0.1°C in saffron, beside the night printed as dip-dyed indigo cloth, the forecast's thread staying high and Pehra's estimate falling into the field."></a></td>
+    <td width="60%"><a href="https://pehra-rust.vercel.app"><img src="docs/img/landing.jpg" alt="Pehra's first page: the headline sewn with the chart's two threads, the forecast said 7.9°C in pale indigo and the thermometer read 0.1°C in saffron, beside the night printed as indigo cloth with keri in an ogee net and a madder border at the horizon, the forecast's thread staying high and Pehra's estimate falling into the field."></a></td>
     <td width="40%"><a href="https://pehra-rust.vercel.app/#/night/fatehpur-2026-12-13"><img src="docs/img/night.jpg" alt="The replay of 13 December 2026 at Fatehpur: the forecast's thread stays near 8°C while Pehra's estimate falls below the 2°C danger line; beside it the decision, frost tonight, chance 6 in 10, and the numbered reasons."></a></td>
   </tr>
   <tr>
@@ -161,8 +161,8 @@ The site is drawn from the things a Shekhawati night is made of, not from a temp
 
 | | What it is | Why |
 |---|---|---|
-| **The sky** | Indigo cloth, dipped band by band, each band ending in a wavering tide-mark | The hours of the night change in steps, the way dip-dyed cloth does, instead of a smooth gradient |
-| **The stars and the frost** | Block-printed butis: an eight-petal flower in resist and an eight-pointed turmeric *tara*, in a half-drop repeat | The flowers stay a ghost of resist until the cold reaches them; then the frost prints them white, row by row, down to the field |
+| **The sky** | Indigo (*neel*) cloth printed indigo on indigo: *keri* (paisley) in an ogee net, stamped by hand, some pressed hard, some twice a hair apart, a few missed | A dyed textile, not a gradient: the print is low in contrast so the threads read first, and nothing white falls from the sky |
+| **The stars, the hour and the frost** | A few small resist knots for stars; the hour's dye (madder at dusk, ochre at dawn, deep indigo at midnight) printed only in a *pallu* border at the horizon; white kept for frost alone | Dusk and dawn live in the border the way a sari carries its colour, not across the sky; when white appears, it is the frost taking the crop |
 | **The two threads** | A running stitch: pale indigo for the forecast, chalk for Pehra's estimate | The headline is sewn with the same two threads, so the words are the chart's legend |
 | **The field** | Red earth with seedlings tied three knots at a time, behind a printed *kangura* border | Frost turns the crop white one plant at a time; the stepped merlon is the edge of every Shekhawati wall |
 | **The lantern** | A saffron hurricane lantern that lights when Pehra makes the call | The one warm colour on the page means one thing: act tonight |
