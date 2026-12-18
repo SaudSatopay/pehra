@@ -163,3 +163,10 @@
   padding-left: 0.9rem;
   border-left: 2px dashed var(--chalk-faint);
 }
+
+/* Figures are read off plain cloth: the print stops behind a table, as it stops behind a
+   block-printed ledger's ruled columns. */
+.proof table {
+  background: #0e1640;
+  box-shadow: 0 0 0 0.75rem #0e1640;
+}
