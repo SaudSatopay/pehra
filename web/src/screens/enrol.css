@@ -160,7 +160,7 @@
 .choice--unsure {
   min-height: var(--tap);
   background: transparent;
-  border: 2px dashed var(--chalk-faint);
+  border: 1.5px solid rgb(238 231 215 / 0.36);
   font-size: var(--step-0);
 }
 
