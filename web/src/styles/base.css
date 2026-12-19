@@ -158,6 +158,13 @@ button {
   line-height: 1.24;
 }
 
+/* Inside a heading, Hindi keeps the heading's face: the lines the opening headline is split
+   into must not fall back to the text face. */
+.site :is(h1, h2, h3) :lang(hi) {
+  font-family: inherit;
+  line-height: inherit;
+}
+
 .figures {
   font-variant-numeric: lining-nums tabular-nums;
 }

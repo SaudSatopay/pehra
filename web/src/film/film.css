@@ -314,6 +314,8 @@
 }
 
 .film--still .film__beats {
+  flex: 1;
+  max-width: 88rem;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   gap: 2rem 2.5rem;
 }
@@ -426,10 +428,10 @@
 
 @media (min-width: 56.25rem) {
   .film__words {
-    top: 14svh;
-    left: 57%;
+    top: 12svh;
+    left: 50%;
     right: auto;
-    width: min(28rem, 36%);
+    width: min(27rem, 34%);
   }
 
   .film--still .film__words {

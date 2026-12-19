@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pehra-rust.vercel.app"><img src="docs/img/banner.png" width="100%" alt="Pehra (पहरा), a night watch that calls farmers before the frost. The night is drawn as indigo cloth printed indigo on indigo with keri (paisley) in an ogee net and a few small resist-knot stars; the forecast's thread stays high at 7.9°C while the thermometer's thread falls through the madder border printed at the horizon into the field at 0.1°C, where the crop has turned white with frost. A saffron lantern stands at the field's edge."></a>
+  <a href="https://pehra-rust.vercel.app"><img src="docs/img/banner.png" width="100%" alt="Pehra (पहरा), a night watch that calls farmers before the frost. The night of 13 December 2026 at Fatehpur drawn to scale at dawn: the forecast's pale line holds near 8°C while Pehra's stitched estimate falls to the 2°C danger line; the thermometer's reading, 0.1°C, is marked in saffron at 7 AM, and needles of frost have grown on the dark seedlings along the field."></a>
 </p>
 
 <h3 align="center">A night watch that calls farmers before the frost.<br>पाला पड़ने से पहले किसान को ख़बर करता है।</h3>
@@ -46,8 +46,8 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 
 <table>
   <tr>
-    <td width="60%"><a href="https://pehra-rust.vercel.app"><img src="docs/img/landing.jpg" alt="Pehra's first page: the headline sewn with the chart's two threads, the forecast said 7.9°C in pale indigo and the thermometer read 0.1°C in saffron, beside the night printed as indigo cloth with keri in an ogee net and a madder border at the horizon, the forecast's thread staying high and Pehra's estimate falling into the field."></a></td>
-    <td width="40%"><a href="https://pehra-rust.vercel.app/#/night/fatehpur-2026-12-13"><img src="docs/img/night.jpg" alt="The replay of 13 December 2026 at Fatehpur: the forecast's thread stays near 8°C while Pehra's estimate falls below the 2°C danger line; beside it the decision, frost tonight, chance 6 in 10, and the numbered reasons."></a></td>
+    <td width="60%"><a href="https://pehra-rust.vercel.app"><img src="docs/img/landing.jpg" alt="Pehra's first page, the night film: the headline reads the forecast said 7.9°C, the thermometer read 0.1°C, over the indigo night of 13 December 2026 at Fatehpur, with the forecast and Pehra's estimate drawn on a true temperature scale above a row of young plants."></a></td>
+    <td width="40%"><a href="https://pehra-rust.vercel.app/#/night/fatehpur-2026-12-13"><img src="docs/img/night.jpg" alt="The replay of 13 December 2026 at Fatehpur held at dawn: the forecast line stays near 8°C while Pehra's estimate reaches the 2°C danger line, frost stands on the seedlings, the thermometer's 0.1°C is marked, and the verdict reads called, frost came; beside it, the decision and its reasons."></a></td>
   </tr>
   <tr>
     <td align="center"><sub>The first page: one real night, as printed cloth</sub></td>
@@ -61,7 +61,7 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 
 Pehra is built for farmers who may not read.
 
-![Three phone screens in Hindi: tonight's warning, the word पाला (frost) over a drawing of the night sky with buttons to listen, water and cover; the same page after the farmer tapped "done", now a stamp that says the watch goes on, sleep; and the morning question, did frost fall, with two pictured answers.](docs/img/farmer-page.jpg)
+![Three phone screens of the practice page: tonight's warning in Hindi, the word पाला (frost) in frost white over the night sky with frosted seedlings below and buttons to listen, water and cover; the same page after the farmer tapped "done", now a note that the watch goes on, sleep; and the same warning in English.](docs/img/farmer-page.jpg)
 
 - **A voice note** in Hindi (Amazon Polly, voice Kajal): how cold it will get and what to do: water the field in the evening, cover the nursery, leave the hoe for tomorrow.
 - **A page that speaks**: every word and every button on it plays a recorded Hindi clip when tapped. The verdict is one word (पाला, frost) on a drawing of tonight's sky, made as tie-dyed cloth. There is nothing to type, no menu and no scrolling on a 360 × 740 phone screen.
@@ -144,7 +144,7 @@ More detail, including what each function reads and writes, is in [docs/architec
 
 <sub lang="hi">फ़ैसला कैसे होता है</sub>
 
-![The replay of 13 December 2026 at Fatehpur: the forecast's thread stays near 8°C while Pehra's estimate for the field falls below the 2°C danger line; beside it, the decision "Frost tonight, chance 6 in 10" and the numbered reasons.](docs/img/night.jpg)
+![The replay of 13 December 2026 at Fatehpur held at dawn: the forecast line stays near 8°C while Pehra's estimate for the field falls to the 2°C danger line and frost stands on the seedlings; beside it, the decision "Frost tonight, chance 6 in 10" and the numbered reasons.](docs/img/night.jpg)
 
 Plain, tested Python in [engine/](engine/) makes every decision. No language model decides anything.
 
@@ -157,18 +157,18 @@ Plain, tested Python in [engine/](engine/) makes every decision. No language mod
 
 <sub lang="hi">रूप-रंग</sub>
 
-The site is drawn from the things a Shekhawati night is made of, not from a template.
+The site is drawn from one real night, not from a template: every line, dot and label on it is read from a recorded night's file.
 
 | | What it is | Why |
 |---|---|---|
-| **The sky** | Indigo (*neel*) cloth printed indigo on indigo: *keri* (paisley) in an ogee net, stamped by hand, some pressed hard, some twice a hair apart, a few missed | A dyed textile, not a gradient: the print is low in contrast so the threads read first, and nothing white falls from the sky |
-| **The stars, the hour and the frost** | A few small resist knots for stars; the hour's dye (madder at dusk, ochre at dawn, deep indigo at midnight) printed only in a *pallu* border at the horizon; white kept for frost alone | Dusk and dawn live in the border the way a sari carries its colour, not across the sky; when white appears, it is the frost taking the crop |
-| **The two threads** | A running stitch: pale indigo for the forecast, chalk for Pehra's estimate | The headline is sewn with the same two threads, so the words are the chart's legend |
-| **The field** | Red earth with seedlings tied three knots at a time, behind a printed *kangura* border | Frost turns the crop white one plant at a time; the stepped merlon is the edge of every Shekhawati wall |
-| **The lantern** | A saffron hurricane lantern that lights when Pehra makes the call | The one warm colour on the page means one thing: act tonight |
-| **The type** | Anek Devanagari and Anek Latin, at their natural width | One family for both scripts, so Hindi and English sit as equals |
+| **The night film** | The first page plays the night of 13 December 2026 at Fatehpur as the reader scrolls, 4 PM to 9 AM: the forecast and Pehra's estimate on a true temperature scale, the 2°C line at the field's edge, the call at 5:30 PM, and the thermometer's 0.1°C marked at dawn with the 7.8°C it fell below the forecast | The story is the data: a reader sees the gap open, the call go out and the frost come, in the order it happened |
+| **The sky** | Indigo all night; the hour's colour (madder at dusk, ochre at dawn) only at the horizon; a fine grain like cloth | Quiet enough that the lines and the words read first |
+| **Frost** | Needles of ice grown on the seedlings segment by segment, side needles at sixty degrees as frost grows, from the leaf edges that face the sky | White is kept for frost alone: when white appears, it is the frost taking the crop |
+| **Colour** | Deep indigo, warm paper-white for words, pale indigo for the forecast; saffron only for the thermometer's reading and the one thing to press | One warm colour, two meanings at most: what really happened, and what to do |
+| **The type** | Tiro Devanagari Hindi for headings and figures on the visitors' pages; Anek Devanagari and Anek Latin for text and for everything on a farmer's page | Each family carries both scripts, so Hindi and English sit as equals; a farmer's phone never downloads the heading face |
+| **The proof** | Tables in tabular figures, every reported night on one temperature scale beside the 2°C line, the wrong nights listed by name | A data page should look like one: nothing on it is decoration |
 
-Motion is kept for moments that mean something: the night falls once when the page opens, the chalk pictures are drawn line by line as they scroll into view, and the score's knots are tied one after another ([GSAP](https://gsap.com/) with ScrollTrigger and DrawSVG, and [Lenis](https://github.com/darkroomengineering/lenis) for scrolling). These load only on the site's own pages, never on a farmer's page, and not at all when the reader asks for reduced motion. The farmer's page stays at 95 kB of JavaScript and works on 2G.
+Motion is kept for what it explains. The night film follows the reader's scroll ([Lenis](https://github.com/darkroomengineering/lenis) smooths it), the opening headline rises once, line by line, and the drawings of how the watch works draw themselves ([GSAP](https://gsap.com/) with SplitText and DrawSVG). These load only on the site's own pages, never on a farmer's page. When the reader asks for reduced motion, nothing moves: the film is one still picture at dawn with the night's moments listed under it. The farmer's page stays at 99 kB of JavaScript and works on 2G.
 
 ## What is where
 

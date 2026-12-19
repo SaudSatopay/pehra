@@ -21,8 +21,10 @@ import './film.css'
 
 const DECIDED = 30 // 4:30 PM
 const GRADED = 16.5 * 60 // 8:30 AM
-const LABEL_FORECAST = 10 * 60 // where each thread is named: 2 AM
-const LABEL_ESTIMATE = 4 * 60 // and 8 PM
+// Where each line is named: on a wide screen the forecast at 8 PM, above its line, and the
+// estimate at 8 PM, under its range; on a phone the forecast at 2 AM, the estimate at 10 PM.
+const LABEL_FORECAST = 10 * 60
+const LABEL_ESTIMATE = 4 * 60
 
 /** The film's beats, as shares of the scroll. */
 const BEATS = [
@@ -390,12 +392,16 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
               <path className="film__estimate" d={estimatePath} />
             </g>
 
-            <text className="film__label film__label--forecast" data-part="f-label" x={x(LABEL_FORECAST)}
-              y={y(scale.lines.forecast.valueAt(LABEL_FORECAST) ?? 0) - 12} textAnchor="middle">
+            <text className="film__label film__label--forecast" data-part="f-label" x={x(wide ? 4 * 60 : LABEL_FORECAST)}
+              y={y(scale.lines.forecast.valueAt(wide ? 4 * 60 : LABEL_FORECAST) ?? 0) - 12} textAnchor="middle">
               {t(scale.hindsight ? 'series.analysis' : 'series.forecast')}
             </text>
-            <text className="film__label film__label--estimate" data-part="e-label" x={x(LABEL_ESTIMATE)}
-              y={y(scale.lines.low.valueAt(LABEL_ESTIMATE) ?? 0) + 20} textAnchor="middle">
+            <text className="film__label film__label--estimate" data-part="e-label"
+              x={wide ? x(LABEL_ESTIMATE) : x(6 * 60)}
+              y={wide
+                ? y(scale.lines.low.valueAt(LABEL_ESTIMATE) ?? 0) + 20
+                : y(scale.lines.high.valueAt(6 * 60) ?? scale.lines.estimate.valueAt(6 * 60) ?? 0) - 10}
+              textAnchor={wide ? 'middle' : 'start'}>
               {t('readout.estimate')}
             </text>
 
