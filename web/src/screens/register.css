@@ -36,6 +36,14 @@
   font-weight: 640;
 }
 
+/* On a phone the evening is named on its own line, with the two buttons side by side under it. */
+@media (max-width: 40rem) {
+  .register__nights p {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
 .register button,
 .row__page {
   min-height: 2.75rem;
@@ -64,7 +72,7 @@
   gap: var(--gap-3);
   padding: var(--gap-3);
   border: 2px solid var(--kesar);
-  border-radius: 0.6rem;
+  border-radius: 2px;
 }
 
 .register__problem p {
@@ -82,8 +90,9 @@
 
 .board caption {
   text-align: left;
+  font-family: var(--font-display);
   font-size: var(--step-2);
-  font-weight: 700;
+  font-weight: 400;
   padding-bottom: var(--gap-2);
 }
 
@@ -222,7 +231,7 @@
 
 .row__flags li {
   padding: 0.15em 0.6em;
-  border-radius: 1em;
+  border-radius: 2px;
   border: 1px solid var(--chalk-faint);
 }
 

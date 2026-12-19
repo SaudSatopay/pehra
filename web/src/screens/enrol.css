@@ -21,6 +21,11 @@
   color: var(--kesar);
 }
 
+/* The lantern keeps its saffron; the language buttons are in cotton, as on the farmer's page. */
+.enrol__head .lang-toggle {
+  color: var(--khadiya);
+}
+
 .enrol__head h1 {
   flex: 1;
   margin: 0;
