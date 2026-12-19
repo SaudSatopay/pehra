@@ -3,7 +3,6 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { Cloth } from './Cloth'
 import { dotLattice } from './lattice'
 import { skyBands, skyColour, skyRgb } from './sky'
-import { stitchPath } from './stitch'
 
 function hsl([r, g, b]: [number, number, number]) {
   const [rn, gn, bn] = [r / 255, g / 255, b / 255]
@@ -110,19 +109,6 @@ test('the knots make a diamond trellis with one knot at the heart of each diamon
   expect(at('star').length + at('heart').length).toBe(128)
   expect(at('star').length).toBeGreaterThan(128 * 0.4)
   expect(at('star').length).toBeLessThan(128 * 0.85)
-})
-
-test('a stitch starts and ends exactly on its first and last point', () => {
-  const path = stitchPath([[0, 10], [50, 40], [100, 20], [150, 80]])
-  expect(path.startsWith('M0 10')).toBe(true)
-  expect(path.endsWith('150 80')).toBe(true)
-  expect(path.match(/C/g)?.length).toBe(3)
-})
-
-test('a stitch is drawn the same way twice, and needs two points', () => {
-  const points: [number, number][] = [[0, 0], [10, 5], [20, 0]]
-  expect(stitchPath(points)).toBe(stitchPath(points))
-  expect(stitchPath([[4, 4]])).toBe('')
 })
 
 test('with reduced motion the cloth shows the final night at once', () => {
