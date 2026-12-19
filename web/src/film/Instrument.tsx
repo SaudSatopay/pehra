@@ -11,8 +11,10 @@ import { useLang } from '../i18n/lang'
 import type { Field } from './field'
 import { growField } from './field'
 import { drawFrost, frostFor, growFrost } from './frost'
+import type { Placed, Rect } from './labels'
+import { textRect, textWidth } from './labels'
 import type { Box, NightScale } from './scale'
-import { frameFor, NIGHT_MINUTES, nightScale } from './scale'
+import { frameFor, inkOf, nameLines, NIGHT_MINUTES, nightScale } from './scale'
 import { skyAt } from './sky'
 import './film.css'
 
@@ -34,20 +36,17 @@ const Seedlings = memo(function Seedlings({ field, box }: { field: Field; box: B
 })
 
 /** The chart's fixed parts: grid, danger line, the two threads and the range. */
-const Threads = memo(function Threads({ scale, dangerLabel, dangerFrom, dangerHidden, lang, names }: {
-  scale: NightScale; dangerLabel: string; dangerFrom: number; dangerHidden: boolean; lang: 'en' | 'hi'
-  names: { forecast: string; estimate: string }
+const Threads = memo(function Threads({ scale, ticks, dangerLabel, dangerFrom, dangerHidden, lang }: {
+  scale: NightScale; ticks: number[]; dangerLabel: string; dangerFrom: number; dangerHidden: boolean; lang: 'en' | 'hi'
 }) {
   const { box, x, y, threshold } = scale
   const hours = [2, 5, 8, 11, 14, 17].map((h) => h * 60)
-  const ticks = [-5, 0, 5, 10, 15, 20, 25].filter((d) => d <= scale.warmest && y(d) <= box.soil - 4 && y(d) >= box.top - 4)
   const low = Array.from({ length: 69 }, (_, i) => {
     const m = NIGHT_MINUTES * (1 - i / 68)
     return `L${x(m).toFixed(1)},${y(scale.lines.low.valueAt(m) ?? threshold).toFixed(1)}`
   }).join('')
   const high = scale.lines.high.path(x, y)
   const estimatePath = scale.lines.estimate.path(x, y)
-  const labelAt = 8 * 60
   return (
     <>
       <g className="film__grid">
@@ -75,17 +74,23 @@ const Threads = memo(function Threads({ scale, dangerLabel, dangerFrom, dangerHi
       <path className="film__forecast" d={scale.lines.forecast.path(x, y)} />
       <path className="film__estimate-under" d={estimatePath} />
       <path className="film__estimate" d={estimatePath} />
-      <text className="film__label film__label--forecast" x={x(10 * 60)}
-        y={y(scale.lines.forecast.valueAt(10 * 60) ?? 0) - 12} textAnchor="middle">
-        {names.forecast}
-      </text>
-      <text className="film__label film__label--estimate" x={x(labelAt)}
-        y={y(scale.lines.low.valueAt(labelAt) ?? 0) + 20} textAnchor="middle">
-        {names.estimate}
-      </text>
     </>
   )
 })
+
+/** A line's name, a shade back while the needle passes through it. */
+function Name({ placed, needle, className, children }: {
+  placed: Placed | null; needle: number; className: string; children: string
+}) {
+  if (!placed) return null
+  const off = Math.max(placed.rect.x - needle, needle - (placed.rect.x + placed.rect.w), 0)
+  const s = Math.min(1, off / 14)
+  return (
+    <text className={className} x={placed.x} y={placed.y} textAnchor={placed.anchor} opacity={(0.3 + 0.7 * s * s * (3 - 2 * s)).toFixed(2)}>
+      {children}
+    </text>
+  )
+}
 
 type Props = {
   replay: Replay
@@ -98,13 +103,25 @@ type Props = {
   className?: string
   /** Things laid over the picture, placed with its scale (the call marker, the dawn stamp). */
   children?: (scale: NightScale) => ReactNode
+  /** The room those things take, which the lines' names keep clear of. */
+  keepClear?: (scale: NightScale) => Rect[]
 }
 
-export function Instrument({ replay, minutes, label, dangerLabel, names, dangerAfter, className, children }: Props) {
+export function Instrument({ replay, minutes, label, dangerLabel, names, dangerAfter, className, children, keepClear }: Props) {
   const { lang } = useLang()
   const frameRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState({ width: 760, height: 520 })
+  // The names are placed by their measured width: placed again once the fonts are in.
+  const [fonts, setFonts] = useState(0)
+
+  useEffect(() => {
+    let live = true
+    document.fonts?.ready.then(() => live && setFonts((n) => n + 1))
+    return () => {
+      live = false
+    }
+  }, [])
 
   useLayoutEffect(() => {
     const frame = frameRef.current
@@ -136,6 +153,40 @@ export function Instrument({ replay, minutes, label, dangerLabel, names, dangerA
   const dangerFrom = dangerAfter === undefined ? 0 : x(dangerAfter) + 26
   const dangerHidden =
     dawnCome && flipStation && station !== null && Math.max(box.left, dangerFrom) + dangerLabel.length * 6.6 > x(station.minutes) - 96
+  const ticks = useMemo(
+    () => [-5, 0, 5, 10, 15, 20, 25].filter((d) => d <= scale.warmest && y(d) <= box.soil - 4 && y(d) >= box.top - 4),
+    [scale.warmest, y, box.soil, box.top],
+  )
+
+  // The lines are named where the names touch nothing: no line, no edge of the range, no mark
+  // and nothing laid over the picture.
+  const placed = useMemo(() => {
+    const ink = inkOf(scale)
+    const from = Math.max(box.left, dangerFrom)
+    ink.rect(textRect(dangerLabel, from, box.danger + 16, 'start', 13, textWidth(dangerLabel, 13, 500)))
+    for (const d of ticks) ink.rect(textRect(`${d}°`, box.right + 8, y(d) + 4, 'start', 12, textWidth(`${d}°`, 12, 500)))
+    if (dangerAfter !== undefined) ink.rect({ x: x(dangerAfter) - 22, y: box.danger - 22, w: 44, h: 44 })
+    if (station) {
+      const sx = x(station.minutes)
+      const figure = `${degrees(station.value)}°C`
+      ink.rect({ x: sx - 12, y: y(station.value) - 12, w: 24, h: 24 })
+      ink.rect(textRect(figure, sx + (flipStation ? -18 : 18), y(station.value) + 7, flipStation ? 'end' : 'start', 26,
+        textWidth(figure, 26, 400, "'Tiro Devanagari Hindi', Georgia, serif")))
+    }
+    for (const room of keepClear?.(scale) ?? []) ink.rect(room)
+    const named = nameLines(scale, ink, {
+      forecast: names.forecast,
+      estimate: names.estimate,
+      prefer: { forecast: 10 * 60, estimate: 8 * 60 },
+      estimateSide: 'below',
+      bounds: { x: 4, y: box.top - 8, w: box.right - 6, h: box.danger - 4 - (box.top - 8) },
+    })
+    const forecastName = named.forecast
+    const estimateName = named.estimate
+    return { forecastName, estimateName }
+    // `fonts` is not read here, but the widths measured are new once the fonts have come.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scale, box, x, y, ticks, dangerLabel, dangerFrom, dangerAfter, station, flipStation, keepClear, names.forecast, names.estimate, fonts])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -165,7 +216,9 @@ export function Instrument({ replay, minutes, label, dangerLabel, names, dangerA
         data-hour={(hour % 24).toFixed(2)}
         data-frost={grown.toFixed(2)}
       >
-        <Threads scale={scale} dangerLabel={dangerLabel} dangerFrom={dangerFrom} dangerHidden={dangerHidden} lang={lang} names={names} />
+        <Threads scale={scale} ticks={ticks} dangerLabel={dangerLabel} dangerFrom={dangerFrom} dangerHidden={dangerHidden} lang={lang} />
+        <Name placed={placed.forecastName} needle={x(minutes)} className="film__label film__label--forecast">{names.forecast}</Name>
+        <Name placed={placed.estimateName} needle={x(minutes)} className="film__label film__label--estimate">{names.estimate}</Name>
 
         {station && dawnCome && (
           <g className="film__station" transform={`translate(${x(station.minutes)} ${y(station.value)})`}>

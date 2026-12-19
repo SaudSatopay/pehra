@@ -3,6 +3,8 @@
    danger temperature on the line where the field begins. */
 
 import type { Replay } from '../data/types'
+import { Ink, placeLineLabel, sample } from './labels'
+import type { Mark, Placed, Rect } from './labels'
 
 export const NIGHT_MINUTES = 17 * 60
 
@@ -93,6 +95,54 @@ export function nightScale(replay: Replay, box: Box) {
 
 export type NightScale = ReturnType<typeof nightScale>
 
+/** The picture's lines as ink that words must keep clear of: the forecast, Pehra's estimate
+    over its shadow, the edges of its range, and the danger line across the whole width. */
+export function inkOf(scale: NightScale): Ink {
+  const { x, y, lines, box } = scale
+  const along = (line: ReturnType<typeof monotone>) =>
+    line.domain[1] > line.domain[0] ? sample(line.valueAt, x, y, line.domain[0], line.domain[1], 5) : []
+  return new Ink()
+    .line(along(lines.forecast), 2, 'forecast')
+    .line(along(lines.estimate), 5, 'estimate')
+    .line(along(lines.high), 1.5, 'high')
+    .line(along(lines.low), 1.5, 'low')
+    .line([[0, box.danger], [box.width, box.danger]], 1.5, 'danger')
+}
+
+/** How the two lines are named on a picture: their words, where along the night each name
+    would rather sit, which side of Pehra's range its name takes, and the room it may use. */
+export type Naming = {
+  forecast: string
+  estimate: string
+  prefer: { forecast: number; estimate: number }
+  estimateSide: 'above' | 'below'
+  bounds: Rect
+}
+
+/** Names the forecast and Pehra's estimate where each name touches no line, mark or word. */
+export function nameLines(scale: NightScale, ink: Ink, naming: Naming, more: (Mark | null)[] = []):
+  { forecast: Placed | null; estimate: Placed | null } {
+  const { x, y } = scale
+  const at = (line: ReturnType<typeof monotone>) => (m: number) =>
+    m < line.domain[0] || m > line.domain[1] ? null : y(line.valueAt(m) ?? 0)
+  const { forecast, estimate, high, low } = scale.lines
+  const edge = (pick: typeof Math.min) => (m: number) => {
+    const values = [at(estimate)(m), at(high)(m), at(low)(m)].filter((v): v is number => v !== null)
+    return values.length ? pick(...values) : null
+  }
+  const forecastName = placeLineLabel(
+    { text: naming.forecast, size: 13, weight: 500, upper: at(forecast), lower: at(forecast), side: 'above',
+      prefer: naming.prefer.forecast, own: ['forecast'] },
+    ink, x, naming.bounds, forecast.domain, more,
+  )
+  const estimateName = placeLineLabel(
+    { text: naming.estimate, size: 13, weight: 500, upper: edge(Math.min), lower: edge(Math.max), side: naming.estimateSide,
+      prefer: naming.prefer.estimate, own: ['estimate', 'high', 'low'] },
+    ink, x, naming.bounds, estimate.domain, [...more, forecastName?.rect ?? null],
+  )
+  return { forecast: forecastName, estimate: estimateName }
+}
+
 /** A smooth line through a night's hourly values that never overshoots them (monotone cubic,
     after Fritsch and Carlson): the curve never shows a temperature the data does not hold, and
     the value read off it at any minute is the value the line is drawn through. */
@@ -146,5 +196,8 @@ export function monotone(line: Series) {
     return d
   }
 
-  return { valueAt, path }
+  /** The minutes the line is drawn over: from its first value to its last. */
+  const domain: [number, number] = n ? [line[0][0], line[n - 1][0]] : [0, 0]
+
+  return { valueAt, path, domain }
 }

@@ -8,6 +8,8 @@ import type { Outcome, Replay } from '../data/types'
 import { clock, degrees, hourLabel, longDate } from '../i18n/format'
 import { useLang } from '../i18n/lang'
 import { Instrument } from '../film/Instrument'
+import type { Rect } from '../film/labels'
+import type { NightScale } from '../film/scale'
 import { MINUTES, nightGeometry } from '../night/geometry'
 import { Picture } from '../pictures/Mandana'
 import type { PictureName } from '../pictures/Mandana'
@@ -35,6 +37,13 @@ const ADVICE_PICTURE: Record<string, PictureName> = {
   water_evening: 'water',
   cover_nursery: 'cover',
   no_hoeing: 'hoe',
+}
+
+/** The room the dawn stamp takes at the picture's top left (.stamp in night.css), which the
+    lines' names keep clear of. */
+function stampRoom({ box }: NightScale): Rect[] {
+  const left = Math.min(56, Math.max(16, box.width * 0.045))
+  return [{ x: left, y: 0, w: Math.min(256, box.width * 0.62), h: 84 }]
 }
 
 export function OneNight({ id }: { id: string | null }) {
@@ -149,6 +158,7 @@ function Night({ replay }: { replay: Replay }) {
           label={t('night.cloth', { date, place })}
           dangerLabel={t('series.danger', { crop, t: degrees(threshold, 0) })}
           dangerAfter={speaks ? CALL_MINUTE : undefined}
+          keepClear={stampRoom}
           names={{
             forecast: t(replay.label === 'HINDSIGHT' ? 'series.analysis' : 'series.forecast'),
             estimate: t('readout.estimate'),

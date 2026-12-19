@@ -15,16 +15,18 @@ import type { Key } from '../i18n/strings'
 import { href } from '../router'
 import { growField } from './field'
 import { drawFrost, growFrost } from './frost'
-import { frameFor, NIGHT_MINUTES, nightScale } from './scale'
+import type { Mark, Rect } from './labels'
+import { placeReading, spots, textRect, textWidth } from './labels'
+import { frameFor, inkOf, nameLines, NIGHT_MINUTES, nightScale } from './scale'
 import { skyAt } from './sky'
 import './film.css'
 
 const DECIDED = 30 // 4:30 PM
 const GRADED = 16.5 * 60 // 8:30 AM
-// Where each line is named: on a wide screen the forecast at 8 PM, above its line, and the
-// estimate at 8 PM, under its range; on a phone the forecast at 2 AM, the estimate at 10 PM.
-const LABEL_FORECAST = 10 * 60
-const LABEL_ESTIMATE = 4 * 60
+const SERIF = "'Tiro Devanagari Hindi', Georgia, serif"
+// Where a reading may sit beside its dot: the forecast's above its line, the estimate's below.
+const FORECAST_SPOTS = spots('above')
+const ESTIMATE_SPOTS = spots('below')
 
 /** The film's beats, as shares of the scroll. */
 const BEATS = [
@@ -50,6 +52,9 @@ function wantsMotion(): boolean {
 
 type Size = { width: number; height: number }
 
+/** The room a dot takes on the picture. Words may come close to a dot, not onto it. */
+const around = (x: number, y: number, r: number): Mark => ({ x: x - r, y: y - r, w: 2 * r, h: 2 * r, gap: 2 })
+
 export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
   const { lang, t } = useLang()
   const rootRef = useRef<HTMLElement>(null)
@@ -57,6 +62,18 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
   const frostRef = useRef<HTMLCanvasElement>(null)
   const [moving] = useState(wantsMotion)
   const [size, setSize] = useState<Size>({ width: 1280, height: 800 })
+  // Words are placed by their measured width, so they are placed again once the fonts are in.
+  const [fonts, setFonts] = useState(0)
+  // The room the night's moments take over the picture: all of them, and each one.
+  const [rooms, setRooms] = useState<{ all: Rect | null; beats: Record<string, Rect> }>({ all: null, beats: {} })
+
+  useEffect(() => {
+    let live = true
+    document.fonts?.ready.then(() => live && setFonts((n) => n + 1))
+    return () => {
+      live = false
+    }
+  }, [])
 
   useLayoutEffect(() => {
     const picture = pictureRef.current
@@ -69,7 +86,48 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
     return () => observer.disconnect()
   }, [])
 
-  const box = useMemo(() => frameFor(size.width, size.height), [size])
+  useLayoutEffect(() => {
+    const picture = pictureRef.current
+    const words = rootRef.current?.querySelector<HTMLElement>('.film__words')
+    if (!moving || !picture || !words) return
+    const origin = picture.getBoundingClientRect()
+    const room = (el: Element): Rect => {
+      const r = el.getBoundingClientRect()
+      return { x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height }
+    }
+    const beats: Record<string, Rect> = {}
+    for (const beat of words.querySelectorAll<HTMLElement>('[data-beat]')) {
+      // Measured where it rests, not where it is sliding in from.
+      const shift = beat.style.transform
+      beat.style.transform = 'none'
+      beats[beat.dataset.beat ?? ''] = room(beat)
+      beat.style.transform = shift
+    }
+    setRooms({ all: room(words), beats })
+  }, [size, lang, fonts, moving])
+
+  // The chart begins below the night's words. On a phone they stand above it, so it starts
+  // under them with room for the cursor's clock; on a wide screen they stand over its right
+  // half, so it starts low enough for the lines to pass beneath them.
+  const box = useMemo(() => {
+    const plain = frameFor(size.width, size.height)
+    const words = rooms.all
+    if (!words) return plain
+    const bottom = words.y + words.h
+    if (size.width < 900) return { ...plain, top: Math.min(Math.max(plain.top, bottom + 56), plain.danger - size.height * 0.24) }
+    const first = nightScale(replay, plain)
+    const minuteAt = (px: number) => ((px - plain.left) / (plain.right - plain.left)) * NIGHT_MINUTES
+    let highest = -Infinity
+    for (let m = Math.max(0, minuteAt(words.x)); m <= Math.min(NIGHT_MINUTES, minuteAt(words.x + words.w)); m += 10) {
+      for (const line of [first.lines.forecast, first.lines.high, first.lines.estimate]) {
+        if (m >= line.domain[0] && m <= line.domain[1]) highest = Math.max(highest, line.valueAt(m) ?? -Infinity)
+      }
+    }
+    const need = bottom + 22
+    if (!Number.isFinite(highest) || highest <= first.threshold || first.y(highest) >= need) return plain
+    const top = plain.danger - ((plain.danger - need) * (first.warmest - first.threshold)) / (highest - first.threshold)
+    return { ...plain, top: Math.min(top, plain.danger - size.height * 0.34) }
+  }, [size, rooms.all, replay])
   const scale = useMemo(() => nightScale(replay, box), [replay, box])
   const wide = size.width >= 900
   const field = useMemo(() => growField(box, 1913, wide), [box, wide])
@@ -104,7 +162,66 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
   }, [scale, x, y, threshold])
 
   const hours = [2, 5, 8, 11, 14, 17].map((h) => h * 60)
-  const ticks = [0, 5, 10, 15, 20].filter((d) => d <= scale.warmest && y(d) <= box.soil - 4)
+  const ticks = useMemo(
+    () => [0, 5, 10, 15, 20].filter((d) => d <= scale.warmest && y(d) <= box.soil - 4),
+    [scale.warmest, y, box.soil],
+  )
+  const flipStation = station !== null && x(station.minutes) > box.width * 0.7
+  const dangerText = t('film.danger', { t: degrees(threshold, 0) })
+  const forecastName = t(scale.hindsight ? 'series.analysis' : 'series.forecast')
+  const estimateName = t('readout.estimate')
+
+  // Everything drawn on the picture, which every word keeps clear of; then the two lines named
+  // where they can be read.
+  const marks = useMemo(() => {
+    const ink = inkOf(scale)
+    // Other words keep well apart, so a reading is never read as part of them.
+    ink.rect({ ...textRect(dangerText, box.left, box.danger - 9, 'start', 13, textWidth(dangerText, 13, 500)), gap: 14 })
+    for (const d of ticks) ink.rect({ ...textRect(`${d}°`, box.right + 8, y(d) + 4, 'start', 12, textWidth(`${d}°`, 12, 500)), gap: 10 })
+    const callTop = y(scale.lines.estimate.valueAt(callAt) ?? 0) + 8
+    ink.rect({ x: x(callAt) - 1.5, y: callTop, w: 3, h: box.danger - 2 - callTop })
+    const dawnMarks: Rect[] = []
+    if (station) {
+      const sx = x(station.minutes)
+      const figure = `${degrees(station.value)}°C`
+      const figureWidth = textWidth(figure, 26, 400, SERIF)
+      dawnMarks.push(around(sx, y(station.value), 12))
+      dawnMarks.push(textRect(figure, sx + (flipStation ? -18 : 18), y(station.value) + 7, flipStation ? 'end' : 'start', 26, figureWidth))
+      dawnMarks.push({ x: sx - 6, y: y(forecastLow) + 5, w: 12, h: y(station.value) - 9 - (y(forecastLow) + 5) })
+    }
+    for (const mark of dawnMarks) ink.rect(mark)
+    // On a wide screen the gap is written beside the caliper, in the middle of the clear room
+    // between the forecast and Pehra's range.
+    let caliperAt: number | null = null
+    if (station && wide) {
+      const sx = x(station.minutes)
+      const gapFigure = `${degrees(gapDegrees)}°C`
+      const words = t('film.gapmark')
+      const width = Math.max(textWidth(gapFigure, 22, 400, SERIF), textWidth(words, 13, 400))
+      const block = (baseline: number) => ({ x: sx - 12 - width, y: baseline - 17, w: width, h: 17 + 13 * 1.35 + 4 })
+      let run: number[] = []
+      let longest: number[] = []
+      for (let baseline = y(forecastLow) + 8; baseline < y(station.value); baseline += 2) {
+        if (ink.clear(block(baseline), 6)) run.push(baseline)
+        else run = []
+        if (run.length > longest.length) longest = run
+      }
+      caliperAt = longest.length ? longest[Math.floor(longest.length / 2)] : y(forecastLow - 2.2)
+      dawnMarks.push(block(caliperAt))
+      ink.rect(block(caliperAt))
+    }
+    const names = nameLines(scale, ink, {
+      forecast: forecastName,
+      estimate: estimateName,
+      prefer: wide ? { forecast: 4 * 60, estimate: 4 * 60 } : { forecast: 10 * 60, estimate: 0 },
+      estimateSide: wide ? 'below' : 'above',
+      bounds: { x: 4, y: box.top - 16, w: box.right - 4, h: box.danger - 4 - (box.top - 16) },
+    }, [rooms.all])
+    const forecastLabel = names.forecast
+    const estimateLabel = names.estimate
+    return { ink, dawnMarks, forecastLabel, estimateLabel, caliperAt }
+  }, [scale, box, x, y, ticks, dangerText, callAt, station, flipStation, forecastLow, wide, gapDegrees, t,
+    forecastName, estimateName, rooms])
 
   const beatText = (id: (typeof BEATS)[number]['id']): { when: string; text: string } => {
     switch (id) {
@@ -165,9 +282,27 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
     const eLabel = part('e-label')
     const cue = part<HTMLElement>('cue')
     const beats = [...root.querySelectorAll<HTMLElement>('[data-beat]')]
-    const span = box.right - box.left + 4
+    // The lines are drawn on from just before their first point, so nothing of them shows early.
+    const drawn = (share: number) => (share <= 0 ? '0' : (box.left - 4 + (box.right - box.left + 8) * share).toFixed(1))
+    // A reading keeps clear of the lines, of the words over the picture and of every mark.
+    const readingBounds = { x: 2, y: box.top - 24, w: box.width - 4, h: box.danger - 2 - (box.top - 24) }
+    const named = [marks.forecastLabel?.rect ?? null, marks.estimateLabel?.rect ?? null]
     let lastFrost = -1
     let lastHour = -1
+
+    /** Sets one reading beside its dot, or hides it when nowhere beside the dot is clear. */
+    function setReading(label: SVGElement | null, text: string, dot: [number, number], spotsFor: typeof FORECAST_SPOTS,
+      more: (Mark | null)[], own: string[] = []): Rect | null {
+      if (!label) return null
+      label.textContent = text
+      const found = placeReading(text, dot, 13, textWidth(text, 13, 600), spotsFor, marks.ink, readingBounds, more, own)
+      label.setAttribute('visibility', found ? 'visible' : 'hidden')
+      if (!found) return null
+      label.setAttribute('x', (found.x - dot[0]).toFixed(1))
+      label.setAttribute('y', found.y.toFixed(1))
+      label.setAttribute('text-anchor', found.anchor)
+      return found.rect
+    }
 
     function apply(p: number) {
       const heroOut = smooth(0.035, 0.1, p)
@@ -179,10 +314,8 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
       if (cue) cue.style.opacity = String(1 - smooth(0.005, 0.03, p))
       const chartIn = smooth(0.07, 0.12, p)
       grid?.setAttribute('opacity', chartIn.toFixed(3))
-      fLabel?.setAttribute('opacity', smooth(0.17, 0.21, p).toFixed(3))
-      eLabel?.setAttribute('opacity', smooth(0.32, 0.36, p).toFixed(3))
-      forecastClip?.setAttribute('width', (box.left + span * smooth(0.1, 0.2, p)).toFixed(1))
-      estimateClip?.setAttribute('width', (box.left + span * smooth(0.26, 0.36, p)).toFixed(1))
+      forecastClip?.setAttribute('width', drawn(smooth(0.1, 0.2, p)))
+      estimateClip?.setAttribute('width', drawn(smooth(0.26, 0.36, p)))
       danger?.setAttribute('opacity', smooth(0.27, 0.31, p).toFixed(3))
 
       // The hour: held at 4:30 PM while the evening's numbers are read, then the night runs.
@@ -193,26 +326,47 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
               : dawn + (GRADED - dawn) * smooth(0.9, 0.95, p)
       const cursorIn = smooth(0.37, 0.4, p)
       cursor?.setAttribute('opacity', cursorIn.toFixed(3))
+      // A line's name steps aside while the cursor passes through it, leaving the readings room.
+      const back = (rect: Rect | undefined) => {
+        if (!rect) return 1
+        const off = Math.max(rect.x - x(minutes), x(minutes) - (rect.x + rect.w), 0)
+        return 1 - cursorIn * (1 - smooth(0, 16, off))
+      }
+      const fBack = back(marks.forecastLabel?.rect)
+      const eBack = back(marks.estimateLabel?.rect)
+      fLabel?.setAttribute('opacity', (smooth(0.17, 0.21, p) * fBack).toFixed(3))
+      eLabel?.setAttribute('opacity', (smooth(0.32, 0.36, p) * eBack).toFixed(3))
       cursor?.setAttribute('transform', `translate(${x(minutes).toFixed(1)} 0)`)
       if (cursorTime) cursorTime.textContent = clock(scale.start + Math.round(minutes / 5) * 5 * 60000, lang)
+      const cx = x(minutes)
       const fv = scale.lines.forecast.valueAt(minutes)
       const ev = scale.lines.estimate.valueAt(minutes)
-      if (fv !== null) {
-        fDot?.setAttribute('cy', y(fv).toFixed(1))
-        fValue?.setAttribute('y', (y(fv) - 9).toFixed(1))
-        if (fValue) fValue.textContent = `${degrees(fv)}°`
-      }
-      if (ev !== null) {
-        eDot?.setAttribute('cy', y(ev).toFixed(1))
-        eValue?.setAttribute('y', (y(ev) + 19).toFixed(1))
-        if (eValue) eValue.textContent = `${degrees(ev)}°`
-        // At the thermometer's minute its own reading speaks; the estimate's figure steps aside.
-        eValue?.setAttribute('opacity', Math.abs(minutes - dawn) < 45 && hasStation ? '0' : '1')
-      }
-      const flip = x(minutes) > box.width * 0.84
-      for (const label of [fValue, eValue]) {
-        label?.setAttribute('x', flip ? '-9' : '9')
-        label?.setAttribute('text-anchor', flip ? 'end' : 'start')
+      const fy = fv === null ? null : y(fv)
+      const ey = ev === null ? null : y(ev)
+      if (fy !== null) fDot?.setAttribute('cy', fy.toFixed(1))
+      if (ey !== null) eDot?.setAttribute('cy', ey.toFixed(1))
+      const stationOn = smooth(0.775, 0.8, p) > 0
+      const beatsShown = beats.filter((beat) => beat.style.visibility !== 'hidden').map((beat) => rooms.beats[beat.dataset.beat ?? ''] ?? null)
+      const more: (Mark | null)[] = [
+        fBack > 0.5 ? named[0] : null,
+        eBack > 0.5 ? named[1] : null,
+        ...(stationOn ? marks.dawnMarks : []),
+        fy === null ? null : around(cx, fy, 5),
+        ey === null ? null : around(cx, ey, 6),
+        { x: cx - 36, y: box.top - 42, w: 72, h: 16 }, // the cursor's clock
+        ...beatsShown,
+      ]
+      const fRect = fv === null || fy === null ? null : setReading(fValue, `${degrees(fv)}°`, [cx, fy], FORECAST_SPOTS, more)
+      // At the thermometer's minute its own reading speaks; the estimate's figure steps aside.
+      const quiet = hasStation && Math.abs(minutes - dawn) < 45
+      if (ev === null || ey === null || quiet) eValue?.setAttribute('visibility', 'hidden')
+      else setReading(eValue, `${degrees(ev)}°`, [cx, ey], ESTIMATE_SPOTS, [...more, fRect], ['high', 'low'])
+      // The cursor's clock gives way to the night's words where they meet.
+      if (cursorTime) {
+        const clockRoom = { x: cx - 36, y: box.top - 42, w: 72, h: 16 }
+        const meets = beatsShown.some((room) => room !== null && room.x < clockRoom.x + clockRoom.w && room.x + room.w > clockRoom.x
+          && room.y < clockRoom.y + clockRoom.h + 4 && room.y + room.h > clockRoom.y - 4)
+        cursorTime.setAttribute('opacity', meets ? '0' : '1')
       }
       call?.setAttribute('opacity', smooth(0.42, 0.46, p).toFixed(3))
       stationMark?.setAttribute('opacity', smooth(0.775, 0.8, p).toFixed(3))
@@ -291,7 +445,7 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
       window.removeEventListener('resize', onScroll)
       cancelAnimationFrame(frame)
     }
-  }, [box, scale, frost, moving, lang, callAt, dawn, hasStation, frostFrom, x, y])
+  }, [box, scale, frost, moving, lang, callAt, dawn, hasStation, frostFrom, x, y, marks, rooms])
 
   async function hearCall() {
     if (!replay.message) return
@@ -323,8 +477,6 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
       </figcaption>
     </figure>
   )
-  const flipStation = station !== null && x(station.minutes) > box.width * 0.7
-
   return (
     <section ref={rootRef} className={`film ${moving ? 'film--moving' : 'film--still'}`} aria-labelledby="film-title">
       <div className="film__stage">
@@ -378,7 +530,7 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
 
             <g className="film__danger" data-part="danger">
               <line x1={0} x2={box.width} y1={box.danger} y2={box.danger} />
-              <text x={box.left} y={box.danger - 9}>{t('film.danger', { t: degrees(threshold, 0) })}</text>
+              <text x={box.left} y={box.danger - 9}>{dangerText}</text>
             </g>
 
             <g clipPath="url(#film-estimate-clip)">
@@ -392,18 +544,18 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
               <path className="film__estimate" d={estimatePath} />
             </g>
 
-            <text className="film__label film__label--forecast" data-part="f-label" x={x(wide ? 4 * 60 : LABEL_FORECAST)}
-              y={y(scale.lines.forecast.valueAt(wide ? 4 * 60 : LABEL_FORECAST) ?? 0) - 12} textAnchor="middle">
-              {t(scale.hindsight ? 'series.analysis' : 'series.forecast')}
-            </text>
-            <text className="film__label film__label--estimate" data-part="e-label"
-              x={wide ? x(LABEL_ESTIMATE) : x(6 * 60)}
-              y={wide
-                ? y(scale.lines.low.valueAt(LABEL_ESTIMATE) ?? 0) + 20
-                : y(scale.lines.high.valueAt(6 * 60) ?? scale.lines.estimate.valueAt(6 * 60) ?? 0) - 10}
-              textAnchor={wide ? 'middle' : 'start'}>
-              {t('readout.estimate')}
-            </text>
+            {marks.forecastLabel && (
+              <text className="film__label film__label--forecast" data-part="f-label" opacity="0"
+                x={marks.forecastLabel.x} y={marks.forecastLabel.y} textAnchor={marks.forecastLabel.anchor}>
+                {forecastName}
+              </text>
+            )}
+            {marks.estimateLabel && (
+              <text className="film__label film__label--estimate" data-part="e-label" opacity="0"
+                x={marks.estimateLabel.x} y={marks.estimateLabel.y} textAnchor={marks.estimateLabel.anchor}>
+                {estimateName}
+              </text>
+            )}
 
             <g className="film__call" data-part="call" opacity="0">
               <line x1={x(callAt)} x2={x(callAt)} y1={y(scale.lines.estimate.valueAt(callAt) ?? 0) + 8} y2={box.danger - 2} />
@@ -414,7 +566,7 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
                 <line x1={x(station.minutes)} x2={x(station.minutes)} y1={y(forecastLow) + 6} y2={y(station.value) - 9} />
                 <line x1={x(station.minutes) - 5} x2={x(station.minutes) + 5} y1={y(forecastLow) + 6} y2={y(forecastLow) + 6} />
                 <line x1={x(station.minutes) - 5} x2={x(station.minutes) + 5} y1={y(station.value) - 9} y2={y(station.value) - 9} />
-                <text x={x(station.minutes) - 12} y={y(forecastLow - 2.2)} textAnchor="end" className="film__caliper-words">
+                <text x={x(station.minutes) - 12} y={marks.caliperAt ?? y(forecastLow - 2.2)} textAnchor="end" className="film__caliper-words">
                   <tspan className="film__caliper-figure">{`${degrees(gapDegrees)}°C`}</tspan>
                   <tspan x={x(station.minutes) - 12} dy="1.35em">{t('film.gapmark')}</tspan>
                 </text>

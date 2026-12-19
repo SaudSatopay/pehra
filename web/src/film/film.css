@@ -428,15 +428,45 @@
 
 @media (min-width: 56.25rem) {
   .film__words {
-    top: 12svh;
+    top: 8svh;
     left: 50%;
     right: auto;
-    width: min(27rem, 34%);
+    width: min(30rem, 36%);
   }
 
   .film--still .film__words {
     left: auto;
     width: auto;
+  }
+
+  /* Over the picture the voice note keeps to one row: who it is for sits beside it. */
+  .film--moving .voice {
+    position: relative;
+    margin-top: 0.9rem;
+  }
+
+  .film--moving .voice__to {
+    position: absolute;
+    top: 0;
+    left: 13.5rem; /* the note's width and a gap */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    height: 3.35rem; /* the note's height */
+  }
+
+  .film--moving .voice__to .voice__tag {
+    margin-left: 0;
+  }
+
+  .film--moving .voice figcaption {
+    margin-top: 0.55rem;
+  }
+
+  .film--moving .voice__words {
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 }
 
