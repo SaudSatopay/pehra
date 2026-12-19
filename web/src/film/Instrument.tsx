@@ -193,7 +193,9 @@ export function Instrument({ replay, minutes, label, dangerLabel, names, dangerA
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
     const ratio = Math.min(2, window.devicePixelRatio || 1)
-    if (canvas.width !== Math.round(box.width * ratio)) {
+    // Sized again whenever the picture changes size, its height included (the frost would
+    // otherwise be stretched off the leaves it grew on).
+    if (canvas.width !== Math.round(box.width * ratio) || canvas.height !== Math.round(box.height * ratio)) {
       canvas.width = Math.round(box.width * ratio)
       canvas.height = Math.round(box.height * ratio)
     }

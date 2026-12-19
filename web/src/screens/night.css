@@ -567,12 +567,50 @@
     position: sticky;
     top: 0;
     height: 100svh;
-    padding-top: 5rem;
+    padding-top: 4.5rem; /* the masthead, one row here */
+  }
+
+  /* The place and its night on one line, so the picture can have the height. */
+  .night__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    padding: 0.25rem var(--edge) 0.85rem;
+  }
+
+  .night__head h1 {
+    font-size: clamp(2rem, 1.2rem + 1.5vw, 2.75rem);
   }
 
   .night__picture {
     height: auto;
     min-height: 16rem;
+  }
+
+  /* Under the picture the scrubber runs first, like its time axis; the minute's figures and
+     the buttons share the row below it. */
+  .night__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 0.6rem var(--edge) 1.1rem;
+  }
+
+  .night__controls .scrub {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .night__controls .readout {
+    flex: 1 1 0;
+    min-width: min(100%, 22rem);
+    column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  .night__buttons {
+    margin-left: auto;
   }
 
   .night__notes {
