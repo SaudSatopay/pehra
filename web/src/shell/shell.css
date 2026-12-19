@@ -6,80 +6,111 @@
   padding: 0.6rem 1rem;
   background: var(--khadiya);
   color: var(--kajal);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .skip:focus {
   top: 0.5rem;
 }
 
+/* The masthead sits on the night like a printer's mark on the corner of a cloth: the name in
+   both scripts, three pages, the language. */
 .masthead {
   position: absolute;
   inset: 0 0 auto 0;
   z-index: 10;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'brand lang'
+    'nav nav';
   align-items: center;
-  gap: var(--gap-3);
-  padding: 0.6rem var(--edge) 1.1rem;
-  /* Where a cloth runs up under the masthead, the links still need a dark ground. */
-  background: linear-gradient(rgb(10 14 36 / 0.82) 45%, rgb(10 14 36 / 0));
+  column-gap: var(--gap-3);
+  padding: 0.5rem var(--edge) 0;
 }
 
 .masthead__brand {
+  grid-area: brand;
   display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: baseline;
+  gap: 0.55rem;
   min-height: 48px;
-  margin-right: auto;
+  padding-top: 0.55rem;
+  justify-self: start;
   text-decoration: none;
 }
 
 .masthead__name {
-  font-size: var(--step-2);
-  font-weight: 800;
-  font-stretch: 100%;
-  letter-spacing: 0.01em;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
   line-height: 1;
-  text-shadow: 0 1px 10px rgb(10 14 36 / 0.7);
+  letter-spacing: -0.01em;
+}
+
+.masthead__other {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1;
+  color: var(--ink-3);
 }
 
 .masthead__nav {
-  display: none;
-  gap: var(--gap-3);
-  font-weight: 600;
-  text-shadow: 0 1px 10px rgb(10 14 36 / 0.8);
+  grid-area: nav;
+  display: flex;
+  gap: 1.35rem;
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--rule-soft);
+  margin-top: 0.35rem;
 }
 
 .masthead__nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 44px;
+  color: var(--ink-2);
   text-decoration: none;
-  border-bottom: 2px dashed transparent;
+  transition: color 160ms ease-out;
 }
 
-.masthead__nav a:hover {
-  border-bottom-color: var(--chalk-soft);
+.masthead__nav a:hover,
+.masthead__nav a[aria-current='page'] {
+  color: var(--ink-1);
 }
 
-@media (min-width: 44rem) {
+.masthead__nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+
+@media (min-width: 48rem) {
+  .masthead {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand nav lang';
+    padding-top: 0.9rem;
+  }
+
   .masthead__nav {
-    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+    border-top: 0;
+    margin: 0 0.5rem 0 0;
   }
 }
 
+/* Two languages, named in their own scripts. On the site: two words, the chosen one in full
+   cotton. On a farmer's page (tonight.css): two big buttons. */
 .lang-toggle {
   display: inline-flex;
-  border: 2px solid var(--chalk-soft);
-  border-radius: 4px;
-  background: rgb(10 14 36 / 0.55);
+  border: 1px solid rgb(238 231 215 / 0.4);
+  border-radius: 2px;
   overflow: hidden;
 }
 
 .lang-toggle button {
   min-width: 4.2rem;
   min-height: 44px;
-  padding: 0 0.7rem;
+  padding: 0 0.8rem;
   border: 0;
   background: none;
   font-weight: 600;
@@ -94,19 +125,41 @@
   color: var(--kajal);
 }
 
+.masthead .lang-toggle {
+  grid-area: lang;
+  border: 0;
+  gap: 0.15rem;
+  padding-top: 0.35rem;
+}
+
+.masthead .lang-toggle button {
+  min-width: 0;
+  padding: 0 0.5rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+  transition: color 160ms ease-out;
+}
+
+.masthead .lang-toggle button:hover {
+  color: var(--ink-1);
+}
+
+.masthead .lang-toggle button[aria-pressed='true'] {
+  background: none;
+  color: var(--ink-1);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+
 main:focus {
   outline: none;
 }
 
-/* The site's pages stand on the same cloth as the night: indigo printed on indigo, an ogee jaal
-   of keri as one block leaves it (src/cloth/paint.ts paints the same print on the canvas). The
-   farmer's pages do not use this: they stay plain for the cheapest phones. */
-.printed {
-  --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='76'%3E%3Cg fill='none' stroke='rgb(120 140 215 / .09)' stroke-width='1'%3E%3Cpath d='M0 0C20.5 12.7 20.5 25.3 0 38C-20.5 50.7-20.5 63.3 0 76'/%3E%3Cpath d='M64 0C84.5 12.7 84.5 25.3 64 38C43.5 50.7 43.5 63.3 64 76'/%3E%3Cpath d='M32 0C11.5 12.7 11.5 25.3 32 38C52.5 50.7 52.5 63.3 32 76'/%3E%3C/g%3E%3Cg fill='rgb(120 140 215 / .1)'%3E%3Cpath transform='translate(16 57) rotate(10) scale(13)' d='M.15-1.05C.75-.95.95-.1.62.45C.35.95-.55.98-.72.35C-.9-.2-.35-.55.05-.5C.3-.48.32-.8.15-1.05Z'/%3E%3Cpath transform='translate(48 19) rotate(10) scale(-13 13)' d='M.15-1.05C.75-.95.95-.1.62.45C.35.95-.55.98-.72.35C-.9-.2-.35-.55.05-.5C.3-.48.32-.8.15-1.05Z'/%3E%3Ccircle cx='16' cy='19' r='1.6'/%3E%3Ccircle cx='48' cy='57' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+/* The visitors' pages stand on indigo cloth: a fine weave, the dye a little uneven, nothing
+   printed on it. The farmer's pages do not use this: they stay plain for the cheapest phones. */
+.woven {
   min-height: 100svh;
-  background:
-    var(--print) 0 0 / 64px 76px,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .89 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(0deg, rgb(246 241 228 / 0.012) 0 1px, transparent 1px 3px),
-    #0e1640;
+  background: var(--grain), var(--weave), var(--mottle) 0 0 / 1200px 1200px, var(--kajal);
 }

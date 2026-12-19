@@ -1,632 +1,401 @@
-/* The first page. Phone first: words, then the cloth, in one screen. */
+/* The first page: the night film, then the quiet pages of the record — how the watch works,
+   how it scored, what runs where, and what it is not. */
 
 .landing {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 
-.landing h2 {
-  font-size: var(--step-3);
-  font-stretch: 100%;
-  font-weight: 800;
-  line-height: 1.08;
-  text-wrap: balance;
+/* ---------- the opening words, over the evening sky ---------- */
+
+.opening__dateline {
+  margin-bottom: 1.25rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
 }
 
-.hero {
-  display: grid;
-  grid-template-rows: auto minmax(17rem, 1fr);
-  min-height: 100svh;
-  padding-top: 3.75rem;
+.opening__title {
+  font-size: clamp(2.3rem, 1rem + 4.2vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.022em;
 }
 
-/* On a phone the cloth takes what the words leave of the first screen, but never so much that
-   the night stands on end: at most about square, at most 70% of the screen. */
-@media (max-width: 61.99rem) {
-  .hero {
-    min-height: 0;
-    grid-template-rows: auto auto;
-  }
-
-  .hero__cloth {
-    height: clamp(17rem, 100svh - 26rem, min(70svh, 120vw));
-  }
-}
-
-.hero__words {
-  display: grid;
-  gap: 0.7rem;
-  justify-items: start;
-  padding: 0.5rem var(--edge) 1.4rem;
-}
-
-.hero__dateline {
-  color: var(--chalk-soft);
-  font-weight: 500;
-}
-
-/* The headline is the chart's legend: the forecast in the forecast thread's colour,
-   the thermometer in the colour of its knot. */
-.hero h1 {
-  font-size: clamp(1.9rem, 8.5vw, 4.4rem);
-  font-stretch: 100%;
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
-}
-
-:lang(hi) .hero h1 {
-  font-size: clamp(1.9rem, 8.6vw, 4.2rem);
-  line-height: 1.24;
+:lang(hi) .opening__title {
+  font-size: clamp(2.2rem, 0.9rem + 4vw, 4.9rem);
+  line-height: 1.22;
   letter-spacing: 0;
 }
 
-.hero h1 span {
+.opening__title > span {
   display: block;
 }
 
-.hero__forecast {
-  color: var(--thread-forecast);
+/* The forecast's claim stands a shade back; the thermometer's reading stands in full. */
+.opening__forecast {
+  color: rgb(238 231 215 / 0.62);
 }
 
-.hero__station {
-  color: var(--kesar);
-}
-
-.hero__promise {
-  font-size: var(--step-1);
-  line-height: 1.35;
+.opening__promise {
+  margin: 1.5rem 0 2rem;
   max-width: 30ch;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  line-height: 1.45;
 }
 
-.hero__lantern {
-  position: absolute;
-  transform: translate(-50%, -92%);
-  pointer-events: none;
+/* ---------- the printed border at the cloth's end ---------- */
+
+.selvedge {
+  display: block;
+  width: 100%;
+  height: 36px;
+  background: #0c1233;
 }
 
-/* How the watch works: chalk drawings on an ochre wall, the way a courtyard is painted. */
-.wall {
-  position: relative;
+.selvedge path,
+.selvedge circle {
+  fill: #2a3570;
+}
+
+.selvedge .selvedge__eye {
+  fill: #0c1233;
+}
+
+.selvedge__line {
+  fill: rgb(238 231 215 / 0.16);
+}
+
+/* ---------- a band of the record: its heading at the left, its matter at the right ---------- */
+
+.band {
   display: grid;
-  gap: var(--gap-4);
-  padding: calc(var(--gap-5) + 14px) var(--edge);
-  background:
-    radial-gradient(120% 80% at 20% 0%, rgb(181 83 46 / 0.4), transparent 60%),
-    radial-gradient(90% 70% at 100% 100%, rgb(10 14 36 / 0.22), transparent 65%),
-    var(--geru-deep);
+  gap: 2rem clamp(2rem, 6vw, 7rem);
+  width: 100%;
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: var(--gap-6) var(--edge);
 }
 
-/* A sawtooth of chalk along both edges of the wall. */
-.wall::before,
-.wall::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 9px;
-  background:
-    linear-gradient(135deg, var(--khadiya) 25%, transparent 25%) 0 0 / 18px 18px repeat-x,
-    linear-gradient(225deg, var(--khadiya) 25%, transparent 25%) 0 0 / 18px 18px repeat-x;
-  opacity: 0.9;
+.band + .band {
+  border-top: 1px solid var(--rule);
 }
 
-.wall::before {
-  top: 12px;
+.band h2 {
+  max-width: 13ch;
+  font-size: clamp(2rem, 1.35rem + 2.4vw, 3.5rem);
+  line-height: 1.04;
 }
 
-.wall::after {
-  bottom: 12px;
-  transform: scaleY(-1);
+:lang(hi) .band h2 {
+  max-width: 16ch;
+  line-height: 1.25;
+}
+
+.band__lead {
+  margin-top: 1.25rem;
+  max-width: 40ch;
+  color: var(--ink-2);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+@media (min-width: 60rem) {
+  .band {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+/* ---------- how the watch works ---------- */
+
+@media (min-width: 60rem) {
+  .how {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .steps {
   display: grid;
-  gap: var(--gap-4);
+  gap: 2.5rem clamp(1.5rem, 3.5vw, 4rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.steps li {
+@media (min-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.steps > li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.1rem;
-  align-items: start;
+  align-content: start;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.steps .mandana.steps__picture {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.5rem;
+  color: rgb(238 231 215 / 0.82);
+}
+
+.steps .steps__picture :is(path, circle):not(.mandana__dot) {
+  stroke-width: 1.35;
 }
 
 .steps h3 {
-  font-size: var(--step-1);
-  font-stretch: 100%;
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 0.35rem 0 0.3rem;
+  max-width: 18ch;
+  font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem);
+  line-height: 1.15;
+}
+
+:lang(hi) .steps h3 {
+  line-height: 1.4;
 }
 
 .steps p {
-  max-width: 44ch;
+  color: var(--ink-2);
+  line-height: 1.6;
 }
 
-.count {
-  display: flex;
-  gap: 6px;
-}
+/* ---------- the score ---------- */
 
-.count span,
-.limits li::before {
-  width: 9px;
-  height: 9px;
-  border-radius: 2.5px;
-  background: var(--khadiya);
-  transform: rotate(8deg);
-}
-
-.count span:nth-child(2) {
-  transform: rotate(-11deg);
-}
-
-/* The score. */
-.score {
+.score__sum {
   display: grid;
-  gap: var(--gap-3);
-  justify-items: start;
-  padding: var(--gap-5) var(--edge);
-}
-
-.score__body,
-.score__firstrun {
-  max-width: 60ch;
+  gap: 2.75rem;
 }
 
 .tally {
   display: grid;
-  gap: var(--gap-3);
-  justify-self: stretch;
-  margin: 0.4rem 0;
+  gap: 2rem;
 }
 
 .tally__row {
   display: grid;
-  gap: 0.6rem;
-}
-
-.tally__row p {
-  display: grid;
+  gap: 0.35rem;
 }
 
 .tally__who {
-  color: var(--chalk-soft);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
 }
 
-.tally__row strong {
-  font-size: var(--step-4);
-  font-stretch: 100%;
-  font-weight: 800;
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
-  color: var(--kesar);
+.tally__figure {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2rem + 3.6vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-:lang(hi) .tally__row strong {
-  line-height: 1.3;
+.tally__row--plain .tally__figure {
+  color: rgb(238 231 215 / 0.55);
 }
 
-.tally__row--plain strong {
-  color: var(--thread-forecast);
-}
-
+/* Frost nights, one mark each: filled where Pehra called, half where it gave a heads-up,
+   an empty ring where it did not. */
 .marks {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
 }
 
-.marks span {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  border: 2.5px solid var(--chalk-faint);
-  transform: rotate(5deg);
+.marks > span {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  border: 1px solid rgb(238 231 215 / 0.5);
 }
 
-.marks span:nth-child(3n + 1) {
-  transform: rotate(-7deg);
+.marks > [data-mark='called'] {
+  border-color: var(--khadiya);
+  background: var(--khadiya);
 }
 
-.marks span:nth-child(4n + 2) {
-  transform: rotate(11deg);
-}
-
-.marks span[data-mark='called'] {
-  border-color: var(--kesar);
-  background: var(--kesar);
-}
-
-.tally__row--plain .marks span[data-mark='called'] {
-  border-color: var(--thread-forecast);
-  background: var(--thread-forecast);
-}
-
-/* The pinch of cloth at the heart of a tied knot. */
-.marks span[data-mark='called']::after,
-.marks span[data-mark='heads-up']::after {
-  content: '';
-  position: absolute;
-  inset: 5.5px;
-  border-radius: 2px;
-  background: var(--kajal);
-}
-
-.marks span[data-mark='heads-up'] {
-  border-color: var(--kesar);
-  border-style: dashed;
-}
-
-.marks span[data-mark='heads-up']::after {
-  background: var(--kesar);
+.marks > [data-mark='heads-up'] {
+  border-color: var(--khadiya);
+  background: linear-gradient(90deg, var(--khadiya) 50%, transparent 50%);
 }
 
 .facts {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.facts li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--gap-3);
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts span {
+  color: var(--ink-2);
+}
+
+.facts strong {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.score__notes {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.score__notes p {
+  max-width: 58ch;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--khadiya);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 160ms ease-out;
+}
+
+.quiet-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- the watch on AWS (only on a site built against the deployed stack) ---------- */
+
+.aws__code {
+  color: var(--ink-2);
+}
+
+.watch {
   display: grid;
   gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  justify-self: stretch;
-  max-width: 34rem;
-}
-
-.facts li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.55rem 0;
-  border-bottom: 1.5px dashed var(--chalk-faint);
-}
-
-.facts strong {
-  font-size: var(--step-2);
-  font-stretch: 100%;
-  font-variant-numeric: tabular-nums;
-}
-
-.score .chalk-button {
-  margin-top: 0.5rem;
-}
-
-/* What Pehra is not. */
-/* Where AWS fits: the night's hours, knotted on one running stitch. */
-.aws {
-  display: grid;
-  gap: var(--gap-3);
-  justify-items: start;
-  padding: var(--gap-5) var(--edge);
-  border-top: 1.5px dashed var(--chalk-faint);
-}
-
-.aws__lead,
-.aws__code {
-  max-width: 60ch;
-}
-
-.aws__code {
-  margin-top: var(--gap-2);
-  color: var(--chalk-soft);
-}
-
-.watch {
-  display: grid;
-  gap: var(--gap-4);
-  margin: var(--gap-2) 0 0;
-  padding: 0;
-  list-style: none;
+  border-top: 1px solid var(--rule);
 }
 
 .watch > li {
-  position: relative;
   display: grid;
-  gap: 0.45rem;
-  align-content: start;
-  padding-left: 2.25rem;
+  gap: 0.4rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
-/* A knot for each hour. */
-.watch > li::before {
-  content: '';
-  position: absolute;
-  left: 0.15rem;
-  top: 0.6rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 3.5px;
-  background: var(--kesar);
-  transform: rotate(10deg);
-  box-shadow: 0 0 0 5px var(--kajal);
-}
+@media (min-width: 40rem) {
+  .watch > li {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
 
-/* The stitch to the next hour. */
-.watch > li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: calc(0.15rem + 6px);
-  top: 1.6rem;
-  bottom: calc(-1 * var(--gap-4) + 0.4rem);
-  border-left: 2.5px dashed var(--sarson);
-  opacity: 0.75;
+  .watch > li > :not(.watch__when) {
+    grid-column: 2;
+  }
 }
 
 .watch__when {
-  color: var(--kesar);
-  font-size: var(--step-2);
-  font-stretch: 100%;
-  font-weight: 750;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.2;
 }
 
 .watch__what {
-  max-width: 46ch;
+  max-width: 52ch;
+  color: var(--ink-2);
 }
 
 .watch__aws {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 1.25rem;
-  margin: 0.15rem 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--sarson);
-  font-size: var(--step--1);
-  font-weight: 600;
-}
-
-/* Under an hour the names stack, one to a line. */
-.watch .watch__aws {
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.limits {
-  display: grid;
-  gap: var(--gap-3);
-  padding: var(--gap-5) var(--edge);
-  border-top: 1.5px dashed var(--chalk-faint);
-}
-
-.limits ul {
-  display: grid;
-  gap: 0.8rem 2.5rem;
+  gap: 0.2rem 1.1rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  color: var(--ink-3);
+  font-size: var(--step--1);
+}
+
+.aws > .watch__aws {
+  grid-column: 1 / -1;
+}
+
+/* ---------- what Pehra is not ---------- */
+
+.limits ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
 }
 
 .limits li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.8rem;
-  max-width: 52ch;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.5;
 }
 
-.limits li::before {
-  content: '';
-  margin-top: 0.55em;
+@media (min-width: 72rem) {
+  .limits ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
 }
+
+/* ---------- the foot of the page ---------- */
 
 .foot {
   display: grid;
-  gap: 0.4rem;
-  padding: var(--gap-4) var(--edge) var(--gap-5);
-  color: var(--chalk-soft);
+  gap: 1.25rem 3rem;
+  width: 100%;
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 3.5rem var(--edge) 4.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-3);
   font-size: var(--step--1);
-  border-top: 1.5px dashed var(--chalk-faint);
 }
 
-.foot p {
-  max-width: 70ch;
+.foot__name {
+  color: var(--ink-1);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
 }
 
-@media (min-width: 62rem) {
-  .hero {
-    grid-template-rows: none;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    height: 100svh;
-    padding-top: 0;
-  }
-
-  .hero__words {
-    align-content: center;
-    gap: 1rem;
-    padding: 5rem 2.5rem 3rem var(--edge);
-  }
-
-  .hero h1 {
-    font-size: clamp(2.4rem, 4.3vw, 4.2rem);
-  }
-
-  :lang(hi) .hero h1 {
-    font-size: clamp(2.2rem, 4vw, 3.9rem);
-  }
-
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
-  }
-
-  .steps li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tally {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3rem;
-    max-width: 60rem;
-  }
-
-  .limits ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .watch {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.5rem;
-  }
-
-  .watch > li {
-    padding: 2.4rem 0 0;
-  }
-
-  .watch > li::before {
-    left: 0;
-    top: 0.3rem;
-  }
-
-  .watch > li:not(:last-child)::after {
-    left: 1.5rem;
-    right: -2.25rem;
-    top: calc(0.3rem + 6px);
-    bottom: auto;
-    border-left: 0;
-    border-top: 2.5px dashed var(--sarson);
-  }
-
+.foot__gloss {
+  margin-left: 0.4rem;
+  color: var(--ink-3);
+  font-size: 1.0625rem;
+  font-style: italic;
 }
 
-/* ── Craft layer ────────────────────────────────────────────────────────────────
-   Block-printed cloth, not glow: a hand-woven grain under the whole page, a kangura border
-   (the stepped merlon of a Shekhawati wall and an ajrakh selvedge) printed in chalk, and the
-   headline sewn with the chart's two threads. */
-
-.landing h2 {
-  font-size: clamp(var(--step-3), 6vw, var(--step-4));
-  font-stretch: 100%;
-  font-weight: 650;
-  letter-spacing: -0.018em;
-  line-height: 1.04;
+:lang(hi) .foot__gloss {
+  font-style: normal;
 }
 
-:lang(hi) .landing h2 {
-  letter-spacing: 0;
-  line-height: 1.28;
-}
-
-.hero h1 {
-  font-size: clamp(2.05rem, 9.4vw, 4.75rem);
-  font-stretch: 100%;
-  font-weight: 700;
-  letter-spacing: -0.028em;
-  line-height: 1.02;
-}
-
-:lang(hi) .hero h1 {
-  letter-spacing: 0;
-}
-
-/* Each sentence is sewn with its own thread: the forecast in pale indigo, the thermometer in
-   saffron, exactly as the two threads run across the cloth beside it. */
-.hero h1 span {
-  text-decoration-line: underline;
-  text-decoration-style: dashed;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.16em;
-  text-decoration-skip-ink: none;
-  text-decoration-color: color-mix(in srgb, currentColor 62%, transparent);
-}
-
-.hero h1 .hero__station {
-  margin-top: 0.12em;
-}
-
-.hero__promise {
-  color: var(--chalk-soft);
-  max-width: 26ch;
-}
-
-/* The wall: flat ochre, block-printed with a faint dabu buti, framed by a printed kangura. */
-.wall {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23f6f1e4' fill-opacity='.075'%3E%3Ccircle cx='14' cy='9.5' r='3.2'/%3E%3Ccircle cx='14' cy='18.5' r='3.2'/%3E%3Ccircle cx='9.5' cy='14' r='3.2'/%3E%3Ccircle cx='18.5' cy='14' r='3.2'/%3E%3Ccircle cx='42' cy='42' r='1.7'/%3E%3C/g%3E%3C/svg%3E"),
-    var(--geru-deep);
-  padding-block: calc(var(--gap-5) + 22px);
-}
-
-.wall::before,
-.wall::after {
-  content: none;
-}
-
-.wall__border {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 16px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath fill='%23f6f1e4' d='M0 13h3v-3h3V7h3V4h6v3h3v3h3v3h3v3H0z'/%3E%3Ccircle cx='12' cy='1.7' r='1.5' fill='%23f2a20c'/%3E%3C/svg%3E") 0 0 / 24px 16px repeat-x;
-}
-
-.wall__border--top {
-  top: 10px;
-}
-
-.wall__border--foot {
-  bottom: 10px;
-  transform: scaleY(-1);
-}
-
-.steps h3 {
-  font-stretch: 100%;
-  font-weight: 650;
-}
-
-/* On a wide screen the score sits beside its explanation, the way a ledger keeps the sum in
-   the right-hand column: words on the left, the knots and counts on the right. */
-.score__sum {
+.foot div {
   display: grid;
-  gap: var(--gap-3);
-  justify-self: stretch;
+  gap: 0.4rem;
 }
 
-@media (min-width: 62rem) {
-  .score {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    grid-template-rows: auto auto auto auto auto 1fr;
-    grid-template-areas:
-      'title title'
-      'body sum'
-      'first sum'
-      'every sum'
-      'link sum'
-      '. sum';
-    column-gap: clamp(3rem, 7vw, 7rem);
-    align-items: start;
-  }
-
-  .score > h2 {
-    grid-area: title;
-  }
-
-  .score > p:nth-of-type(1) {
-    grid-area: body;
-  }
-
-  .score > p:nth-of-type(2) {
-    grid-area: first;
-  }
-
-  .score > p:nth-of-type(3) {
-    grid-area: every;
-  }
-
-  .score > .chalk-button {
-    grid-area: link;
-  }
-
-  .score__sum {
-    grid-area: sum;
-  }
-
-  .score__sum > .tally {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 60rem) {
+  .foot {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }

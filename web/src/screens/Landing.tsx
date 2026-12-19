@@ -1,19 +1,15 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { Cloth } from '../cloth/Cloth'
-import { Lantern } from '../cloth/Lantern'
+import { useEffect, useRef } from 'react'
 import { FIRST_NIGHT, PROOF, loadReplay } from '../data/replays'
 import type { Replay } from '../data/types'
+import { Film } from '../film/Film'
 import { degrees, longDate } from '../i18n/format'
 import { useLang } from '../i18n/lang'
 import type { Key } from '../i18n/strings'
-import { nightGeometry } from '../night/geometry'
-import { Threads } from '../night/Threads'
 import { Picture } from '../pictures/Mandana'
 import type { PictureName } from '../pictures/Mandana'
 import { href } from '../router'
 import './landing.css'
 
-const CALL_MINUTE = 90
 const FROST = ['hit', 'miss', 'heads_up_frost']
 const STEPS: PictureName[] = ['sky', 'tally', 'speaker']
 const LIMITS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -46,9 +42,11 @@ function Services({ names, label }: { names: string[]; label: string }) {
 function OnAws() {
   const { t } = useLang()
   return (
-    <section className="aws" aria-labelledby="aws-title">
-      <h2 id="aws-title">{t('aws.title')}</h2>
-      <p className="aws__lead">{t('aws.lead')}</p>
+    <section className="aws band" aria-labelledby="aws-title">
+      <div className="band__head">
+        <h2 id="aws-title">{t('aws.title')}</h2>
+        <p className="band__lead">{t('aws.lead')}</p>
+      </div>
       <ol className="watch" role="list">
         {ON_AWS.map(({ hour, services }) => {
           const when = t(`aws.${hour}.when` as Key)
@@ -69,10 +67,11 @@ function OnAws() {
 
 type Mark = 'called' | 'heads-up' | 'missed'
 
-/** One knot per frost night: tied solid when the night was called. */
+/** One mark per frost night: filled where the night was called, half where only a heads-up
+    went out, an empty ring where nothing did. */
 function Marks({ marks, label }: { marks: Mark[]; label: string }) {
   return (
-    <div className="marks" role="img" aria-label={label} data-knots>
+    <div className="marks" role="img" aria-label={label} data-marks>
       {marks.map((mark, i) => (
         <span key={i} data-mark={mark} />
       ))}
@@ -80,21 +79,30 @@ function Marks({ marks, label }: { marks: Mark[]; label: string }) {
   )
 }
 
-/** One, two or three knots: the step's number for someone who does not read numerals. */
-function Count({ n }: { n: number }) {
+/** The printed border at the end of the night's cloth: a keri and a dot, again and again,
+    indigo printed on indigo, between two fine lines. Used once. */
+function Selvedge() {
   return (
-    <span className="count" aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => (
-        <span key={i} />
-      ))}
-    </span>
+    <svg className="selvedge" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <defs>
+        <pattern id="selvedge-block" width="44" height="30" patternUnits="userSpaceOnUse">
+          <path d="M14.2 7.5c5 .6 6.8 7.8 3.9 12.3-2.4 3.9-9.9 4.1-11.3-.8-1.5-4.7 3-7.6 6.4-7.2 2.1.2 2.3-2.6 1-4.3z" />
+          <circle cx="13" cy="16.2" r="1.3" className="selvedge__eye" />
+          <circle cx="33" cy="9.5" r="1.1" />
+          <circle cx="33" cy="15" r="1.6" />
+          <circle cx="33" cy="20.5" r="1.1" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="100%" height="1" className="selvedge__line" />
+      <rect x="0" y="3" width="100%" height="30" fill="url(#selvedge-block)" />
+      <rect x="0" y="35" width="100%" height="1" className="selvedge__line" />
+    </svg>
   )
 }
 
 export function Landing() {
   const { lang, t } = useLang()
   const replay = loadReplay(FIRST_NIGHT) as Replay
-  const geo = useMemo(() => nightGeometry(replay), [replay])
   const { headline, tally, first_run: firstRun, memories } = PROOF
   const every = PROOF.every_night
   const everyNightLine = t('score.every', {
@@ -102,8 +110,6 @@ export function Landing() {
     called: every.counts.hit ?? 0, headsup: every.counts.heads_up_frost ?? 0, missed: every.counts.miss ?? 0,
     plain: every.baseline_counts.hit ?? 0,
   })
-  const coldest = geo.stationAt?.minutes ?? 14 * 60
-  const threshold = replay.decision.threshold ?? 2
 
   const frostNights = PROOF.reported_nights.nights.filter((night) => FROST.includes(night.outcome))
   const pehraMarks = frostNights.map<Mark>((night) =>
@@ -126,128 +132,94 @@ export function Landing() {
     }
   }, [])
 
+  const opening = (
+    <div className="opening">
+      <p className="opening__dateline">{t('landing.dateline', { date: longDate(headline.evening, lang) })}</p>
+      <h1 id="film-title" className="opening__title" data-split>
+        <span className="opening__forecast">{t('landing.forecast', { forecast: degrees(headline.forecast_min) })}</span>{' '}
+        <span className="opening__station">{t('landing.station', { station: degrees(headline.station_min) })}</span>
+      </h1>
+      <p className="opening__promise">{t('landing.promise')}</p>
+      <a className="patch" href={href.night(FIRST_NIGHT)}>
+        {t('landing.watch')}
+      </a>
+    </div>
+  )
+
   return (
     <article className="landing" ref={pageRef}>
-      <section className="hero">
-        <div className="hero__words">
-          <p className="hero__dateline">{t('landing.dateline', { date: longDate(headline.evening, lang) })}</p>
-          <h1>
-            <span className="hero__forecast">{t('landing.forecast', { forecast: degrees(headline.forecast_min) })}</span>{' '}
-            <span className="hero__station">{t('landing.station', { station: degrees(headline.station_min) })}</span>
-          </h1>
-          <p className="hero__promise">{t('landing.promise')}</p>
-          <a className="patch" href={href.night(FIRST_NIGHT)}>
-            {t('landing.watch')}
-          </a>
+      <Film replay={replay} hero={opening} />
+
+      <Selvedge />
+
+      <section className="how band" aria-labelledby="how-title">
+        <div className="band__head">
+          <h2 id="how-title">{t('how.title')}</h2>
         </div>
-
-        <Cloth
-          className="hero__cloth"
-          intro
-          hour={geo.clockAt(coldest)}
-          frost={geo.frostAt(coldest)}
-          fieldFrost={geo.fieldFrostAt(coldest)}
-          lit
-          lanternX={geo.x(CALL_MINUTE)}
-          skyTop={geo.skyTop}
-          fieldTop={geo.fieldTop}
-          label={t('landing.cloth')}
-        >
-          {(shown) => {
-            const sewn = Math.min(coldest, Math.max(0, (shown.hour - 16) * 60))
-            return (
-              <>
-                <Threads
-                  geo={geo}
-                  shown={shown}
-                  minutes={sewn}
-                  sewnTo={sewn}
-                  needle={false}
-                  dangerLabel={`${degrees(threshold, 0)}°C`}
-                  stationLabel={`${degrees(headline.station_min)}°C`}
-                />
-                <span
-                  className="hero__lantern"
-                  style={{ left: `${geo.x(CALL_MINUTE) * 100}%`, top: `${geo.fieldTop * 100}%` }}
-                >
-                  <Lantern size={54} lit={sewn >= CALL_MINUTE} />
-                </span>
-              </>
-            )
-          }}
-        </Cloth>
-      </section>
-
-      <section className="wall">
-        <span className="wall__border wall__border--top" data-unroll aria-hidden="true" />
-        <h2>{t('how.title')}</h2>
         <ol className="steps" role="list" aria-label={t('how.title')}>
           {STEPS.map((picture, i) => (
             <li key={picture} data-chalk>
-              <Picture name={picture} size={104} framed />
-              <div>
-                <Count n={i + 1} />
-                <h3>{t(`how.${i + 1}.title` as Key)}</h3>
-                <p>{t(`how.${i + 1}.body` as Key, { gap: degrees(memories.fatehpur.gap_clear_mean) })}</p>
-              </div>
+              <Picture name={picture} size={56} className="steps__picture" />
+              <h3>{t(`how.${i + 1}.title` as Key)}</h3>
+              <p>{t(`how.${i + 1}.body` as Key, { gap: degrees(memories.fatehpur.gap_clear_mean) })}</p>
             </li>
           ))}
         </ol>
-        <span className="wall__border wall__border--foot" data-unroll aria-hidden="true" />
       </section>
 
-      <section className="score">
-        <h2>{t('score.title')}</h2>
-        <p className="score__body">
-          {t('score.body', { n: tally.nights })} {t('score.frost', { n: tally.frost_nights })}
-        </p>
+      <section className="score band" aria-labelledby="score-title">
+        <div className="band__head">
+          <h2 id="score-title">{t('score.title')}</h2>
+          <p className="band__lead">
+            {t('score.body', { n: tally.nights })} {t('score.frost', { n: tally.frost_nights })}
+          </p>
+        </div>
 
         <div className="score__sum">
-        <div className="tally">
-          <div className="tally__row">
-            <p>
-              <span className="tally__who">{t('score.pehra')}</span>
-              <strong>{t('score.of', { a: tally.pehra_called, b: tally.frost_nights })}</strong>
-            </p>
-            <Marks marks={pehraMarks} label={t('score.marks.pehra', { a: tally.pehra_called, b: tally.frost_nights })} />
+          <div className="tally">
+            <div className="tally__row">
+              <p className="tally__who">{t('score.pehra')}</p>
+              <p className="tally__figure figures">{t('score.of', { a: tally.pehra_called, b: tally.frost_nights })}</p>
+              <Marks marks={pehraMarks} label={t('score.marks.pehra', { a: tally.pehra_called, b: tally.frost_nights })} />
+            </div>
+            <div className="tally__row tally__row--plain">
+              <p className="tally__who">{t('score.plain')}</p>
+              <p className="tally__figure figures">{t('score.of', { a: tally.plain_called, b: tally.frost_nights })}</p>
+              <Marks marks={plainMarks} label={t('score.marks.plain', { a: tally.plain_called, b: tally.frost_nights })} />
+            </div>
           </div>
-          <div className="tally__row tally__row--plain">
-            <p>
-              <span className="tally__who">{t('score.plain')}</span>
-              <strong>{t('score.of', { a: tally.plain_called, b: tally.frost_nights })}</strong>
-            </p>
-            <Marks marks={plainMarks} label={t('score.marks.plain', { a: tally.plain_called, b: tally.frost_nights })} />
-          </div>
-        </div>
 
-        <ul className="facts" role="list" aria-label={t('score.title')}>
-          <li>
-            <span>{t('score.headsup')}</span>
-            <strong>{tally.pehra_heads_up}</strong>
-          </li>
-          <li>
-            <span>{t('score.missed')}</span>
-            <strong>{tally.pehra_missed}</strong>
-          </li>
-          <li>
-            <span>{t('score.false', { n: tally.clear_nights })}</span>
-            <strong>{tally.false_alarms}</strong>
-          </li>
-        </ul>
+          <ul className="facts figures" role="list" aria-label={t('score.title')}>
+            <li>
+              <span>{t('score.headsup')}</span>
+              <strong>{tally.pehra_heads_up}</strong>
+            </li>
+            <li>
+              <span>{t('score.missed')}</span>
+              <strong>{tally.pehra_missed}</strong>
+            </li>
+            <li>
+              <span>{t('score.false', { n: tally.clear_nights })}</span>
+              <strong>{tally.false_alarms}</strong>
+            </li>
+          </ul>
+
+          <div className="score__notes">
+            <p>{t('fog.score', { first: firstRun.counts.false_alarm ?? 0, fog: firstRun.changed.length })}</p>
+            <p>{everyNightLine}</p>
+            <a className="quiet-link" href={href.proof}>
+              {t('score.link')}
+            </a>
+          </div>
         </div>
-        <p className="score__firstrun">
-          {t('fog.score', { first: firstRun.counts.false_alarm ?? 0, fog: firstRun.changed.length })}
-        </p>
-        <p className="score__firstrun">{everyNightLine}</p>
-        <a className="chalk-button" href={href.proof}>
-          {t('score.link')}
-        </a>
       </section>
 
       {onAws() && <OnAws />}
 
-      <section className="limits">
-        <h2>{t('limits.title')}</h2>
+      <section className="limits band" aria-labelledby="limits-title">
+        <div className="band__head">
+          <h2 id="limits-title">{t('limits.title')}</h2>
+        </div>
         <ul role="list" aria-label={t('limits.title')}>
           {LIMITS.map((n) => (
             <li key={n}>{t(`limits.${n}` as Key)}</li>
@@ -256,8 +228,13 @@ export function Landing() {
       </section>
 
       <footer className="foot">
-        <p>{t('footer.data')}</p>
-        <p>{t('footer.simulated')}</p>
+        <p className="foot__name">
+          <span>{t('brand.name')}</span> <span className="foot__gloss">{t('brand.gloss')}</span>
+        </p>
+        <div>
+          <p>{t('footer.data')}</p>
+          <p>{t('footer.simulated')}</p>
+        </div>
       </footer>
     </article>
   )

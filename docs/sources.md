@@ -19,7 +19,9 @@ The problem itself (crop losses, official warning wording, the end of the distri
 
 ## Fonts
 
-[Anek Devanagari and Anek Latin](https://github.com/EkType/Anek), by the Anek Project Authors, under the SIL Open Font License 1.1 (no reserved font name). Taken from the `@fontsource-variable` packages and cut by `web/scripts/subset_fonts.py` to the weights, widths and characters Pehra uses; the licence is in `web/src/assets/fonts/OFL.txt`.
+[Anek Devanagari and Anek Latin](https://github.com/EkType/Anek), by the Anek Project Authors, under the SIL Open Font License 1.1 (no reserved font name). Taken from the `@fontsource-variable` packages and cut by `web/scripts/subset_fonts.py` to the weights, widths and characters Pehra uses; the licence is in `web/src/assets/fonts/OFL.txt`. Anek sets all body text, and everything on a farmer's page.
+
+[Tiro Devanagari Hindi](https://github.com/TiroTypeworks/Indigo), by Tiro Typeworks for the Indigo Project, under the SIL Open Font License 1.1. Taken from the `@fontsource/tiro-devanagari-hindi` package (regular in Devanagari and Latin, italic in Latin); the licence is in `web/src/assets/fonts/OFL-Tiro.txt`. It sets the headings and figures of the visitors' pages only: a farmer's page never asks for it, so a farmer's phone never downloads it.
 
 ## Motion libraries
 
@@ -27,8 +29,10 @@ Loaded only by the site's own pages (the first page for now), after the page has
 
 | Library | Used for | Licence |
 |---|---|---|
-| [GSAP](https://gsap.com/) 3.15 with ScrollTrigger and DrawSVGPlugin | Drawing the chalk pictures line by line, tying the score's knots, unrolling the printed border | [GSAP Standard "no charge" licence](https://gsap.com/standard-license) |
-| [Lenis](https://github.com/darkroomengineering/lenis) 1.3 | Even, smooth scrolling of the long first page | MIT |
+| [GSAP](https://gsap.com/) 3.15 with ScrollTrigger, SplitText and DrawSVGPlugin | The opening headline rising line by line; the drawings of how the watch works drawn line by line | [GSAP Standard "no charge" licence](https://gsap.com/standard-license) |
+| [Lenis](https://github.com/darkroomengineering/lenis) 1.3 | Even, smooth scrolling of the long first page, which the night film follows | MIT |
+
+The night film itself (`web/src/film`) uses no library: the chart is SVG drawn from the night's file, the seedlings are generated from a fixed seed, and the frost is grown needle by needle on a canvas (a needle out from each leaf edge that faces the sky, side needles at sixty degrees, as ice grows).
 
 ## Services
 

@@ -37,6 +37,15 @@ export function clock(when: string | number, lang: Lang): string {
   return `${part} ${hour % 12 || 12}:${minute}`
 }
 
+/** An hour on a chart's axis: "6 pm", or in Hindi "शाम 6". */
+export function hourLabel(when: string | number, lang: Lang): string {
+  const at = new Date(when)
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: IST }).format(at))
+  if (lang === 'en') return `${hour % 12 || 12} ${hour < 12 ? 'am' : 'pm'}`
+  const part = hour >= 4 && hour < 12 ? 'सुबह' : hour >= 12 && hour < 16 ? 'दोपहर' : hour >= 16 && hour < 20 ? 'शाम' : 'रात'
+  return `${part} ${hour % 12 || 12}`
+}
+
 /** One decimal with a true minus sign: -0.4 becomes "−0.4". */
 export function degrees(value: number, digits = 1): string {
   const fixed = value.toFixed(digits)

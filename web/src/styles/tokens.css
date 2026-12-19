@@ -1,24 +1,35 @@
-/* Pehra's colours and type. Colours are named for what they are in Shekhawati. */
+/* Pehra's colours and type. Colours are named for what they are in Shekhawati: the night is
+   indigo dye, the words are unbleached cotton, saffron marks only the thermometer and the one
+   thing to do, and white with blue in it is kept for frost. */
 :root {
-  --kajal: #0a0e24; /* lamp-black: deepest night */
-  --neel: #162259; /* indigo: the dyed ground */
-  --neel-pale: #33438a; /* indigo, once washed */
-  --geru: #b5532e; /* red ochre: dusk and earth */
-  --geru-deep: #7e3519; /* an ochre wall in shade; chalk reads on it at 7:1 */
-  --kesar: #f2a20c; /* saffron: the lantern, the call */
-  --sarson: #e8c52a; /* mustard bloom */
-  --khadiya: #f6f1e4; /* chalk: frost and text */
-  --tota: #2f8f5b; /* parrot green: confirmed, safe */
-  --majith: #a3262a; /* madder red: a wrong night */
+  --kajal: #0b1130; /* the indigo vat at its darkest: the night ground */
+  --neel: #19224f; /* indigo, dyed once */
+  --neel-pale: #2e3a75; /* indigo, washed */
+  --geru: #a9583a; /* red ochre: dusk and earth */
+  --geru-deep: #7a3a20; /* an ochre wall in shade; cotton reads on it at 7:1 */
+  --kesar: #e9a23b; /* saffron: the thermometer's reading and the one thing to do */
+  --sarson: #d9b84a; /* mustard bloom */
+  --khadiya: #eee7d7; /* unbleached cotton: the words */
+  --hima: #e4eef6; /* frost, and nothing else */
+  --tota: #3f9a6b; /* parrot green: confirmed, safe */
+  --majith: #b44a3e; /* madder: a wrong night */
 
-  --chalk-soft: rgb(246 241 228 / 0.74);
-  --chalk-faint: rgb(246 241 228 / 0.3);
-  --thread-forecast: #a9bdf0; /* pale indigo thread */
+  --chalk-soft: rgb(238 231 215 / 0.74);
+  --chalk-faint: rgb(238 231 215 / 0.3);
+  --thread-forecast: #8fa0d4; /* the forecast: pale indigo */
+
+  /* Cotton at three strengths, and the hairline. */
+  --ink-1: #eee7d7;
+  --ink-2: rgb(238 231 215 / 0.72);
+  --ink-3: rgb(238 231 215 / 0.5);
+  --rule: rgb(238 231 215 / 0.16);
+  --rule-soft: rgb(238 231 215 / 0.08);
 
   --font: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Noto Sans Devanagari', sans-serif;
   --font-hi: 'Anek Devanagari Variable', 'Anek Latin Variable', 'Noto Sans Devanagari', sans-serif;
+  --font-display: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', Georgia, serif;
 
-  /* A scale in fifths from 17px: 14 / 17 / 21 / 26 / 34 / 46 / 64 */
+  /* A scale after Bringhurst's: 14 / 17 / 21 / 26 / 34 / 46 / 64, with display sizes above. */
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
   --step-1: 1.3125rem;
@@ -26,14 +37,23 @@
   --step-3: 2.125rem;
   --step-4: 2.875rem;
   --step-5: 4rem;
+  --display: clamp(2.35rem, 1.2rem + 5.2vw, 5.5rem);
 
   --gap-1: 0.375rem;
   --gap-2: 0.75rem;
   --gap-3: 1.25rem;
   --gap-4: 2rem;
   --gap-5: 3.5rem;
+  --gap-6: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* The cloth itself: a fine grain, the weave, and dye that took a little unevenly. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .55' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .91 0 0 0 0 .85 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+  --weave: repeating-linear-gradient(0deg, rgb(238 231 215 / 0.012) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(4 6 20 / 0.035) 0 1px, transparent 1px 3px);
+  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .25 0 0 0 0 .5 0 0 0 .32 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 
   --tap: 56px; /* smallest thing a thumb is asked to hit */
-  --page: 68rem;
-  --edge: clamp(1rem, 4vw, 2.5rem);
+  --page: 74rem;
+  --edge: clamp(1.25rem, 5vw, 4.5rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
