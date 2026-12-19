@@ -112,9 +112,12 @@ export function growField(box: Box, seed: number, dense: boolean): Field {
   const stems = row.flatMap((p) => p.stems.map((s) => poly(s, false))).join('')
 
   // Where crystals start: along the edges that face up, unless another leaf covers the spot.
+  // Crystals keep to the plant's size: on a small row they are short and set further apart, so
+  // the rime stays crisp at the edges instead of furring the whole plant.
   const seeds: Seed[] = []
-  const reach = dense ? 1 : 0.8
-  const gapAlong = dense ? 4.6 : 4.4
+  const size = Math.min(1, Math.max(0.5, tallest / (dense ? 96 : 74)))
+  const reach = (dense ? 1 : 0.8) * size
+  const gapAlong = (dense ? 4.6 : 4.4) * (1.5 - 0.5 * size)
   for (let pi = 0; pi < row.length; pi++) {
     const own = row[pi].leaves
     const next = row[pi + 1]?.leaves ?? [] // drawn after this plant, so in front of it
@@ -163,7 +166,7 @@ export function growField(box: Box, seed: number, dense: boolean): Field {
     }
   }
   // Hoar frost on the bare ground between the plants.
-  for (let x = rand() * 4; x < box.width; x += (dense ? 3.4 : 4) + rand() * 3) {
+  for (let x = rand() * 4; x < box.width; x += ((dense ? 3.4 : 4) + rand() * 3) * (2 - size)) {
     const a = (rand() - 0.5) * 1.1
     seeds.push({
       x, y: box.soil + 0.5, dx: Math.sin(a), dy: -Math.cos(a),

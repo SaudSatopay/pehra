@@ -139,25 +139,29 @@
   display: flex;
   align-items: flex-end;
   gap: var(--gap-2);
-  text-shadow: 0 2px 14px rgb(10 14 36 / 0.85), 0 0 3px rgb(10 14 36 / 0.9);
 }
 
 .sky-verdict__words p {
   margin: 0;
 }
 
-/* The words sit on a pool where the cloth was dipped twice: deeper dye, soft at the edges,
-   with the sky still showing round it. */
+/* The words sit on a panel of the night's deepest indigo, ruled down its left edge in the
+   verdict's colour, as the replay's notes are: the sky still shows round it. */
 .sky-verdict__words,
 .sky-verdict__pool {
-  border-radius: 1.75rem;
   background: rgb(10 14 36 / var(--scrim));
-  box-shadow: 0 0 1.4rem 1rem rgb(10 14 36 / var(--scrim));
 }
 
-/* A question that wraps gets a pool under each line, following the words. */
+.sky-verdict__words {
+  padding: 0.6rem 0.95rem 0.7rem 0.85rem;
+  border-left: 2px solid currentColor;
+  border-radius: 0 3px 3px 0;
+}
+
+/* A question that wraps gets the panel under each line, following the words. */
 .sky-verdict__pool {
-  padding: 0 0.15em;
+  padding: 0.04em 0.3em 0.08em;
+  border-radius: 3px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -208,7 +212,6 @@
   stroke: currentColor;
   stroke-width: 3;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 8px rgb(10 14 36 / 0.9));
 }
 
 /* Each sky-verdict differs in word, in shape (the mark above) and in colour. */

@@ -61,7 +61,7 @@ export function growFrost(seeds: Seed[], seed: number): Frost {
       x = nx
       y = ny
     }
-    if (rand() < 0.07) sparkles.push(x, y, when(reach), 1.6 + rand() * 1.8)
+    if (rand() < 0.07) sparkles.push(x, y, when(reach), (1.6 + rand() * 1.8) * Math.min(1, 0.5 + reach / 12))
   }
   return { needles: Float32Array.from(out), count: out.length / STRIDE, sparkles: Float32Array.from(sparkles) }
 }
@@ -100,20 +100,28 @@ export function drawFrost(
     }
     ctx.stroke()
   }
-  // A few tips catch the light once they are fully grown.
+  // A few tips catch the light once they are fully grown: a bright point with a faint glint.
   const s = frost.sparkles
-  ctx.strokeStyle = 'rgba(244, 249, 252, 0.85)'
-  ctx.lineWidth = 0.6
+  ctx.strokeStyle = 'rgba(244, 249, 252, 0.5)'
+  ctx.lineWidth = 0.5
   ctx.beginPath()
   for (let i = 0; i < s.length; i += 4) {
     if (s[i + 2] > grown) continue
     const r = s[i + 3] * Math.min(1, (grown - s[i + 2]) * 8)
     ctx.moveTo(s[i] - r, s[i + 1])
     ctx.lineTo(s[i] + r, s[i + 1])
-    ctx.moveTo(s[i], s[i + 1] - r)
-    ctx.lineTo(s[i], s[i + 1] + r)
+    ctx.moveTo(s[i], s[i + 1] - r * 0.6)
+    ctx.lineTo(s[i], s[i + 1] + r * 0.6)
   }
   ctx.stroke()
+  ctx.fillStyle = 'rgba(248, 251, 253, 0.95)'
+  ctx.beginPath()
+  for (let i = 0; i < s.length; i += 4) {
+    if (s[i + 2] > grown) continue
+    ctx.moveTo(s[i] + 0.8, s[i + 1])
+    ctx.arc(s[i], s[i + 1], 0.8, 0, Math.PI * 2)
+  }
+  ctx.fill()
 }
 
 /** How much frost stands on the field when the estimate reads `estimate`: none two degrees
