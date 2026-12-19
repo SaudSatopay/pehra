@@ -4,6 +4,7 @@
    get most of the height, because that is where the night is decided. */
 
 import type { Replay } from '../data/types'
+import { monotone } from '../film/scale'
 
 export const MINUTES = 17 * 60
 export const SKY_TOP = 0.15
@@ -51,24 +52,29 @@ export function nightGeometry(replay: Replay) {
 
   const points = replay.hours.map((hour) => ({ minutes: minutesOf(hour.time), hour }))
 
-  function at(minutes: number): Sample {
-    const clamped = Math.min(MINUTES, Math.max(0, minutes))
-    let index = points.findIndex((point) => point.minutes >= clamped)
-    if (index === -1) index = points.length - 1
-    const after = points[index]
-    const before = points[Math.max(0, index - 1)]
-    const share = after.minutes === before.minutes ? 0 : (clamped - before.minutes) / (after.minutes - before.minutes)
-    const blend = (key: keyof Sample): number | null => {
-      const from = before.hour[key]
-      const to = after.hour[key]
-      if (from === null || to === null) return to ?? from
-      return from + (to - from) * share
-    }
-    return { forecast: blend('forecast'), analysis: blend('analysis'), estimate: blend('estimate'), low: blend('low'), high: blend('high') }
-  }
-
   const line = (key: keyof Sample): Line =>
     points.filter((point) => point.hour[key] !== null).map((point) => [point.minutes, point.hour[key] as number])
+
+  // Between the hours, values are read off the same smooth curve the picture draws through
+  // them (src/film/scale.ts): it passes through every hour's value and never beyond its neighbours.
+  const curves = {
+    forecast: monotone(line('forecast')),
+    analysis: monotone(line('analysis')),
+    estimate: monotone(line('estimate')),
+    low: monotone(line('low')),
+    high: monotone(line('high')),
+  }
+
+  function at(minutes: number): Sample {
+    const clamped = Math.min(MINUTES, Math.max(0, minutes))
+    return {
+      forecast: curves.forecast.valueAt(clamped),
+      analysis: curves.analysis.valueAt(clamped),
+      estimate: curves.estimate.valueAt(clamped),
+      low: curves.low.valueAt(clamped),
+      high: curves.high.valueAt(clamped),
+    }
+  }
 
   const minTime = replay.decision.summary?.min_time
   const stationAt = replay.station && minTime

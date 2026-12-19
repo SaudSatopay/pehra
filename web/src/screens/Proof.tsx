@@ -3,6 +3,7 @@ import type { Counts, Outcome, ProofNight } from '../data/types'
 import { degrees, longDate } from '../i18n/format'
 import { useLang } from '../i18n/lang'
 import type { Key } from '../i18n/strings'
+import { Spread } from './Spread'
 import './proof.css'
 
 const OUTCOMES: Outcome[] = ['hit', 'heads_up_frost', 'miss', 'false_alarm', 'heads_up_clear', 'correct_quiet']
@@ -63,7 +64,7 @@ export function Proof() {
         <p className="proof__lede">{t('proof.generated')}</p>
       </header>
 
-      <section>
+      <section className="proof__intro">
         <p>{t('proof.method')}</p>
         <p>{t('proof.frost_rule')}</p>
         <p>{t('proof.plain_rule')}</p>
@@ -110,6 +111,9 @@ export function Proof() {
             </tbody>
           </table>
         </div>
+
+        <h3>{t('proof.chart.title')}</h3>
+        <Spread nights={reported.nights} danger={method.danger_temperature_c} placeName={placeName} />
 
         <div className="scroll" tabIndex={0} role="group" aria-label={t('proof.table.reported')}>
           <table aria-label={t('proof.table.reported')}>

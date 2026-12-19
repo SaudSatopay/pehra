@@ -113,3 +113,11 @@ export function drawFrost(ctx: CanvasRenderingContext2D, frost: Frost, grown: nu
   }
   ctx.stroke()
 }
+
+/** How much frost stands on the field when the estimate reads `estimate`: none two degrees
+    above danger, all of it a degree below. */
+export function frostFor(estimate: number | null, threshold: number): number {
+  if (estimate === null) return 0
+  const s = Math.min(1, Math.max(0, (threshold + 2 - estimate) / 3))
+  return s * s * (3 - 2 * s)
+}

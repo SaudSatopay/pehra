@@ -3,6 +3,7 @@ import { loadReplay } from '../data/replays'
 import { MINUTES, nightGeometry } from './geometry'
 
 const frost = nightGeometry(loadReplay('fatehpur-2026-12-13')!)
+const replayHour = (index: number) => loadReplay('fatehpur-2026-12-13')!.hours[index]
 const mild = nightGeometry(loadReplay('fatehpur-2026-12-12')!)
 const hindsight = nightGeometry(loadReplay('jalandhar-2023-01-16')!)
 
@@ -20,12 +21,17 @@ test('the danger temperature sits exactly on the edge of the field', () => {
   expect(frost.y(frost.top)).toBeCloseTo(frost.skyTop, 6)
 })
 
-test('values between the hours are read off a straight line', () => {
+test('values between the hours are read off the drawn curve: through each hour, never beyond its neighbours', () => {
   const five = frost.at(13 * 60)
   const six = frost.at(14 * 60)
   const between = frost.at(13 * 60 + 30)
-  expect(between.estimate).toBeCloseTo((five.estimate! + six.estimate!) / 2, 6)
-  expect(between.forecast).toBeCloseTo((five.forecast! + six.forecast!) / 2, 6)
+  for (const key of ['estimate', 'forecast'] as const) {
+    expect(between[key]!).toBeGreaterThanOrEqual(Math.min(five[key]!, six[key]!))
+    expect(between[key]!).toBeLessThanOrEqual(Math.max(five[key]!, six[key]!))
+  }
+  const hour = replayHour(13)
+  expect(five.estimate).toBeCloseTo(hour.estimate!, 6)
+  expect(five.forecast).toBeCloseTo(hour.forecast!, 6)
 })
 
 test('on the frost night the cold reaches the field and most of it turns white', () => {

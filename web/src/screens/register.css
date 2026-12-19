@@ -3,7 +3,7 @@
 .register {
   max-width: var(--page);
   margin: 0 auto;
-  padding: 5.5rem var(--edge) var(--gap-5); /* clear of the masthead, as the proof page is */
+  padding: 9rem var(--edge) 6rem; /* clear of the masthead, as the proof page is */
   display: flex;
   flex-direction: column;
   gap: var(--gap-4);
@@ -11,9 +11,8 @@
 
 .register__head h1 {
   margin: 0 0 var(--gap-2);
-  font-size: var(--step-4);
-  line-height: 1.05;
-  font-stretch: 100%;
+  font-size: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  line-height: 1;
 }
 
 .register__note {
@@ -41,12 +40,12 @@
 .row__page {
   min-height: 2.75rem;
   padding: 0 var(--gap-3);
-  border-radius: 0.5rem;
+  border-radius: 2px;
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--khadiya);
   background: transparent;
-  border: 2px solid var(--chalk-faint);
+  border: 1px solid rgb(238 231 215 / 0.42);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -144,8 +143,8 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--gap-2) var(--gap-3);
   padding: var(--gap-2) var(--gap-3);
-  border-left: 4px solid var(--chalk-faint);
-  background: rgb(246 241 228 / 0.04);
+  border-left: 2px solid var(--chalk-faint);
+  background: rgb(238 231 215 / 0.035);
 }
 
 .row[data-state='CALL'] { border-left-color: var(--kesar); }
@@ -170,8 +169,9 @@
 }
 
 .row__name {
+  font-family: var(--font-display);
   font-size: var(--step-1);
-  font-weight: 680;
+  font-weight: 400;
 }
 
 .row__meta {
@@ -184,8 +184,8 @@
 
 .row__label {
   padding: 0 0.4em;
-  border: 1.5px dashed var(--chalk-faint);
-  border-radius: 0.3em;
+  border: 1px solid rgb(238 231 215 / 0.32);
+  border-radius: 2px;
 }
 
 .row__verdict {
@@ -223,7 +223,7 @@
 .row__flags li {
   padding: 0.15em 0.6em;
   border-radius: 1em;
-  border: 1.5px solid var(--chalk-faint);
+  border: 1px solid var(--chalk-faint);
 }
 
 .row__flags li[data-urgent='true'] {

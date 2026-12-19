@@ -18,11 +18,15 @@ export type Box = {
 
 export type Series = [minutes: number, value: number][]
 
-/** The picture's frame for a stage of this size: phones keep the top for words. */
-export function frameFor(width: number, height: number): Box {
+/** The picture's frame for a stage of this size. The film keeps a phone's top for its words;
+    the instrument (one night, scrubbed by hand) gives the chart the whole height. */
+export function frameFor(width: number, height: number, mode: 'film' | 'instrument' = 'film'): Box {
   const wide = width >= 900
   const left = wide ? Math.max(56, width * 0.06) : 22
   const right = width - (wide ? Math.max(64, width * 0.07) : 40)
+  if (mode === 'instrument') {
+    return { width, height, left, right, top: height * 0.2, danger: height * 0.72, soil: height * 0.9 }
+  }
   return {
     width,
     height,

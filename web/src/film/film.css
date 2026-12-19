@@ -77,20 +77,16 @@
 }
 
 /* Each leaf: ink against the sky, its edge lit faintly; as frost forms the edge turns white. */
-.film__leaves {
-  --rime: 0;
-}
-
 .film__leaf {
   fill: #04071a;
-  stroke: rgb(228 238 246 / calc(0.2 + var(--rime) * 0.6));
-  stroke-width: calc(0.7px + var(--rime) * 0.5px);
+  stroke: rgb(228 238 246 / calc(0.2 + var(--rime, 0) * 0.6));
+  stroke-width: calc(0.7px + var(--rime, 0) * 0.5px);
   stroke-linejoin: round;
 }
 
 .film__rib {
   fill: none;
-  stroke: rgb(238 231 215 / calc(0.1 + var(--rime) * 0.18));
+  stroke: rgb(238 231 215 / calc(0.1 + var(--rime, 0) * 0.18));
   stroke-width: 0.7;
 }
 
@@ -440,4 +436,27 @@
     left: auto;
     width: auto;
   }
+}
+
+/* The same picture, held at a chosen minute (src/film/Instrument.tsx). */
+.instrument {
+  position: relative;
+  overflow: hidden;
+}
+
+.instrument > .film__sky,
+.instrument__rime {
+  position: absolute;
+  inset: 0;
+}
+
+/* On a phone the readout under the picture names the lines, in their colours. */
+@media (max-width: 40rem) {
+  .instrument .film__label {
+    display: none;
+  }
+}
+
+.instrument .film__danger text {
+  transition: opacity 200ms ease-out;
 }

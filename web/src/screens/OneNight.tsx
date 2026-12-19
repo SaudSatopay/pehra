@@ -3,14 +3,12 @@ import type { KeyboardEvent } from 'react'
 import { earcon } from '../audio/earcon'
 import { player } from '../audio/player'
 import type { Voice } from '../audio/player'
-import { Cloth } from '../cloth/Cloth'
-import { Lantern } from '../cloth/Lantern'
 import { FIRST_NIGHT, NIGHTS, loadReplay } from '../data/replays'
 import type { Outcome, Replay } from '../data/types'
-import { clock, degrees, longDate } from '../i18n/format'
+import { clock, degrees, hourLabel, longDate } from '../i18n/format'
 import { useLang } from '../i18n/lang'
+import { Instrument } from '../film/Instrument'
 import { MINUTES, nightGeometry } from '../night/geometry'
-import { Threads } from '../night/Threads'
 import { Picture } from '../pictures/Mandana'
 import type { PictureName } from '../pictures/Mandana'
 import { href } from '../router'
@@ -144,44 +142,34 @@ function Night({ replay }: { replay: Replay }) {
           </p>
         </header>
 
-        <Cloth
-          className="night__cloth"
-          hour={geo.clockAt(minutes)}
-          frost={geo.frostAt(minutes)}
-          fieldFrost={geo.fieldFrostAt(minutes)}
-          lit={lit}
-          lanternX={geo.x(CALL_MINUTE)}
-          skyTop={geo.skyTop}
-          fieldTop={geo.fieldTop}
-          seed={replay.evening.length + Number(replay.evening.slice(-2)) * 31}
+        <Instrument
+          className="night__picture"
+          replay={replay}
+          minutes={minutes}
           label={t('night.cloth', { date, place })}
+          dangerLabel={t('series.danger', { crop, t: degrees(threshold, 0) })}
+          dangerAfter={speaks ? CALL_MINUTE : undefined}
+          names={{
+            forecast: t(replay.label === 'HINDSIGHT' ? 'series.analysis' : 'series.forecast'),
+            estimate: t('readout.estimate'),
+          }}
         >
-          {(shown) => (
+          {(scale) => (
             <>
-              <Threads
-                geo={geo}
-                shown={shown}
-                minutes={minutes}
-                dangerLabel={`${degrees(threshold, 0)}°C`}
-                stationLabel={station ? `${degrees(station.value)}°C` : null}
-              />
-              {speaks ? (
+              {speaks && (
                 <button
                   type="button"
-                  className="night__lantern"
-                  style={{ left: `${geo.x(CALL_MINUTE) * 100}%`, top: `${geo.fieldTop * 100}%` }}
+                  className="night__call"
+                  data-lit={lit ? 'true' : 'false'}
+                  style={{
+                    left: `${(scale.x(CALL_MINUTE) / scale.box.width) * 100}%`,
+                    top: `${(scale.box.danger / scale.box.height) * 100}%`,
+                  }}
                   aria-label={t('call.at')}
                   onClick={hearCall}
                 >
-                  <Lantern size={54} lit={lit} />
+                  <Picture name="speaker" size={20} />
                 </button>
-              ) : (
-                <span
-                  className="night__lantern"
-                  style={{ left: `${geo.x(CALL_MINUTE) * 100}%`, top: `${geo.fieldTop * 100}%` }}
-                >
-                  <Lantern size={54} lit={false} />
-                </span>
               )}
               {dawn && (
                 <p className={`stamp stamp--${TONE[replay.outcome]}`}>
@@ -191,7 +179,7 @@ function Night({ replay }: { replay: Replay }) {
               )}
             </>
           )}
-        </Cloth>
+        </Instrument>
 
         <div className="night__controls">
           <dl className="readout" role="group" aria-label={t('scrub.label')}>
@@ -232,9 +220,9 @@ function Night({ replay }: { replay: Replay }) {
               onKeyDown={onKey}
             />
             <div className="scrub__marks" aria-hidden="true">
-              <span style={{ left: `${geo.x(0) * 100}%` }}>{t('scrub.dusk')}</span>
-              <span style={{ left: `${geo.x(8 * 60) * 100}%` }}>{t('scrub.midnight')}</span>
-              <span style={{ left: `${geo.x(MINUTES) * 100}%` }}>{t('scrub.dawn')}</span>
+              <span style={{ left: '0%' }}>{hourLabel(geo.timeAt(0), lang)}</span>
+              <span style={{ left: `${((8 * 60) / MINUTES) * 100}%` }}>{t('scrub.midnight')}</span>
+              <span style={{ left: '100%' }}>{hourLabel(geo.timeAt(MINUTES), lang)}</span>
             </div>
           </div>
 
@@ -348,7 +336,7 @@ function Night({ replay }: { replay: Replay }) {
             <ul className="advice">
               {replay.advice.map((action) => (
                 <li key={action}>
-                  <Picture name={ADVICE_PICTURE[action]} size={64} framed />
+                  <Picture name={ADVICE_PICTURE[action]} size={44} />
                   <span>{t(`advice.${action}`)}</span>
                 </li>
               ))}

@@ -1,66 +1,102 @@
-/* The proof: a plain document. Numbers in tables, every reading a link, nothing decorated. */
+/* The proof: a quiet data page. Headings in the display face, figures in tabular lining
+   numerals, every reading a link, hairline rules and nothing else. */
 
 .proof {
   display: grid;
-  gap: var(--gap-5);
-  padding: 5.5rem var(--edge) var(--gap-5);
-  max-width: 68rem;
+  gap: clamp(3rem, 7vw, 5.5rem);
+  max-width: 76rem;
+  padding: 9rem var(--edge) 6rem;
 }
 
 .proof h1 {
-  font-size: var(--step-5);
-  font-stretch: 100%;
-  font-weight: 800;
-  line-height: 1.05;
+  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  line-height: 1;
 }
 
 :lang(hi) .proof h1 {
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .proof h2 {
-  font-size: var(--step-2);
-  font-stretch: 100%;
-  font-weight: 800;
-  line-height: 1.15;
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  line-height: 1.1;
+  max-width: 18ch;
+}
+
+:lang(hi) .proof h2 {
+  line-height: 1.35;
+}
+
+.proof h3 {
+  margin-top: 1.25rem;
+  font-size: 1.375rem;
+  line-height: 1.2;
 }
 
 .proof__head,
 .proof section {
   display: grid;
-  gap: 0.9rem;
+  gap: 1rem;
   justify-items: start;
+  min-width: 0;
+}
+
+.proof section + section {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
 }
 
 .proof p,
 .proof li {
-  max-width: 68ch;
+  max-width: 66ch;
+  color: var(--ink-2);
+  line-height: 1.6;
 }
 
 .proof__lede {
-  font-size: var(--step-1);
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   line-height: 1.4;
-  color: var(--chalk-soft);
 }
 
-.proof__result {
-  font-size: var(--step-1);
-  line-height: 1.4;
-  font-weight: 600;
-  padding-left: 0.9rem;
-  border-left: 5px solid var(--kesar);
+.proof .proof__lede {
+  color: var(--ink-1);
 }
 
-.proof__note {
-  color: var(--chalk-soft);
-  font-size: var(--step--1);
+.proof__intro {
+  gap: 0.85rem;
+}
+
+/* The result, said once, plainly: the page's one statement. */
+.proof .proof__result {
+  max-width: 38ch;
+  margin-block: 0.75rem;
+  color: var(--ink-1);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  line-height: 1.35;
+}
+
+.proof .proof__note {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+.proof a {
+  color: var(--ink-1);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 .proof__fog {
-  padding: 1.25rem;
-  margin-inline: -0.5rem;
-  border: 1.5px dashed var(--chalk-soft);
-  border-radius: 4px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-left: 2px solid var(--majith);
+  background: rgb(238 231 215 / 0.035);
+}
+
+.proof section.proof__fog {
+  border-top: 0;
 }
 
 .scroll {
@@ -68,41 +104,54 @@
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-color: rgb(238 231 215 / 0.3) transparent;
+  scrollbar-width: thin;
+}
+
+.scroll:focus-visible {
+  outline: 2px solid var(--kesar);
+  outline-offset: 4px;
 }
 
 .proof table {
   border-collapse: collapse;
-  font-size: var(--step--1);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.35;
+  font-size: 0.9375rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.4;
 }
 
 .proof th,
 .proof td {
-  padding: 0.55rem 1.1rem 0.55rem 0;
+  padding: 0.6rem 1.4rem 0.6rem 0;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--chalk-faint);
+  border-bottom: 1px solid var(--rule-soft);
   white-space: nowrap;
 }
 
 .proof thead th {
-  color: var(--chalk-soft);
-  font-weight: 600;
-  white-space: normal;
   min-width: 5.5rem;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: normal;
   vertical-align: bottom;
-  border-bottom: 2px solid var(--chalk-soft);
+  border-bottom: 1px solid var(--rule);
 }
 
 .proof tbody th {
-  font-weight: 600;
+  color: var(--ink-1);
+  font-weight: 500;
 }
 
-/* The small count tables must fit a phone without scrolling. */
+.proof td {
+  color: var(--ink-2);
+}
+
+/* The small count tables fit a phone without scrolling. */
 .proof .counts {
   width: 100%;
-  max-width: 34rem;
+  max-width: 36rem;
 }
 
 .proof .counts tbody th {
@@ -115,58 +164,264 @@
 
 .proof .counts td,
 .proof .counts thead th:not(:first-child) {
+  padding-right: 0.25rem;
   text-align: right;
-  padding-right: 0.4rem;
+}
+
+.proof .counts td {
+  color: var(--ink-1);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
 }
 
 .proof td small {
   display: block;
-  color: var(--chalk-soft);
+  color: var(--ink-3);
 }
 
-/* A mark in the selvedge: green for right, madder for wrong. Always beside the words. */
-.proof .mark {
-  padding-left: 0.6rem;
-  box-shadow: inset 4px 0 0 var(--chalk-faint);
+/* How a night went: a small filled dot for right, a madder one for wrong, a ring otherwise.
+   Always beside the words, never instead of them. */
+.proof .mark::before {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.55rem;
+  border: 1px solid rgb(238 231 215 / 0.6);
+  border-radius: 50%;
+  vertical-align: 0.1em;
 }
 
-.proof .mark--good {
-  box-shadow: inset 4px 0 0 var(--tota);
+.proof .mark--good::before {
+  border-color: var(--khadiya);
+  background: var(--khadiya);
 }
 
-.proof .mark--bad {
-  box-shadow: inset 4px 0 0 var(--majith);
+.proof .mark--bad::before {
+  border-color: var(--majith);
+  background: var(--majith);
 }
 
 .wrong,
 .proof__limits {
   display: grid;
-  gap: 0.9rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  justify-self: stretch;
+  max-width: 48rem;
+  border-top: 1px solid var(--rule);
 }
 
 .wrong li {
   display: grid;
-  gap: 0.15rem;
-  padding-left: 0.9rem;
-  border-left: 5px solid var(--majith);
+  gap: 0.2rem;
+  padding: 1rem 0 1rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  box-shadow: inset 2px 0 0 var(--majith);
 }
 
 .wrong strong {
-  font-size: var(--step-1);
-  font-stretch: 100%;
+  color: var(--ink-1);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.wrong span {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .proof__limits li {
-  padding-left: 0.9rem;
-  border-left: 2px dashed var(--chalk-faint);
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
-/* Figures are read off plain cloth: the print stops behind a table, as it stops behind a
-   block-printed ledger's ruled columns. */
-.proof table {
-  background: #0e1640;
-  box-shadow: 0 0 0 0.75rem #0e1640;
+/* ---------- each night on one scale ---------- */
+
+.spread {
+  justify-self: stretch;
+  display: grid;
+  gap: 1rem;
+  max-width: 60rem;
+  margin: 0;
+}
+
+.spread__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.spread__key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.spread__key-item i {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.spread__key-item .spread__forecast,
+.spread__key-item .spread__station {
+  position: relative;
+  left: auto;
+  transform: none;
+}
+
+.spread__key-item .spread__range--key {
+  position: relative;
+  width: 2rem;
+  height: 5px;
+}
+
+.spread__key-item .spread__line {
+  width: 1px;
+  height: 1rem;
+  background: rgb(228 238 246 / 0.7);
+}
+
+.spread__body {
+  display: grid;
+}
+
+.spread__row,
+.spread__axis {
+  display: grid;
+  grid-template-columns: clamp(6.25rem, 20%, 10rem) minmax(0, 1fr);
+  align-items: center;
+}
+
+.spread__track {
+  position: relative;
+  height: 100%;
+}
+
+.spread__axis {
+  height: 1.6rem;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.spread__axis .spread__track span {
+  position: absolute;
+  top: 0.3rem;
+  transform: translateX(-50%);
+}
+
+.spread__rows {
+  position: relative;
+}
+
+/* The danger line, down the whole column. */
+.spread__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.spread__overlay .spread__line {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: rgb(228 238 246 / 0.55);
+}
+
+.spread__row:not(.spread__overlay) {
+  position: relative;
+  z-index: 1;
+}
+
+.spread__row {
+  min-height: 2.35rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.spread__overlay + .spread__row {
+  border-top: 1px solid var(--rule-soft);
+}
+
+.spread__row.spread__overlay {
+  border: 0;
+}
+
+.spread__row:hover {
+  background: rgb(238 231 215 / 0.03);
+}
+
+.spread__when {
+  display: grid;
+  padding-right: 0.75rem;
+  line-height: 1.2;
+}
+
+.spread__when b {
+  color: var(--ink-1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.spread__when small {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.spread__track > i {
+  position: absolute;
+  top: 50%;
+}
+
+.spread__drop {
+  height: 1px;
+  background: rgb(238 231 215 / 0.28);
+}
+
+.spread__range {
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 3px;
+  background: rgb(238 231 215 / 0.22);
+}
+
+.spread__mean {
+  width: 2px;
+  height: 13px;
+  margin-top: -6.5px;
+  transform: translateX(-50%);
+  background: var(--khadiya);
+}
+
+.spread__forecast,
+.spread__station {
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.spread__forecast {
+  border: 1.5px solid var(--thread-forecast);
+  background: var(--kajal);
+}
+
+.spread__station {
+  background: var(--kesar);
+  box-shadow: 0 0 0 2px var(--kajal);
+}
+
+.spread__key-item .spread__forecast,
+.spread__key-item .spread__station {
+  margin-top: 0;
 }

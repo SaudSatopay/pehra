@@ -77,6 +77,7 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
   const estimate = replay.decision.estimate
   const forecastLow = estimate?.forecast_min ?? 0
   const dawn = station?.minutes ?? 15 * 60
+  const hasStation = station !== null
   const callAt = replay.decision.call_time
     ? (Number(replay.decision.call_time.slice(0, 2)) - 16) * 60 + Number(replay.decision.call_time.slice(3, 5))
     : 90
@@ -204,7 +205,7 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
         eValue?.setAttribute('y', (y(ev) + 19).toFixed(1))
         if (eValue) eValue.textContent = `${degrees(ev)}°`
         // At the thermometer's minute its own reading speaks; the estimate's figure steps aside.
-        eValue?.setAttribute('opacity', station && Math.abs(minutes - station.minutes) < 45 ? '0' : '1')
+        eValue?.setAttribute('opacity', Math.abs(minutes - dawn) < 45 && hasStation ? '0' : '1')
       }
       const flip = x(minutes) > box.width * 0.84
       for (const label of [fValue, eValue]) {
@@ -288,7 +289,7 @@ export function Film({ replay, hero }: { replay: Replay; hero: ReactNode }) {
       window.removeEventListener('resize', onScroll)
       cancelAnimationFrame(frame)
     }
-  }, [box, scale, frost, moving, lang, callAt, dawn, frostFrom, x, y])
+  }, [box, scale, frost, moving, lang, callAt, dawn, hasStation, frostFrom, x, y])
 
   async function hearCall() {
     if (!replay.message) return

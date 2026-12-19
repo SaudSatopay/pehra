@@ -203,3 +203,19 @@ button {
 .page-broken__do .chalk-button {
   min-height: 3.5rem;
 }
+
+/* A page that is not part of the watch: one plain sentence and the way back. */
+.missing {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+  min-height: 70svh;
+  align-content: center;
+  padding: 9rem var(--edge) 4rem;
+}
+
+.missing h1 {
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  line-height: 1.05;
+}
