@@ -310,7 +310,7 @@ function FarmerPage({ token, reply, practice, savedAt, reload }: {
         lit={state === 'CALL' && !asking}
         lanternX={0.84}
         skyTop={0.06}
-        fieldTop={0.84}
+        fieldTop={0.8}
         label={t('farmer.cloth')}
       >
         {() =>

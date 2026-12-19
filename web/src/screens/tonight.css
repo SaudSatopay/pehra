@@ -79,8 +79,8 @@
 
 .farmer__label {
   padding: 0 0.4em;
-  border: 1.5px dashed var(--chalk-faint);
-  border-radius: 0.3em;
+  border: 1px solid rgb(238 231 215 / 0.45);
+  border-radius: 2px;
 }
 
 .farmer .lang-toggle {
@@ -105,8 +105,8 @@
 .farmer__offline {
   min-height: var(--tap);
   padding: 0.35rem var(--gap-2);
-  border: 2px dashed var(--sarson);
-  border-radius: 0.6rem;
+  border: 1px solid var(--sarson);
+  border-radius: 4px;
   background: none;
   color: var(--sarson);
   font: inherit;
@@ -128,7 +128,7 @@
 
 .farmer__sky {
   min-height: var(--sky-min);
-  border-radius: 0.6rem;
+  border-radius: 4px;
 }
 
 .sky-verdict {
@@ -182,9 +182,8 @@
   white-space: nowrap;
   font-size: clamp(3.4rem, 19vw, 5rem);
   line-height: 0.95;
-  font-weight: 760;
-  font-stretch: 112%;
-  letter-spacing: -0.01em;
+  font-weight: 640;
+  letter-spacing: 0;
 }
 
 /* A longer word (सावधान, पता नहीं) is set smaller so it never runs off the screen. */
@@ -213,7 +212,7 @@
 }
 
 /* Each sky-verdict differs in word, in shape (the mark above) and in colour. */
-.sky-verdict[data-tone='frost'] { color: var(--kesar); }
+.sky-verdict[data-tone='frost'] { color: var(--hima); } /* white is kept for frost */
 .sky-verdict[data-tone='care'] { color: var(--sarson); }
 .sky-verdict[data-tone='safe'] { color: #8fd9ad; } /* parrot green lifted to 10:1 on kajal */
 .sky-verdict[data-tone='unknown'] { color: var(--khadiya); }
@@ -252,14 +251,14 @@
   justify-content: center;
   gap: 0.15rem;
   padding: var(--gap-1);
-  border-radius: 0.6rem;
+  border-radius: 6px;
   font: inherit;
   font-size: var(--step-0);
   font-weight: 620;
   line-height: 1.1;
   color: var(--khadiya);
   background: rgb(246 241 228 / 0.06);
-  border: 2px solid var(--chalk-faint);
+  border: 1.5px solid rgb(238 231 215 / 0.36);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -315,7 +314,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--gap-2);
-  border-radius: 0.7rem;
+  border-radius: 6px;
   font: inherit;
   font-weight: 720;
   cursor: pointer;
@@ -328,8 +327,7 @@
   font-size: var(--step-3);
   color: var(--kajal);
   background: var(--kesar);
-  border: 3px solid var(--kesar);
-  box-shadow: 0 0 0 3px var(--kajal), 0 0 0 5px rgb(242 162 12 / 0.45);
+  border: 0;
 }
 
 .answer--done .mandana {
@@ -350,7 +348,7 @@
   font-weight: 600;
   color: var(--khadiya);
   background: transparent;
-  border: 2px solid var(--chalk-faint);
+  border: 1.5px solid rgb(238 231 215 / 0.36);
 }
 
 .answer:disabled,
@@ -390,8 +388,8 @@
   gap: var(--gap-2);
   min-height: 4.75rem;
   padding: var(--gap-2) var(--gap-3);
-  border: 3px double var(--kesar);
-  border-radius: 0.7rem;
+  border: 1px solid var(--kesar);
+  border-radius: 4px;
   color: var(--kesar);
   transform: rotate(-1.5deg);
   animation: seal-down 260ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
@@ -424,7 +422,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--gap-1);
-  border-radius: 0.7rem;
+  border-radius: 6px;
   font: inherit;
   font-size: var(--step-1);
   font-weight: 700;
@@ -512,7 +510,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0 var(--gap-4);
-  border-radius: 0.6rem;
+  border-radius: 6px;
   font: inherit;
   font-size: var(--step-1);
   font-weight: 700;

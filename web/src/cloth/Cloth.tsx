@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { dotLattice } from './lattice'
+import { growField } from '../film/field'
+import { growFrost } from '../film/frost'
 import { makeGrain, paintCloth } from './paint'
 import { clockHour, NIGHT_START, nightHour } from './sky'
 import './cloth.css'
@@ -80,8 +82,15 @@ export function Cloth({
     const unit = Math.min(34, Math.max(24, size.width / 24))
     const cols = Math.max(12, Math.round(size.width / unit))
     const rows = Math.max(16, Math.round(size.height / (unit / 2)))
-    return { dots: dotLattice(seed, rows, cols), rows, cols }
-  }, [size.width, size.height, seed])
+    // The crop stands in the band below the field's edge, on a thin line of soil.
+    const soil = size.height - Math.max(5, size.height * 0.018)
+    const field = growField(
+      { width: size.width, height: size.height, left: 0, right: size.width, top: 0, danger: fieldTop * size.height, soil },
+      seed,
+      size.width >= 700,
+    )
+    return { dots: dotLattice(seed, rows, cols), rows, cols, field, ice: growFrost(field.seeds, seed + 7) }
+  }, [size.width, size.height, seed, fieldTop])
 
   const grain = useMemo(() => makeGrain(size.width, size.height, seed), [size.width, size.height, seed])
 

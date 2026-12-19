@@ -70,8 +70,10 @@ const WIDTH = [0.85, 0.55, 0.42]
 const ALPHA = [0.95, 0.75, 0.55]
 
 /** Draws the frost as it stands at `grown` (0 to 1) onto a canvas already scaled to CSS pixels. */
-export function drawFrost(ctx: CanvasRenderingContext2D, frost: Frost, grown: number, width: number, height: number) {
-  ctx.clearRect(0, 0, width, height)
+export function drawFrost(
+  ctx: CanvasRenderingContext2D, frost: Frost, grown: number, width: number, height: number, clear = true,
+) {
+  if (clear) ctx.clearRect(0, 0, width, height)
   if (grown <= 0) return
   const n = frost.needles
   ctx.lineCap = 'round'

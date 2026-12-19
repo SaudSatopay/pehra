@@ -1,4 +1,5 @@
-/* The watchman's hurricane lantern: Pehra's mark. Chalk line when dark, saffron when a call is out. */
+/* The watchman's hurricane lantern: Pehra's mark. A chalk line drawing; when a call is out its
+   flame is lit in saffron. No glow: the flame is enough. */
 
 type Props = { lit?: boolean; size?: number; title?: string; className?: string }
 
@@ -15,11 +16,10 @@ export function Lantern({ lit = false, size = 48, title, className }: Props) {
       data-lit={lit ? 'true' : 'false'}
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.4"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {lit && <circle className="lantern__glow" cx="24" cy="34" r="22" stroke="none" />}
       <path d="M10 23C10 3 38 3 38 23" />
       <circle cx="24" cy="8.5" r="2.6" />
       <path d="M19 12.5h10l2.5 6h-15z" />
