@@ -12,33 +12,36 @@ Drafts for the video, its description, the writeup and the Builder Center post, 
 
 ## The video (under 3:00)
 
-Captions in English throughout; the Hindi on screen is translated in the captions.
+Record the desktop at 1920x1080 in Chrome, full screen, with the page zoom at 100%. Record the phone with its own screen recorder (or scrcpy), portrait. Speak the voice-over in English, slowly; put English captions on everything, and translate the Hindi on screen in the captions. Read every number off the live pages while recording: they are generated, and the script must not drift from them.
 
-| Time | On screen | Said (or captioned) |
+| Time | On screen | Voice-over |
 |---|---|---|
-| 0:00 | The first page: "The forecast said 7.9°C. The thermometer read 0.1°C." | On the night of 13 December, the forecast for Fatehpur in Rajasthan said 8 degrees. By morning it was zero. Forecasts here run warm on clear, still winter nights, and a vegetable crop dies at 2. |
-| 0:20 | A phone: the Telegram voice note arrives and plays | Pehra keeps watch over one field at a time. At 4:30 it reads the forecast, corrects it by what this place's thermometer has done on nights like this, and decides. Tonight: frost. The farmer hears it in Hindi before sunset. |
-| 0:45 | The farmer's page: tap सुनिए, then सिंचाई, then कर दिया; the stamp | The page is for someone who may not read. Every button speaks. One picture, one word, one big button. One tap, and the watch goes on. |
-| 1:05 | The phone in airplane mode: the page still opens with yesterday's news | With no signal, the last warning and its voice note are still on the phone. |
-| 1:15 | `/demo` in Telegram: no tap; a minute later the reminder; then the neighbour's message | If nobody taps, Pehra reminds them. If still nobody, it tells a neighbour. (This run uses one-minute waits; a real night waits an hour each.) |
-| 1:35 | The helper's register, with a field's reasons opened | A helper sees every field tonight and why each decision was made. |
-| 1:50 | The replay of 13 December: press "Play the night", the threads sew down, the lantern lights | Does it work? Pehra learned each place only from readings before 2026, then faced every night of 2026 with a thermometer reading. |
-| 2:05 | The proof page: the scoreboard, then the wrong nights | On the cold nights the papers reported, frost came 11 times: Pehra called 10 and gave a heads-up on the other; a plain forecast rule called 2. On every night of one mild winter it did worse: of 9 frost nights it called 2, warned on 3 and missed 4, where the plain rule called none. Here is every night it got wrong. |
-| 2:20 | The Step Functions graph of the `/demo` run; the AWS section of the first page | It runs on AWS: EventBridge Scheduler wakes it, Lambda decides, Step Functions waits for the tap, Polly speaks Hindi, DynamoDB keeps every night and its reasons. One CDK stack. |
-| 2:45 | The limits on the first page; the link | The farmers shown are simulated, and the test rests on 21 nights. The code, the data and every number are open. |
+| 0:00 | **Desktop, the first page, top.** Hold on the headline "The forecast said 7.9°C. The thermometer read 0.1°C." | On the night of the 13th of December, the forecast for Fatehpur, in Rajasthan, said 7.9 degrees. At dawn, the thermometer read 0.1. Vegetables are hurt at 2. |
+| 0:12 | **Scroll slowly into the night film.** The forecast line draws, then Pehra's estimate drops below it with its range. | Forecasts here run warm on clear, still winter nights. Pehra knows by how much, place by place, from the thermometer's own record. Here that gap is about 6 degrees, so Pehra's estimate is 1.5, give or take 1.8. |
+| 0:30 | **Keep scrolling to 5:30 PM.** Press play on the voice note; let 4 seconds of the Hindi play. | That is below the danger line, so at half past five, before dark, Pehra calls. A voice note in Hindi tells the farmer what to do. |
+| 0:42 | **Scroll to dawn.** Frost grows on the seedlings; the saffron 0.1°C is marked. Stop scrolling for 2 seconds. | And at dawn, frost: 0.1 degrees, 7.8 below the forecast. |
+| 0:50 | **Phone, Telegram.** The `/demo` voice note arrives with its two buttons; tap play. | This is what the farmer gets: a voice note in Hindi on Telegram, no reading needed. |
+| 1:02 | **Phone, the farmer's page** (`#/tonight/practice`). Tap सुनिए, then सिंचाई, then the big कर दिया; the "watch goes on" note appears. | The page is made for someone who may not read. One word, pictures, and every button speaks. One tap says the work is done. |
+| 1:18 | **Phone in airplane mode.** Open the page again: it shows the last warning with its date. | With no signal, the last warning and its voice note are still on the phone. |
+| 1:26 | **Telegram, `/demo` with no tap.** Cut from the reminder (one minute later) to the neighbour's message (a minute after that). | If nobody taps, Pehra reminds them. If still nobody, it tells a neighbour. In this practice run the waits are one minute; on a real night, an hour each. |
+| 1:42 | **Desktop, the helper's register**, one field's reasons opened. | A helper sees every field tonight, and why each decision was made. |
+| 1:52 | **The proof page.** Scroll from the scoreboard to the chart of all 21 nights on one temperature scale. | Does it work? Pehra learned each place only from readings before 2026, then faced every night of 2026 that has a thermometer reading. On the 11 frost nights the papers reported, it called 10 and gave a heads-up on the other. A plain forecast rule called 2. |
+| 2:10 | **Scroll on to the every-night test and the list of wrong nights.** | It is weaker on ordinary nights: over one whole mild winter, of 9 frost nights it called 2, warned on 3 and missed 4, where the plain rule called none. Every night it got wrong is listed here. |
+| 2:22 | **AWS console.** The Step Functions graph of the `/demo` run, paused at the wait; then EventBridge Scheduler's three schedules; then the Lambda list; then one night's item in DynamoDB with its reasons. | It runs on AWS. EventBridge Scheduler wakes it at 4:30. Lambda decides. Step Functions waits for the farmer's tap. Polly speaks the Hindi. DynamoDB keeps every night and the reasons for it. All of it is one CDK stack, with tests. |
+| 2:45 | **Desktop, the first page's limits and the link; end on the GitHub page.** | The farmers shown are simulated, and the test rests on 21 nights. The code, the data and every number are open. Pehra: a night watch for the farmer. |
 
-Read the numbers off the proof page when recording; they are generated, and the script must not drift from them.
+If the stack is not deployed, the 2:22 row cannot be filmed, and the rules ask for the AWS services to be seen working: deploy first (see "Before recording").
 
 ## YouTube description
 
 > Pehra (पहरा) is a night watch that calls farmers before the frost: a Hindi voice note on Telegram before sunset, a page that speaks, one tap to confirm, and a neighbour told if nobody answers. Built on AWS for Winter Hacks 2026 (WeMakeDevs × AWS Builder Center).
 >
-> 0:00 The night the forecast was 8 degrees wrong
-> 0:20 The farmer's phone
-> 1:15 Reminder, then the neighbour
-> 1:35 The helper's register
-> 1:50 Does it work? The replay and the proof
-> 2:20 Where AWS fits
+> 0:00 The night the forecast was 7.8 degrees wrong
+> 0:50 The farmer's phone
+> 1:26 Reminder, then the neighbour
+> 1:42 The helper's register
+> 1:52 Does it work? The proof
+> 2:22 Where AWS fits
 > 2:45 Limits
 >
 > Simulated in this video: every farmer named (Ramlal ji and the others) is made up; the Telegram run is a practice run of the recorded night of 13 December 2026, with one-minute waits instead of an hour.
