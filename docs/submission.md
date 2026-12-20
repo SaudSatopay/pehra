@@ -17,7 +17,7 @@ Record the desktop at 1920x1080 in Chrome, full screen, with the page zoom at 10
 | Time | On screen | Voice-over |
 |---|---|---|
 | 0:00 | **Desktop, the first page, top.** Hold on the headline "The forecast said 7.9°C. The thermometer read 0.1°C." | On the night of the 13th of December, the forecast for Fatehpur, in Rajasthan, said 7.9 degrees. At dawn, the thermometer read 0.1. Vegetables are hurt at 2. |
-| 0:12 | **Scroll slowly into the night film.** The forecast line draws, then Pehra's estimate drops below it with its range. | Forecasts here run warm on clear, still winter nights. Pehra knows by how much, place by place, from the thermometer's own record. Here that gap is about 6 degrees, so Pehra's estimate is 1.5, give or take 1.8. |
+| 0:12 | **Scroll slowly into the night film.** The forecast line draws, then Pehra's estimate drops below it with its range. | Forecasts here run warm on clear, still winter nights. Pehra knows by how much, place by place, from the thermometer's own record. Here that gap is 6.4 degrees, so Pehra's estimate is 1.5, give or take 1.8. |
 | 0:30 | **Keep scrolling to 5:30 PM.** Press play on the voice note; let 4 seconds of the Hindi play. | That is below the danger line, so at half past five, before dark, Pehra calls. A voice note in Hindi tells the farmer what to do. |
 | 0:42 | **Scroll to dawn.** Frost grows on the seedlings; the saffron 0.1°C is marked. Stop scrolling for 2 seconds. | And at dawn, frost: 0.1 degrees, 7.8 below the forecast. |
 | 0:50 | **Phone, Telegram.** The `/demo` voice note arrives with its two buttons; tap play. | This is what the farmer gets: a voice note in Hindi on Telegram, no reading needed. |
