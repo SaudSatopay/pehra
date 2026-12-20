@@ -149,3 +149,16 @@ def test_a_failed_deployment_says_so():
     with pytest.raises(SystemExit, match="FAILED"):
         deploy_web.deploy(Amplify(ends="FAILED"), "app1", b"zip", upload=lambda url, data: None,
                           sleep=lambda seconds: None)
+
+
+@mock_aws
+def test_a_pasted_line_with_stray_characters_still_gives_the_bare_token():
+    # Pasting into a hidden prompt can bring the BotFather label, spaces, a line end, or the
+    # control character Ctrl+V types in some terminals. Only the token itself may be used.
+    client = boto3.client("secretsmanager", region_name="ap-south-1")
+    arn = a_secret(client)
+    calls: list = []
+    pasted = f"\x16Use this token to access the HTTP API: {TOKEN} \r\n"
+    connect_telegram.connect(pasted, arn, "https://api.example.com/", client, post=telegram(calls))
+    assert stored(client, arn)["telegram_token"] == TOKEN
+    assert calls[0]["url"] == f"https://api.telegram.org/bot{TOKEN}/getMe"
