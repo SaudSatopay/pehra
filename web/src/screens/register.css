@@ -149,7 +149,8 @@
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* The name keeps its width; a long verdict wraps rather than run over it. */
+  grid-template-columns: minmax(min-content, 1fr) auto;
   gap: var(--gap-2) var(--gap-3);
   padding: var(--gap-2) var(--gap-3);
   border-left: 2px solid var(--chalk-faint);
@@ -207,11 +208,16 @@
 
 .row__numbers {
   display: flex;
-  gap: var(--gap-2);
+  flex-wrap: wrap;
+  gap: 0 var(--gap-2);
   justify-content: flex-end;
   font-size: var(--step--1);
   color: var(--chalk-soft);
   font-variant-numeric: tabular-nums;
+}
+
+.row__numbers span {
+  white-space: nowrap;
 }
 
 .row__outcome {
@@ -259,9 +265,91 @@
   color: var(--chalk-soft);
 }
 
+.board__key {
+  display: none;
+}
+
+/* On a phone a table of eight columns would run off the side. Each row becomes an entry
+   instead: its name on top, then each figure under the small name of its column, two
+   abreast. The column headers stay in the page for screen readers; only their look moves
+   into the cells. */
 @media (max-width: 40rem) {
-  .board {
+  .board,
+  .board tbody {
     display: block;
-    overflow-x: auto;
+  }
+
+  .board caption {
+    display: block;
+  }
+
+  .board thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .board tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-2) var(--gap-3);
+    padding: var(--gap-2) 0 var(--gap-3);
+    border-top: 1px solid var(--chalk-faint);
+  }
+
+  .board tr:last-child {
+    border-bottom: 1px solid var(--chalk-faint);
+  }
+
+  .board th,
+  .board td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .board tbody > tr > :first-child {
+    grid-column: 1 / -1;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 400;
+  }
+
+  .board td:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+
+  .board--practice td:not(:first-child) {
+    font-family: inherit;
+    font-size: var(--step-0);
+    font-weight: 560;
+  }
+
+  .board__key {
+    display: block;
+    font-family: var(--font);
+    font-size: var(--step--1);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--chalk-soft);
+  }
+
+  .board__key:lang(hi) {
+    font-family: var(--font-hi);
+  }
+
+  /* The empty board's one line spans the entry. */
+  .board tbody > tr > td[colspan] {
+    grid-column: 1 / -1;
+    font-family: inherit;
+    font-size: var(--step-0);
   }
 }

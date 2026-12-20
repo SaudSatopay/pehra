@@ -112,7 +112,10 @@ function Body({ reply, helper }: { reply: RegisterReply; helper: boolean }) {
               <tr key={label}>
                 <th scope="row">{t(`label.${label}` as Key)}</th>
                 {BOARD.map((column) => (
-                  <td key={column}>{board[column]}</td>
+                  <td key={column}>
+                    <CellKey>{t(`register.board.${column}` as Key)}</CellKey>
+                    {board[column]}
+                  </td>
                 ))}
               </tr>
             ))
@@ -159,10 +162,22 @@ function Body({ reply, helper }: { reply: RegisterReply; helper: boolean }) {
               reply.practice.map((run) => (
                 <tr key={run.started_at + run.night}>
                   <td>{clock(run.started_at, lang)}</td>
-                  <td>{t(`state.${run.state}` as Key)}</td>
-                  <td>{run.answer ? t(`register.answer.${run.answer}` as Key) : '–'}</td>
-                  <td>{t(run.neighbour_told ? 'register.yes' : 'register.no')}</td>
-                  <td>{t(run.closed ? 'register.yes' : 'register.no')}</td>
+                  <td>
+                    <CellKey>{t('register.col.state')}</CellKey>
+                    {t(`state.${run.state}` as Key)}
+                  </td>
+                  <td>
+                    <CellKey>{t('register.col.answer')}</CellKey>
+                    {run.answer ? t(`register.answer.${run.answer}` as Key) : '–'}
+                  </td>
+                  <td>
+                    <CellKey>{t('register.col.neighbour')}</CellKey>
+                    {t(run.neighbour_told ? 'register.yes' : 'register.no')}
+                  </td>
+                  <td>
+                    <CellKey>{t('register.col.closed')}</CellKey>
+                    {t(run.closed ? 'register.yes' : 'register.no')}
+                  </td>
                 </tr>
               ))
             )}
@@ -170,6 +185,16 @@ function Body({ reply, helper }: { reply: RegisterReply; helper: boolean }) {
         </table>
       )}
     </>
+  )
+}
+
+/** A column's name repeated inside its cell, shown only where a phone stacks the row into an
+    entry. Screen readers already hear the column's header, so they skip it. */
+function CellKey({ children }: { children: string }) {
+  return (
+    <span className="board__key" aria-hidden="true">
+      {children}
+    </span>
   )
 }
 
