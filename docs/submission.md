@@ -4,11 +4,11 @@ Drafts for the video, its description, the writeup and the Builder Center post, 
 
 ## Before recording
 
-1. Deploy, following "Deploy it" in the README. Note the stack's `SiteUrl`.
+1. ~~Deploy~~ Done 20 December 2026: the stack is in ap-south-1, the site is at https://main.dhz2g5dnq18y0.amplifyapp.com.
 2. In Telegram, open the bot and send `/demo`. Check that the voice note plays, the reminder comes a minute later, and the neighbour's message a minute after that.
 3. Open the Step Functions console on the run `/demo` started, and keep its graph view ready.
 4. Put the live link into the README, replace its **Status** paragraph, and add a screenshot of that run's graph as `docs/img/step-functions.png` under "Where AWS fits".
-5. On a phone, open `⟨SiteUrl⟩/#/tonight/practice`, and the first page `⟨SiteUrl⟩/#/`: it now shows "The night watch, on AWS".
+5. On a phone, open `https://main.dhz2g5dnq18y0.amplifyapp.com/#/tonight/practice`, and the first page `https://main.dhz2g5dnq18y0.amplifyapp.com/#/`: it now shows "The night watch, on AWS".
 
 ## The video (under 3:00)
 
@@ -46,7 +46,7 @@ If the stack is not deployed, the 2:22 row cannot be filmed, and the rules ask f
 >
 > Simulated in this video: every farmer named (Ramlal ji and the others) is made up; the Telegram run is a practice run of the recorded night of 13 December 2026, with one-minute waits instead of an hour.
 >
-> Code and data: https://github.com/SaudSatopay/pehra · Live site: ⟨SiteUrl⟩
+> Code and data: https://github.com/SaudSatopay/pehra · Live site: https://main.dhz2g5dnq18y0.amplifyapp.com
 
 ## Writeup
 

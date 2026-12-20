@@ -5,6 +5,7 @@
 <h3 align="center">A night watch that calls farmers before the frost.<br>पाला पड़ने से पहले किसान को ख़बर करता है।</h3>
 
 <p align="center">
+  <a href="https://main.dhz2g5dnq18y0.amplifyapp.com"><img alt="Live on AWS Amplify" src="https://img.shields.io/badge/live_on_AWS-amplifyapp.com-f2a20c?style=for-the-badge&labelColor=0a0e24"></a>
   <a href="https://pehra-rust.vercel.app"><img alt="Live preview on Vercel" src="https://img.shields.io/badge/live_preview-pehra--rust.vercel.app-f2a20c?style=for-the-badge&labelColor=0a0e24"></a>
   <a href="https://www.wemakedevs.org/aws/winter"><img alt="Built for Winter Hacks 2026, WeMakeDevs × AWS" src="https://img.shields.io/badge/WeMakeDevs_×_AWS-Winter_Hacks_2026-33438a?style=for-the-badge&labelColor=0a0e24"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f8f5b?style=for-the-badge&labelColor=0a0e24"></a>
@@ -40,9 +41,11 @@ Pehra keeps watch over one field at a time. At 4:30 every evening it reads the f
 Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × AWS Builder Center), 17–20 December 2026.
 
 > [!NOTE]
-> **Live preview: [pehra-rust.vercel.app](https://pehra-rust.vercel.app).** A static build of the site with the recorded nights, hosted on Vercel so people can look at it. It is not the AWS deployment, holds no real farmer's data and sends no messages.
+> **Live on AWS: [main.dhz2g5dnq18y0.amplifyapp.com](https://main.dhz2g5dnq18y0.amplifyapp.com).** The site on AWS Amplify, talking to the live API in Mumbai (ap-south-1).
 >
-> **Status.** Built and tested on a laptop. Not yet deployed to AWS; the live link, a recording of a real Step Functions run and the video will be added here when they exist.
+> **Preview: [pehra-rust.vercel.app](https://pehra-rust.vercel.app).** A static copy of the site on Vercel for people to look at. It is not the AWS deployment, holds no real farmer's data and sends no messages.
+>
+> **Status.** Deployed to AWS in Mumbai (ap-south-1) on 20 December 2026 from the CDK stack in [infra/](infra/): the schedules, the seven functions, the NightWatch state machine, the table, the bucket, the API and the Amplify site are running, with eight simulated fields and Polly's Hindi voice. The video and a recording of a real Step Functions run will be added here when they exist.
 
 <table>
   <tr>
