@@ -123,11 +123,46 @@
   border-left-color: rgb(238 231 215 / 0.4);
 }
 
-/* The controls: the minute's figures, the scrubber, play and hear. */
+/* The controls: the minute's figures, the scrubber, play and hear. They are laid out by their
+   own width, not the window's, because beside the notes the instrument is narrower than the
+   screen. Narrow: one under another. Middling: the scrubber first, like the picture's time
+   axis, then the figures with the two buttons stacked beside them. Wide: the buttons side by
+   side. If the figures ever need more room than is left, the buttons go under them whole;
+   nothing is drawn over anything. */
 .night__controls {
-  display: grid;
-  gap: 1rem;
+  container: controls / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
   padding: 1.1rem var(--edge) 1.5rem;
+}
+
+.night__controls > * {
+  flex: 1 0 100%;
+}
+
+@container controls (min-width: 30rem) {
+  .night__controls .scrub {
+    order: -1;
+  }
+
+  .night__controls .readout {
+    flex: 1 1 0;
+  }
+
+  .night__controls .night__buttons {
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@container controls (min-width: 46rem) {
+  .night__controls .night__buttons {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
 }
 
 .readout {
@@ -244,10 +279,23 @@
   transform: translateX(-100%);
 }
 
+/* On a phone the two buttons share the width, or each takes it whole if they cannot. */
 .night__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.night__buttons > button {
+  flex: 1 1 auto;
+}
+
+.night__buttons > .chalk-button {
+  padding-inline: 0.9rem;
+}
+
+.night__buttons > .patch {
+  padding-inline: 1.1rem;
 }
 
 .patch__picture {
@@ -588,29 +636,14 @@
     min-height: 16rem;
   }
 
-  /* Under the picture the scrubber runs first, like its time axis; the minute's figures and
-     the buttons share the row below it. */
+  /* Beside the notes, a little closer together so the picture keeps the height. */
   .night__controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     gap: 0.5rem 1.5rem;
     padding: 0.6rem var(--edge) 1.1rem;
   }
 
-  .night__controls .scrub {
-    order: -1;
-    flex: 1 0 100%;
-  }
-
   .night__controls .readout {
-    flex: 1 1 0;
-    min-width: min(100%, 22rem);
     column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
-  }
-
-  .night__buttons {
-    margin-left: auto;
   }
 
   .night__notes {
