@@ -45,7 +45,7 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 >
 > **Preview: [pehra-rust.vercel.app](https://pehra-rust.vercel.app).** A static copy of the site on Vercel for people to look at. It is not the AWS deployment, holds no real farmer's data and sends no messages.
 >
-> **Status.** Deployed to AWS in Mumbai (ap-south-1) on 20 December 2026 from the CDK stack in [infra/](infra/): the schedules, the seven functions, the NightWatch state machine, the table, the bucket, the API and the Amplify site are running, with eight simulated fields and Polly's Hindi voice. The video and a recording of a real Step Functions run will be added here when they exist.
+> **Status.** Deployed to AWS in Mumbai (ap-south-1) on 20 December 2026 from the CDK stack in [infra/](infra/): the schedules, the seven functions, the NightWatch state machine, the table, the bucket, the API and the Amplify site are running, with eight simulated fields and Polly's Hindi voice. The first practice run through Telegram went end to end at 3:18 PM that day: Polly spoke the warning, the call went unanswered for its minute, the reminder went out, "done" was tapped, and the run closed without telling the neighbour, in 1 minute 37 seconds. The video will be added here when it exists.
 
 <table>
   <tr>
